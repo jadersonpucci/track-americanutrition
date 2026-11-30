@@ -3269,7 +3269,7 @@ Decisão do Jaderson (três pontos):
 | | O que ficou |
 | --- | --- |
 | 1. Avisar a equipe na hora com o resumo | Já existia: todo `escalar_humano` (e o repasse automático de cliente irritado) posta o card com resumo no tópico 94 (Escalonamento) no mesmo segundo. Nada mudou. |
-| 2. Ninguém respondeu em 15 min → a Serena volta | `serena_config.wpp_pausa_handoff_min = 15`. Depois da pausa, o `Reprocessar sem resposta` (3 min) responde o que ficou pendente, pedindo desculpa. Se alguém da equipe respondeu (mensagem `humano`), vale a pausa de humano (120 min) e o reprocessar não entra. As 5 pausas de 12h ativas foram encurtadas no mesmo momento. A devolução da fila (2h) continua como rede de segurança e fecha a atribuição. |
+| 2. Ninguém respondeu em 15 min → a Serena volta | `serena_config.wpp_pausa_handoff_min = 15`. Depois da pausa, o `Reprocessar sem resposta` (3 min) responde o que ficou pendente, pedindo desculpa. Ele pulava todo contato com atribuição aberta; agora só pula se a atribuição não for `handoff` (irritado, troca) ou se o repasse tiver menos de `wpp_pausa_handoff_min`. Se alguém da equipe respondeu (mensagem `humano`), vale a pausa de humano (120 min) e o reprocessar não entra. As 5 pausas de 12h ativas foram encurtadas no mesmo momento. A devolução da fila (2h) continua como rede de segurança e fecha a atribuição. |
 | 3. Pedido simples ela mesma anota | Ação nova `anotar_pedido`. |
 
 ### `anotar_pedido`
