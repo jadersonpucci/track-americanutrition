@@ -3241,3 +3241,19 @@ seguinte, no formato proativo, leu tudo: `cache_read_input_tokens: 178036`, `cac
 Se o Core mudar a definição da ferramenta `consultar_sistema`, a cópia no passthrough precisa ser atualizada.
 Se não for, nada quebra: só volta o custo antigo. O modo `sugerir` do Inbox usa outra lista de ações e continua
 fora do cache.
+
+## Loop do "Reprocessar sem resposta" com número dos EUA (30/11/2026)
+
+O `[Serena WhatsApp] Reprocessar sem resposta` (`wXN30aD4YloMV2NN`, a cada 3 min) mandou 25 mensagens para um contato
+dos EUA (+1 407…) entre 16h48 e 17h57. A conversa era do Jaderson com ele (mensagens `humano`), a pausa de humano venceu
+às 16h46 e a última mensagem era do contato. O Core grava a resposta da Serena em OUTRO contato (o número de 11 dígitos
+começando com 1 vira `+55 14…`), então o contato original continuava "sem resposta" e era reprocessado a cada rodada.
+
+Correção na consulta `Quem ficou sem resposta`:
+- não reprocessa contato com mensagem `humano` nas últimas 12 h (a equipe está cuidando);
+- não reprocessa se já existe resposta (qualquer papel que não `cliente`) depois da última mensagem do cliente em
+  qualquer contato com os mesmos 10 últimos dígitos do telefone.
+Testado em simulação (0 alvos) e republicado.
+
+Pendente: o Core normaliza número dos EUA de 11 dígitos (1 + DDD americano) como brasileiro (`+55` + DDD 14…), e o
+histórico da conversa fica dividido em dois contatos.
