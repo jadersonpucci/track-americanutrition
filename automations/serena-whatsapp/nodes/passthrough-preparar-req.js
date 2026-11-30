@@ -12,6 +12,22 @@ if (!b.tools && s0 && s0.cache_control && s0.text.indexOf('Serena: Base de Trein
   b.tools = TOOLS_SERENA;
   b.tool_choice = { type: 'none' };
 }
+// 30/11/2026, pedido do Jaderson: acao nova anotar_pedido ([Serena Tool] Anotar Pedido, via ROUTER). Pedido simples do
+// cliente (avisar antes da entrega, portaria, referencia) vira nota no pedido, sem encaminhar para a equipe. O Core manda
+// a lista de acoes dele; a acao nova entra aqui em TODA chamada da Serena que tem a ferramenta consultar_sistema
+// (conversa e proativo), sempre igual, para o prefixo do cache continuar o mesmo entre as duas.
+if (Array.isArray(b.tools)) {
+  b.tools = b.tools.map(t => {
+    if (!t || t.name !== 'consultar_sistema') return t;
+    const c = JSON.parse(JSON.stringify(t));
+    const en = (((c.input_schema || {}).properties || {}).acao || {}).enum;
+    if (Array.isArray(en) && en.indexOf('anotar_pedido') < 0 && en.indexOf('escalar_humano') >= 0) {
+      en.push('anotar_pedido');
+      c.description = String(c.description || '') + ' Pedido simples do cliente sobre um pedido que ainda nao saiu (avisar por WhatsApp antes da entrega, ligar antes, deixar na portaria ou com vizinho, ponto de referencia, horario): use anotar_pedido com dados {"numero_pedido":"AN-xxxxx","observacao":"texto curto"}; fica na nota do pedido e a equipe e avisada, sem encaminhar.';
+    }
+    return c;
+  });
+}
 // 30/11/2026, pedido do Jaderson: a Serena so recebia a DATA (no contexto cacheado) e nao a hora; respondia "boa noite"
 // de manha e nao sabia se ja tinha passado um horario. A hora entra aqui, num bloco de system DEPOIS do bloco cacheado
 // da base: o prefixo do cache (ferramentas + base) nao muda, entao a leitura do cache continua valendo.

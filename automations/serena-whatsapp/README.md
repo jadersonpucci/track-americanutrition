@@ -3257,3 +3257,33 @@ Testado em simulação (0 alvos) e republicado.
 
 Pendente: o Core normaliza número dos EUA de 11 dígitos (1 + DDD americano) como brasileiro (`+55` + DDD 14…), e o
 histórico da conversa fica dividido em dois contatos.
+
+## Repasse para a equipe: 15 min e anotar no pedido (30/11/2026)
+
+Caso que originou: cliente pediu "avisar no WhatsApp antes da entrega". A Serena não tinha como anotar no pedido,
+encaminhou para a equipe às 17h31 e se calou por 12h (`wpp_pausa_handoff_min = 720`). Ninguém respondeu; ele mandou
+"será que caí no golpe" e "vou no Procon". A devolução da fila (`fila_devolver_horas = 2`) ainda não tinha chegado.
+
+Decisão do Jaderson (três pontos):
+
+| | O que ficou |
+| --- | --- |
+| 1. Avisar a equipe na hora com o resumo | Já existia: todo `escalar_humano` (e o repasse automático de cliente irritado) posta o card com resumo no tópico 94 (Escalonamento) no mesmo segundo. Nada mudou. |
+| 2. Ninguém respondeu em 15 min → a Serena volta | `serena_config.wpp_pausa_handoff_min = 15`. Depois da pausa, o `Reprocessar sem resposta` (3 min) responde o que ficou pendente, pedindo desculpa. Se alguém da equipe respondeu (mensagem `humano`), vale a pausa de humano (120 min) e o reprocessar não entra. As 5 pausas de 12h ativas foram encurtadas no mesmo momento. A devolução da fila (2h) continua como rede de segurança e fecha a atribuição. |
+| 3. Pedido simples ela mesma anota | Ação nova `anotar_pedido`. |
+
+### `anotar_pedido`
+
+- Workflow `[Serena Tool] Anotar Pedido` (`hjPWAwK7zSLUvvKn`, fonte `anotar-pedido.workflow.js`), `POST /webhook/serena-anotar-pedido`.
+  Acha o pedido pelo número (`AN-xxxxx`), recusa cancelado ou já enviado (a nota não chega mais na expedição),
+  acrescenta uma linha na nota do pedido (não apaga o que existe), põe a tag `OBS CLIENTE` e avisa no Telegram.
+- ROUTER (`vj60gYHM8PsEztEG`, nó `Preparar rota`): rota `anotar_pedido → serena-anotar-pedido`.
+- A ação entra no enum da ferramenta pelo passthrough (`pFGLkmnCizme9s7u`, `nodes/passthrough-preparar-req.js`), em toda chamada que
+  tem `consultar_sistema` com `escalar_humano`, sempre igual, para o cache continuar compartilhado entre conversa e proativo.
+  O Core não foi mexido (o laço dele manda qualquer ação desconhecida para o ROUTER).
+- Adendo *Pedido simples vira nota no pedido* no `system_prompt` (cópia em `nodes/serena-config-adendos-prompt.md`).
+
+Testes: webhook com pedido inexistente (recusa), sem observação (recusa), pedido antigo já entregue (recusa sem gravar);
+ROUTER com `anotar_pedido`; sandbox com "meu pedido é o AN-15000, pode pedir pra me avisarem no WhatsApp antes de
+entregar?" → ferramentas `anotar_pedido`, `buscar_pedido_numero`, `consultar_status_pedido`, **sem handoff**, e ela
+explicou que o pedido já foi entregue.
