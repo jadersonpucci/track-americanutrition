@@ -48,6 +48,7 @@ Pedido no cartão parcelado leva a linha "Juros de parcelamento (Nx)" como item.
 Agora o valor dos produtos é a soma dos itens sem a linha de juros. Corrigidos à mão: AN-16970 (0 → 117,72) e
 AN-16955 (0 → 73,22), ambos da Vivian.
 
-Fica de fora (decisão do Jaderson pendente): pedidos com o código `TblIGzsGbX` (`bg_ref`), em que o preço da Black já
-vem no item e `total_discounts` = 0. A regra não os reconhece e pagou 30% cheio: AN-16890, AN-16948 (Vivian), AN-16905,
-AN-16906 (Lilian).
+Pedidos com o código `TblIGzsGbX` (`bg_ref`, app de indicação) chegam com o preço da Black já no item e
+`total_discounts` = 0; a regra não os reconhecia e pagou 30% cheio. Corrigidos para 15% (Jaderson, 30/11): AN-16890
+(143,28 → 71,64) e AN-16948 (137,34 → 68,67) da Vivian; AN-16905 (137,34 → 68,67) e AN-16906 (191,30 → 95,65) da
+Lilian. A regra passou a tratar como Black, dentro da janela, o pedido sem desconto que tem esse código ou o `bg_ref`.
