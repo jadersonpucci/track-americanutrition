@@ -40,3 +40,14 @@ select up.id, up.order_value, up.comissao_valor, recalc_saldos(up.afiliado_id)::
 ```
 
 Teste (22/11, com rollback): conversão 2690 (Vix, R$ 310,65): 93,20 → 46,60.
+
+## Correção de 30/11/2026: juros do parcelamento
+
+Pedido no cartão parcelado leva a linha "Juros de parcelamento (Nx)" como item. A regra dividia o desconto pelo
+`total_line_items_price` (com os juros), a conta não batia com 20/30/35/40% e caía no corte por promoção (comissão 0).
+Agora o valor dos produtos é a soma dos itens sem a linha de juros. Corrigidos à mão: AN-16970 (0 → 117,72) e
+AN-16955 (0 → 73,22), ambos da Vivian.
+
+Fica de fora (decisão do Jaderson pendente): pedidos com o código `TblIGzsGbX` (`bg_ref`), em que o preço da Black já
+vem no item e `total_discounts` = 0. A regra não os reconhece e pagou 30% cheio: AN-16890, AN-16948 (Vivian), AN-16905,
+AN-16906 (Lilian).
