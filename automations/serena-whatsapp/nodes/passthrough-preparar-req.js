@@ -12,4 +12,13 @@ if (!b.tools && s0 && s0.cache_control && s0.text.indexOf('Serena: Base de Trein
   b.tools = TOOLS_SERENA;
   b.tool_choice = { type: 'none' };
 }
+// 30/11/2026, pedido do Jaderson: a Serena so recebia a DATA (no contexto cacheado) e nao a hora; respondia "boa noite"
+// de manha e nao sabia se ja tinha passado um horario. A hora entra aqui, num bloco de system DEPOIS do bloco cacheado
+// da base: o prefixo do cache (ferramentas + base) nao muda, entao a leitura do cache continua valendo.
+if (s0 && s0.text.indexOf('Serena: Base de Treinamento') === 0) {
+  const br = new Date(Date.now() - 3 * 3600000);
+  const hh = br.getUTCHours(), mm = String(br.getUTCMinutes()).padStart(2, '0');
+  const sauda = (hh >= 5 && hh < 12) ? 'bom dia' : (hh >= 12 && hh < 18) ? 'boa tarde' : 'boa noite';
+  b.system = b.system.concat([{ type: 'text', text: 'HORA AGORA: ' + String(hh).padStart(2, '0') + 'h' + mm + ' (horario de Brasilia). Cumprimento certo agora: "' + sauda + '" (bom dia das 5h ao meio-dia, boa tarde do meio-dia as 18h, boa noite depois das 18h). Se o cliente cumprimentar de outro jeito (outro fuso), acompanhe o cumprimento dele. Use esta hora para tudo o que depende do horario do dia (prazos, corte de postagem das 12h, inicio e fim de promocao).' }]);
+}
 return [{ json: { req: b } }];
