@@ -108,3 +108,16 @@ ficaram com início em 01/12/2026 00h (Brasília): estão "agendados" e voltam a
 **Aviso extra nos grupos (26/11, pedido do Jaderson):** broadcast 281, sex 27/11 0h, mesma imagem e mesmos 6 grupos do 263,
 texto "COMEÇOU A BLACK FRIDAY" (cópia do 263), sem menção a todos (meia-noite). Cancelar:
 `update broadcasts_grupos set status = 'cancelado' where id = 281`.
+
+## Fim da Black (30/11/2026, 23h40): o que volta sozinho e o que não
+
+| Item | Situação |
+| --- | --- |
+| Descontos 20/30/35/40% | terminam sozinhos 01/12 02:59:59Z (23h59 BRT) |
+| Cupons recusados / afiliado 0% | nó `Black: cupons` só age até 01/12 03:00Z |
+| Frete grátis ≥ R$ 250 (checkout, Serena, PIX, boleto) | cada nó confere a data, volta sozinho |
+| Cupons de frete grátis | agendados para 01/12 03:00Z |
+| Comissão | Black até 04/12 só com desconto da Black (ver `afiliados/black-comissao-metade.md`) |
+| Serena | o adendo já diz "depois de 30/11 23h59, preços normais" e ela recebe a hora |
+| E-mail Cyber Monday | 60 que sairiam 01/12 03h foram cancelados (`status = 'pulado'`) |
+| **Tema** | **não volta sozinho**: `Concept 6.0.2 · Black 2026` está publicado; publicar `America Nutrition - Concept 6.0.2` (155877212332) no admin. O MCP da Shopify não publica tema. |
