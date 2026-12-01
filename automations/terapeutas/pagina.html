@@ -46,6 +46,8 @@ legend{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-s
 label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
 label small{font-weight:500;color:var(--mut)}
 input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#FBFCFE;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2307388E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+select::-ms-expand{display:none}
 textarea{min-height:92px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--blue-el);box-shadow:0 0 0 3px rgba(46,107,230,.15);background:#fff}
 .inval{border-color:var(--erro)!important;box-shadow:0 0 0 3px rgba(180,35,24,.12)!important}
@@ -117,6 +119,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 34px}
               <option>Naturopatia</option><option>Terapia ortomolecular</option><option>Nutrição</option><option>Farmácia</option>
               <option>Medicina integrativa</option><option>Fisioterapia</option><option>Terapias integrativas</option><option>Outra</option>
             </select><div class="msg-campo">Selecione sua especialidade.</div></div>
+          <div id="outra-box" style="display:none"><label for="especialidade_outra">Qual especialidade? *</label><input id="especialidade_outra" name="especialidade_outra" maxlength="50" placeholder="Ex.: Quiropraxia"><div class="msg-campo">Informe qual é a sua especialidade.</div></div>
           <div class="grid g2">
             <div><label for="conselho">Conselho <small>(se tiver)</small></label>
               <select id="conselho" name="conselho">
@@ -168,7 +171,8 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 34px}
   $('cpf').addEventListener('input', function(e){ var v = dig(e.target.value).slice(0, 11); e.target.value = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
   $('whatsapp').addEventListener('input', function(e){ var v = dig(e.target.value).slice(0, 11); e.target.value = v.length > 10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : v.replace(/(\d{2})(\d{0,4})(\d{0,4})/, function(m, a, b, c){ return '(' + a + ') ' + b + (c ? '-' + c : ''); }); });
   function marca(id, ruim){ var el = $(id); if (el) el.classList.toggle('inval', !!ruim); return !ruim; }
-  ['nome','email','whatsapp','cpf','especialidade','cidade','uf','registro'].forEach(function(id){ $(id).addEventListener('input', function(){ this.classList.remove('inval'); }); $(id).addEventListener('change', function(){ this.classList.remove('inval'); }); });
+  $('especialidade').addEventListener('change', function(){ var o = this.value === 'Outra'; $('outra-box').style.display = o ? 'block' : 'none'; if (o) $('especialidade_outra').focus(); });
+  ['nome','email','whatsapp','cpf','especialidade','especialidade_outra','cidade','uf','registro'].forEach(function(id){ $(id).addEventListener('input', function(){ this.classList.remove('inval'); }); $(id).addEventListener('change', function(){ this.classList.remove('inval'); }); });
   function valida(){
     var ok = true, nome = $('nome').value.trim();
     ok = marca('nome', nome.split(/\s+/).length < 2 || nome.length < 5) && ok;
@@ -176,6 +180,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 34px}
     var w = dig($('whatsapp').value); ok = marca('whatsapp', w.length < 10 || w.length > 13) && ok;
     ok = marca('cpf', !cpfOk($('cpf').value)) && ok;
     ok = marca('especialidade', !$('especialidade').value) && ok;
+    ok = marca('especialidade_outra', $('especialidade').value === 'Outra' && $('especialidade_outra').value.trim().length < 3) && ok;
     ok = marca('cidade', $('cidade').value.trim().length < 2) && ok;
     ok = marca('uf', !$('uf').value) && ok;
     ok = marca('registro', !!$('conselho').value && !$('registro').value.trim()) && ok;
@@ -188,7 +193,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 34px}
     if (!$('aceite').checked) { alerta.className = 'alerta erro'; alerta.textContent = 'Para enviar, marque a autorização de uso dos dados.'; return; }
     var at = f.querySelector('input[name=atendimento]:checked');
     var dados = { nome: $('nome').value.trim(), email: $('email').value.trim(), whatsapp: $('whatsapp').value, cpf: $('cpf').value, instagram: $('instagram').value.trim(),
-      especialidade: $('especialidade').value, conselho: $('conselho').value, registro: $('registro').value.trim(), cidade: $('cidade').value.trim(), uf: $('uf').value,
+      especialidade: $('especialidade').value === 'Outra' ? 'Outra: ' + $('especialidade_outra').value.trim() : $('especialidade').value, conselho: $('conselho').value, registro: $('registro').value.trim(), cidade: $('cidade').value.trim(), uf: $('uf').value,
       atendimento: at ? at.value : '', mensagem: $('mensagem').value.trim(), aceite: true, site: $('site').value };
     btn.disabled = true; btn.textContent = 'Enviando...';
     fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
