@@ -7,7 +7,7 @@
 //      BONIFICACAO: a NF-e sai como remessa em bonificacao (automations/nfe/README.md, "Reenvio ou brinde sem custo");
 //   2. marca o pedido de venda com "BRINDE INCLUIDO: <pedido do brinde>" e o pedido do brinde com "BRINDE DE: <venda>",
 //      para a separacao mandar os dois juntos;
-//   3. troca a tag do cliente para "BRINDE ENVIADO: ..." (nao repete);
+//   3. troca a tag do cliente para "BRINDE ENVIADO: ..." (nao repete; sem virgula, porque a Shopify quebra a tag na virgula);
 //   4. avisa a equipe no Telegram (serena-alerta).
 // Workflow n8n JCUNAiZTB65Mx9eH (publicado em 28/11/2026). Testado com pedido simulado (para no IF 'De verdade?') e
 // rascunho real criado e apagado (#D4202, R$ 0). A data da busca vai entre aspas: sem elas a Shopify corta no ':' e usa o dia todo.
@@ -70,7 +70,7 @@ const finalizar = node({ type: 'n8n-nodes-base.httpRequest', version: 4.2, confi
   jsonBody: expr("{{ JSON.stringify({ query: 'mutation($id: ID!){ draftOrderComplete(id:$id, paymentPending:false){ draftOrder{ order{ id name } } userErrors{ field message } } }', variables: { id: (($json.data || {}).draftOrderCreate || {}).draftOrder ? $json.data.draftOrderCreate.draftOrder.id : 'gid://shopify/DraftOrder/0' } }) }}"), options: { timeout: 30000 } } } });
 
 const marcar = node({ type: 'n8n-nodes-base.httpRequest', version: 4.2, config: { name: 'Marcar tags', credentials: SHOP, parameters: { method: 'POST', url: GQL, authentication: 'genericCredentialType', genericAuthType: 'httpHeaderAuth', sendBody: true, specifyBody: 'json',
-  jsonBody: expr("{{ (() => { const f = $('Filtrar').item.json; const ord = ((($json.data || {}).draftOrderComplete || {}).draftOrder || {}).order || {}; if (!ord.name) return JSON.stringify({ query: '{ shop { id } }' }); return JSON.stringify({ query: 'mutation($v:ID!,$c:ID!,$tv:[String!]!,$rem:[String!]!,$tc:[String!]!){ a: tagsAdd(id:$v, tags:$tv){ userErrors{ message } } b: tagsRemove(id:$c, tags:$rem){ userErrors{ message } } c: tagsAdd(id:$c, tags:$tc){ userErrors{ message } } }', variables: { v: f.venda_id, c: f.cliente_id, tv: ['BRINDE INCLUIDO: ' + (ord.name || 'ver pedido BONIFICACAO')], rem: [f.tag_cliente], tc: ['BRINDE ENVIADO: ' + f.brinde + ' (' + (ord.name || '?') + ', junto com ' + f.venda + ')'] } }); })() }}"), options: { timeout: 30000 } } } });
+  jsonBody: expr("{{ (() => { const f = $('Filtrar').item.json; const ord = ((($json.data || {}).draftOrderComplete || {}).draftOrder || {}).order || {}; if (!ord.name) return JSON.stringify({ query: '{ shop { id } }' }); return JSON.stringify({ query: 'mutation($v:ID!,$c:ID!,$tv:[String!]!,$rem:[String!]!,$tc:[String!]!){ a: tagsAdd(id:$v, tags:$tv){ userErrors{ message } } b: tagsRemove(id:$c, tags:$rem){ userErrors{ message } } c: tagsAdd(id:$c, tags:$tc){ userErrors{ message } } }', variables: { v: f.venda_id, c: f.cliente_id, tv: ['BRINDE INCLUIDO: ' + (ord.name || 'ver pedido BONIFICACAO')], rem: [f.tag_cliente], tc: ['BRINDE ENVIADO: ' + f.brinde + ' (' + (ord.name || '?') + ' junto com ' + f.venda + ')'] } }); })() }}"), options: { timeout: 30000 } } } });
 
 const avisar = node({ type: 'n8n-nodes-base.code', version: 2, config: { name: 'Avisar equipe', parameters: { mode: 'runOnceForEachItem', jsCode: `
 const f = $('Filtrar').item.json;

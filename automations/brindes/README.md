@@ -20,3 +20,9 @@ Produtos conhecidos (mapa `PRODUTOS` no nó Filtrar): `ImunoFosfo 90` → varian
 ou erro na criação: só avisa no Telegram (1x por dia) para incluir à mão; a tag do cliente fica até resolver.
 
 Primeiro caso: cliente do Esquenta (pedido AN-16608), tag colocada em 27/11/2026.
+
+## Primeiro uso real (30/11/2026, 23h19)
+
+Venda AN-17031 (4 frascos, paga 23h16) → brinde AN-17032 (1 ImunoFosfo 90, R$ 0, BONIFICACAO), tags nos dois pedidos e
+aviso no Telegram. Defeito achado: a tag do cliente tinha vírgula ("..., junto com ...") e a Shopify quebrou em duas tags.
+Corrigida no cliente e no nó `Marcar tags` (sem vírgula); workflow republicado.
