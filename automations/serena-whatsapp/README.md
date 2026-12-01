@@ -3293,3 +3293,18 @@ e reprocessar pulando a atribuição `irritado`). O mesmo cliente parou de novo:
 detector de humor marcar "irritado" pelas mensagens antigas (golpe, Procon), embora ele já estivesse calmo, e a pergunta
 das 18h44 ficou sem resposta. Agora a regra vale para todo repasse: `wpp_pausa_irritado_min = 15` e o reprocessar só
 olha a idade do repasse, não o motivo. Ele foi respondido às 19h08.
+
+## Avisos do Telegram desligados (01/12/2026)
+
+A pedido do Jaderson, estes avisos de rotina pararam de ir para o grupo Alertas. Os fluxos continuam fazendo o trabalho:
+
+| Aviso | Workflow | O que mudou |
+| --- | --- | --- |
+| 💊 Pílula do Dia agendada | `AN - Pílula do Dia (Grupos WhatsApp)` (`uiYe1soekUUaSki6`) | Só avisa se o áudio falhar, a fila estiver baixa, faltar grupo ou a imagem não baixar |
+| 🥗 Receita do Dia enviada | `AN - Receita do Dia (Grupos WhatsApp)` (`5ZJByEsg1RWkk9gr`) | Só avisa com estoque baixo de receitas, sem grupo ou falha na imagem |
+| 🚨 SENTINELA DE BOLHAS | `Grupos \| Sentinela de Bolhas` (`uHQeTcoIJ7DMyQDq`) | Continua reiniciando o Samuel sozinha; só avisa (tópico 289) se o restart falhar |
+| 🚀 Nova conversa no Telegram | `Serena \| Telegram` (`GwreSR7VN3bfSqaO`), node `Tratar Mensagem` | `avisarNova` virou no-op; "cliente pediu atendente" continua avisando |
+| 💠 PIX GERADO | `[Serena Tool] Gerar PIX` (`SkETGTmcqtlTR0Lp`) | Node `Avisar Telegram` desativado |
+| 🧾 BOLETO GERADO | `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) | Node `Avisar Telegram` desativado |
+
+Para religar PIX/boleto basta reativar o node `Avisar Telegram`; os outros precisam de ajuste no código.
