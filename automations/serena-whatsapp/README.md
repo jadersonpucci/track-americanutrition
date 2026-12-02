@@ -3306,6 +3306,6 @@ A pedido do Jaderson, estes avisos de rotina pararam de ir para o grupo Alertas.
 | 🚀 Nova conversa no Telegram | `Serena \| Telegram` (`GwreSR7VN3bfSqaO`), node `Tratar Mensagem` | `avisarNova` virou no-op; "cliente pediu atendente" continua avisando |
 | 💠 PIX GERADO | `[Serena Tool] Gerar PIX` (`SkETGTmcqtlTR0Lp`) | Node `Avisar Telegram` desativado |
 | 🧾 BOLETO GERADO | `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) | Node `Avisar Telegram` desativado |
-| ⚠️ ATENCAO - PRECISA DE HUMANO (02/12) | `Grupos \| Radar de Oportunidade e Risco` (`8ejWMM4ENM5PPjeH`), node `Decidir e Alertar` | Risco não vai mais ao Telegram; continua gravado em `grupo_radar` e o WhatsApp da Cris continua. Compra quente e depoimento seguem iguais |
+| ⚠️ ATENCAO - PRECISA DE HUMANO (02/12) | `Grupos \| Radar de Oportunidade e Risco` (`8ejWMM4ENM5PPjeH`), node `Decidir e Alertar` | Risco não avisa mais ninguém (nem Telegram nem WhatsApp da Cris); fica só gravado em `grupo_radar` com `alertado = false`. Compra quente e depoimento seguem iguais |
 
 Para religar PIX/boleto basta reativar o node `Avisar Telegram`; os outros precisam de ajuste no código.
