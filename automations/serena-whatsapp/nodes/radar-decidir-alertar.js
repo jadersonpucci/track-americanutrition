@@ -6,7 +6,9 @@ const EVO = 'http://evolution-api-aru6-api-1:8080';
 const EVO_KEY = 'EVOLUTION_APIKEY';
 const TG = 'http://telegram-bot-api:8081/botTELEGRAM_BOT_TOKEN/sendMessage';
 // grupo "America Nutrition Alertas" em vez do privado de uma pessoa so: a equipe inteira ve.
-// Depoimento vai para o topico 1629 (Depoimentos); compra quente e risco para o 1628 (Atendimento).
+// Depoimento vai para o topico 1629 (Depoimentos); compra quente para o 1628 (Atendimento).
+// 02/12/2026: o card de risco ("ATENCAO - PRECISA DE HUMANO") nao vai mais para o Telegram, a pedido do dono.
+// O risco continua gravado em grupo_radar e o aviso no WhatsApp da Cris continua.
 const TG_CHAT = '-1003766435449';
 const TOPICO_DEPOIMENTOS = 1629;
 const TOPICO_ATENDIMENTO = 1628;
@@ -72,7 +74,7 @@ const corpoTG = { chat_id: TG_CHAT, message_thread_id: (tipo === 'depoimento' ? 
 if (tipo === 'depoimento' && radarId) {
   corpoTG.reply_markup = { inline_keyboard: [[{ text: '\u2b50 Virar review no site', url: 'https://n8n.americanutrition.com/webhook/dep-review?t=an-dep-3Xk9Wq7Vz&id=' + radarId }]] };
 }
-await req({ method: 'POST', url: TG, headers: { 'Content-Type': 'application/json' }, body: corpoTG, json: true });
+if (tipo !== 'risco') await req({ method: 'POST', url: TG, headers: { 'Content-Type': 'application/json' }, body: corpoTG, json: true });
 if (tipo === 'risco') {
   const w = '*ATENCAO - PRECISA DE HUMANO*' + NL + NL + '_' + ctx.grupo_nome + '_' + NL + (ctx.push_name || 'sem nome') + NL + contato + NL + NL + resumo + NL + NL + String(ctx.texto).slice(0, 300);
   await req({ method: 'POST', url: EVO + '/message/sendText/Samuel', headers: { apikey: EVO_KEY, 'Content-Type': 'application/json' }, body: { number: CRIS, text: w, delay: 800, linkPreview: false }, json: true });
