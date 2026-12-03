@@ -22,7 +22,9 @@ A legenda é sorteada entre 10 modelos para não parecer padronizada (ex.: "*★
 "Olha o que Maria S. contou sobre o *ImunoFosfo* 💙", "Boa tarde, pessoal! Hoje trazemos o relato de…" com saudação
 conforme a hora, "*Quem usa, aprova* ✨ / Relato de… sobre o _ImunoFosfo_"), com emoji sorteado. Em metade dos envios
 entra o link `seguro.americanutrition.com/depoimentos` com uma de três chamadas. O produto vai sem o sufixo depois de
-" - " (ImunoPet, não "ImunoPet - Fosfo para Pets"). O card (imagem) continua o mesmo.
+" - " (ImunoPet, não "ImunoPet - Fosfo para Pets"). O card é o mesmo do painel, mas **sem a data da avaliação** no rodapé (só o produto): o reenvio chama
+`reviews-grupos` com `sem_data: true` (opção criada em 03/12 no `Entrada`/`Montar Card` do `PQpcMivb7NabvzrO`; o
+botão do painel continua com data).
 
 ## Ligar / desligar
 
