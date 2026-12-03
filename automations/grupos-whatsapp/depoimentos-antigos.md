@@ -16,6 +16,14 @@ os depoimentos 5 estrelas (sem filtro de alegação de saúde).
   `120363426145445382@g.us`) e marca `reviews.grupos_em` / `grupos_broadcast_id`, para nunca repetir. O Dispatcher
   do Samuel envia em até 1 minuto.
 
+## Legenda (03/12/2026)
+
+A legenda é sorteada entre 10 modelos para não parecer padronizada (ex.: "*★★★★★ Depoimento real de cliente*",
+"Olha o que Maria S. contou sobre o *ImunoFosfo* 💙", "Boa tarde, pessoal! Hoje trazemos o relato de…" com saudação
+conforme a hora, "*Quem usa, aprova* ✨ / Relato de… sobre o _ImunoFosfo_"), com emoji sorteado. Em metade dos envios
+entra o link `seguro.americanutrition.com/depoimentos` com uma de três chamadas. O produto vai sem o sufixo depois de
+" - " (ImunoPet, não "ImunoPet - Fosfo para Pets"). O card (imagem) continua o mesmo.
+
 ## Ligar / desligar
 
 `serena_config.depoimentos_antigos` = `on` (padrão) ou `off`.
