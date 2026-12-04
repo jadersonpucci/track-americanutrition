@@ -107,7 +107,9 @@ A thread agora separa as mensagens por dia e mostra o canal de cada uma.
 ## Contexto e pedidos pelo telefone (Core)
 
 O `[Serena] Core` carrega as últimas 20 mensagens do contato (qualquer canal, qualquer data) mais os fatos de
-`serena_fatos`. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
+`serena_fatos`. **04/12/2026:** passa a carregar todas as mensagens das últimas 36 h, com mínimo de 20 e teto de 60, e
+sem os "Só um instante…" (`autor = 'ack'`). Caso real: a cliente mandou nome, endereço, bairro e e-mail às 11h31 e
+o CPF/CEP às 23h27; com só 20 mensagens os dados da manhã tinham saído do contexto e a Serena pediu tudo de novo. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
 entrega ou rastreio, chamar `buscar_pedido_telefone` com o número do WhatsApp sem pedir nada ao cliente e, se
 for o caso, `consultar_status_pedido` com o rastreio do pedido mais recente.
 
