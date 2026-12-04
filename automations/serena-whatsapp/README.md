@@ -3325,3 +3325,13 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
   vez de negar. Sem nada, a nota deixa de dizer "NAO tem" e proibe garantir que nada se repete.
 - Ao publicar, entrou junto o rascunho de 09/11 do "Gerenciar", que le as chaves do no desligado
   "Chaves (nao apagar)". Esse no precisa estar preenchido para a ferramenta consultar o banco.
+
+## Inbox: assinatura do atendente e aviso falso (04/12/2026)
+
+- **Assinatura**: o "Saida Painel -> Samuel" (BTJBa03LiBillfHy) manda a primeira mensagem de cada atendente como
+  `*Samuel - America Nutrition:*` + quebra de linha + texto. Mensagens seguintes do mesmo atendente em 30 min saem sem
+  cabecalho. Autor `equipe*` vira "Equipe"; `celular`, `agente`, `painel` e vazio saem sem assinatura. O texto gravado
+  no banco nao muda.
+- **Aviso falso**: a API do Inbox avisava "ainda nao existe adaptador de saida para o canal whatsapp" em todo envio,
+  porque a mensagem nasce `entregue=false` e quem entrega e o cron de 1 min. Novo no "Limpar Aviso" no Painel API
+  (`nodes/painel-api-limpar-aviso.js`) tira o aviso para WhatsApp e Telegram.
