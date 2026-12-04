@@ -122,6 +122,25 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------
+-- 5o dia util do mes: prazo do salario (CLT art. 459). Conta segunda a
+-- sabado (IN MTb 1/1989: sabado e dia util), pula domingo e feriado
+-- nacional, inclusive Sexta-feira Santa. Usado pelo gerador de previstos.
+-- ---------------------------------------------------------------------
+create or replace function fin_quinto_dia_util(p_mes date) returns date language plpgsql immutable as $f$
+declare d date := date_trunc('month', p_mes)::date; n int := 0; y int := extract(year from p_mes)::int; a int; b int; c int; dd int; e int; f int; g int; h int; i int; k int; l int; m int; pascoa date;
+begin
+  a := y % 19; b := y / 100; c := y % 100; dd := b / 4; e := b % 4; f := (b + 8) / 25; g := (b - f + 1) / 3;
+  h := (19 * a + b - dd - g + 15) % 30; i := c / 4; k := c % 4; l := (32 + 2 * e + 2 * i - h - k) % 7; m := (a + 11 * h + 22 * l) / 451;
+  pascoa := make_date(y, (h + l - 7 * m + 114) / 31, ((h + l - 7 * m + 114) % 31) + 1);
+  loop
+    if extract(dow from d) <> 0 and to_char(d, 'MM-DD') not in ('01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25') and d <> pascoa - 2 then
+      n := n + 1; if n = 5 then return d; end if;
+    end if;
+    d := d + 1;
+  end loop;
+end $f$;
+
+-- ---------------------------------------------------------------------
 -- 2) Recorrências previstas
 --    Pares contato+categoria de despesas que aparecem em 6+ dos últimos 9
 --    meses viram lançamentos "Previsto" nos próximos meses (valor mediano,
@@ -201,6 +220,8 @@ begin
         continue;
       end if;
       venc := least(m + (greatest(round(r.dia_med)::int, 1) - 1), (m + interval '1 month - 1 day')::date);
+      -- 04/12/2026: salario vence sempre no 5o dia util do mes (fin_quinto_dia_util), nao no dia mediano do historico
+      if exists (select 1 from categorias c5 where c5.id = r.categoria_id and c5.nome ilike 'sal_rios') then venc := fin_quinto_dia_util(m); end if;
       -- no mês corrente só cria se o dia ainda não passou (senão nasceria atrasado)
       if i = 0 and venc < current_date then continue; end if;
       insert into lancamentos (empresa_id, tipo, descricao, valor, vencimento, competencia, categoria_id, contato_id, conta_id, forma_pagamento, status, baixas, tags, recorrencia, recorrencia_id, origem, origem_ref)
