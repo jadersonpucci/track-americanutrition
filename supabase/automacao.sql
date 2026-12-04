@@ -139,7 +139,8 @@ begin
              sum(l.valor) as valor, min(extract(day from l.vencimento))::int as dia
       from lancamentos l
       where l.empresa_id = p_empresa and l.deletado_em is null and l.status <> 'cancelado' and l.tipo = 'pagar'
-        and l.origem <> 'recorrencia' and l.contato_id is not null and l.categoria_id is not null
+        -- 04/12/2026: previsto que foi pago (tem baixa) conta como pagamento real no mes em que nao ha outro lancamento real do mesmo contato/categoria (sem somar em dobro); sem isso, quem paga sempre em cima do previsto nunca atualiza o valor (salario reajustado voltava ao antigo)
+        and (l.origem <> 'recorrencia' or (jsonb_array_length(coalesce(l.baixas, '[]'::jsonb)) > 0 and not exists (select 1 from lancamentos r2 where r2.empresa_id = l.empresa_id and r2.deletado_em is null and r2.status <> 'cancelado' and r2.tipo = 'pagar' and r2.origem <> 'recorrencia' and r2.contato_id = l.contato_id and r2.categoria_id = l.categoria_id and date_trunc('month', coalesce(r2.competencia, r2.vencimento)) = date_trunc('month', coalesce(l.competencia, l.vencimento))))) and l.contato_id is not null and l.categoria_id is not null
         and coalesce(l.competencia, l.vencimento) >= (date_trunc('month', current_date) - interval '9 months')::date
         and coalesce(l.competencia, l.vencimento) < (date_trunc('month', current_date) + interval '1 month')::date
       group by 1, 2, 3
@@ -226,7 +227,9 @@ end $$;
 
 -- Remove o previsto quando o lançamento real do mesmo contato e mês existe
 -- (mesma categoria, ou valor até 15% de diferença). Só mexe em previstos
--- ainda sem baixa.
+-- ainda sem baixa. O critério de valor não vale para lançamento manual de
+-- outra categoria (04/12/2026: o 13º de R$ 4.500 apagaria o salário de R$ 4.500
+-- do mesmo mês).
 create or replace function fin_recorrencias_conciliar(p_empresa uuid) returns int language plpgsql as $$
 declare n int;
 begin
@@ -237,7 +240,7 @@ begin
       select 1 from lancamentos b
       where b.empresa_id = a.empresa_id and b.deletado_em is null and b.id <> a.id and b.origem <> 'recorrencia' and b.tipo = 'pagar' and b.status <> 'cancelado'
         and b.contato_id = a.contato_id and date_trunc('month', coalesce(b.competencia, b.vencimento)) = date_trunc('month', a.competencia)
-        and (b.categoria_id = a.categoria_id or abs(b.valor - a.valor) <= greatest(50, a.valor * 0.15)));
+        and (b.categoria_id = a.categoria_id or (b.origem <> 'manual' and abs(b.valor - a.valor) <= greatest(50, a.valor * 0.15))));
   get diagnostics n = row_count;
   return n;
 end $$;
