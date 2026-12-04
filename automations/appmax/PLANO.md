@@ -56,6 +56,11 @@ Assinaturas: 19 ativas + 12 pausadas no cartão (cartão salvo no Pagar.me: `ass
 
 ## Etapas
 
+**Status 04/12/2026:** etapas 1 a 7 e o painel de virada estao prontos e publicados, desligados (ver README.md). Faltam as
+credenciais, o teste no sandbox, as decisoes de Pix/assinaturas e as ferramentas da Serena (gerar Pix/boleto pelo chat
+continuam no Inter/Pagar.me; dependem da resposta da AppMax sobre o IP).
+
+
 1. **Base (sandbox).** Credencial OAuth da AppMax no n8n (nunca no código). Workflow `AppMax API` com cache do token e ações
    cliente/pedido/pagamento/consulta/estorno/rastreio. Tabela de pagamentos neutra (gateway + ids) no lugar de `pagarme_orders`, ou
    `appmax_orders` espelhando as mesmas colunas, para os relatórios, lembretes e painéis não quebrarem.
