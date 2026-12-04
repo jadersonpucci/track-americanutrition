@@ -7,9 +7,11 @@ const EVO = { httpHeaderAuth: { id: 'PgPwcyexFAbimWtd', name: 'Evolution Samuel'
 const cron = trigger({ type: 'n8n-nodes-base.scheduleTrigger', version: 1.3, config: { name: 'A cada 1 minuto', parameters: { rule: { interval: [{ field: 'minutes', minutesInterval: 1 }] } } }, output: [{ timestamp: '2026-09-03T12:00:00Z' }] });
 
 const pendentes = node({ type: 'n8n-nodes-base.postgres', version: 2.6, config: { name: 'Pendentes do Painel', parameters: { operation: 'executeQuery',
-  // 04/12/2026: assinatura do atendente ("*Samuel - America Nutrition:*") na primeira mensagem; as seguintes do mesmo
-  // atendente em 30 min saem sem cabecalho. So no envio: o texto gravado em serena_mensagens continua limpo.
-  query: "select m.id::text as id, case when s.nome is not null and not exists (select 1 from serena_mensagens a where a.contato_id = m.contato_id and a.id <> m.id and a.papel = 'humano' and a.canal = 'whatsapp' and a.autor = m.autor and a.criado_em < m.criado_em and a.criado_em > m.criado_em - interval '30 minutes') then '*' || s.nome || ' - America Nutrition:*' || E'\\n' || m.texto else m.texto end as texto, regexp_replace(c.telefone, '\\D', '', 'g') as number from serena_mensagens m join serena_contatos c on c.id = m.contato_id cross join lateral (select case when coalesce(btrim(m.autor), '') in ('', 'agente', 'painel', 'celular') then null when m.autor ilike 'equipe%' then 'Equipe' else initcap(btrim(m.autor)) end as nome) s where m.papel = 'humano' and m.canal = 'whatsapp' and m.entregue = false and coalesce(m.autor, '') <> 'celular' and m.criado_em > now() - interval '24 hours' and c.telefone is not null and length(regexp_replace(c.telefone, '\\D', '', 'g')) between 10 and 15 order by m.criado_em asc limit 20",
+  // 04/12/2026: assinatura do atendente ("*Samuel - America Nutrition:*") sempre, menos quando a mensagem anterior da
+  // conversa e do mesmo atendente ha menos de 10 min. So no envio: o texto gravado continua limpo.
+  // Fila travada: cada mensagem pega e marcada entrega_erro='enviando@<epoch>' (FOR UPDATE SKIP LOCKED); o webhook
+  // "Enviar Agora" e o cron de 1 min podem rodar juntos sem mandar em dobro. Falha volta para a fila depois de 2 min.
+  query: "with alvo as (select m.id from serena_mensagens m join serena_contatos c on c.id = m.contato_id where m.papel = 'humano' and m.canal = 'whatsapp' and m.entregue = false and coalesce(m.autor, '') <> 'celular' and m.criado_em > now() - interval '24 hours' and c.telefone is not null and length(regexp_replace(c.telefone, '\\D', '', 'g')) between 10 and 15 and (coalesce(m.entrega_erro, '') not like 'enviando@%' or split_part(m.entrega_erro, '@', 2)::numeric < extract(epoch from now()) - 120) order by m.criado_em asc limit 20 for update of m skip locked), cl as (update serena_mensagens u set entrega_erro = 'enviando@' || extract(epoch from now())::bigint from alvo where u.id = alvo.id returning u.id) select m.id::text as id, case when s.nome is not null and not coalesce((select p.papel = 'humano' and p.autor = m.autor and p.criado_em > m.criado_em - interval '10 minutes' from serena_mensagens p where p.contato_id = m.contato_id and p.id <> m.id and p.criado_em < m.criado_em and coalesce(p.autor, '') <> 'ack' order by p.criado_em desc limit 1), false) then '*' || s.nome || ' - America Nutrition:*' || E'\\n' || m.texto else m.texto end as texto, regexp_replace(c.telefone, '\\D', '', 'g') as number from serena_mensagens m join cl on cl.id = m.id join serena_contatos c on c.id = m.contato_id cross join lateral (select case when coalesce(btrim(m.autor), '') in ('', 'agente', 'painel', 'celular') then null when m.autor ilike 'equipe%' then 'Equipe' else initcap(btrim(m.autor)) end as nome) s order by m.criado_em asc",
   options: { queryBatching: 'single' } }, credentials: PG }, output: [{ id: '1', texto: 'Oi, aqui e o Rafael do atendimento', number: '5511999999999' }] });
 
 const enviar = node({ type: 'n8n-nodes-base.httpRequest', version: 4.2, config: { name: 'Enviar pelo Samuel', parameters: {
@@ -23,8 +25,10 @@ const conferir = node({ type: 'n8n-nodes-base.code', version: 2, config: { name:
   output: [{ entregues: 1, falhas: [], payload: '["1"]' }] });
 
 const marcar = node({ type: 'n8n-nodes-base.postgres', version: 2.6, config: { name: 'Marcar Entregues', parameters: { operation: 'executeQuery',
-  query: 'update serena_mensagens set entregue = true where id::text in (select jsonb_array_elements_text($1::jsonb)) returning id::text as id',
+  query: 'update serena_mensagens set entregue = true, entrega_erro = null where id::text in (select jsonb_array_elements_text($1::jsonb)) returning id::text as id',
   options: { queryReplacement: expr('{{ [$json.payload] }}'), queryBatching: 'single' } }, credentials: PG }, output: [{ id: '1' }] });
+
+const agora = trigger({ type: 'n8n-nodes-base.webhook', version: 2.1, config: { name: 'Enviar Agora', parameters: { httpMethod: 'POST', path: 'serena-inbox-enviar-agora', responseMode: 'onReceived', options: {} } }, output: [{ body: {} }] });
 
 const configIn = trigger({ type: 'n8n-nodes-base.webhook', version: 2.1, config: { name: 'Config IN', parameters: { httpMethod: 'GET', path: 'serena-wpp-config', responseMode: 'lastNode', responseData: 'firstEntryJson', options: {} } }, output: [{ query: { t: 'TOKEN', chave: 'wpp_modo', valor: 'producao' } }] });
 
@@ -49,5 +53,6 @@ const notaConfig = sticky('## Config da Serena no WhatsApp\n\nGET /webhook/seren
 
 export default workflow('serena-wpp-saida-config', '[Serena WhatsApp] Saida Painel -> Samuel + Config')
   .add(cron).to(pendentes).to(enviar).to(conferir).to(marcar)
+  .add(agora).to(pendentes)
   .add(configIn).to(validarConfig).to(gravarConfig).to(lerConfig).to(responderConfig)
   .add(notaSaida).add(notaConfig);

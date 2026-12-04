@@ -3328,10 +3328,13 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
 
 ## Inbox: assinatura do atendente e aviso falso (04/12/2026)
 
-- **Assinatura**: o "Saida Painel -> Samuel" (BTJBa03LiBillfHy) manda a primeira mensagem de cada atendente como
-  `*Samuel - America Nutrition:*` + quebra de linha + texto. Mensagens seguintes do mesmo atendente em 30 min saem sem
-  cabecalho. Autor `equipe*` vira "Equipe"; `celular`, `agente`, `painel` e vazio saem sem assinatura. O texto gravado
+- **Assinatura**: o "Saida Painel -> Samuel" (BTJBa03LiBillfHy) manda `*Samuel - America Nutrition:*` + quebra de
+  linha + texto. So sai sem cabecalho quando a mensagem anterior da conversa e do mesmo atendente ha menos de 10 min. Autor `equipe*` vira "Equipe"; `celular`, `agente`, `painel` e vazio saem sem assinatura. O texto gravado
   no banco nao muda.
 - **Aviso falso**: a API do Inbox avisava "ainda nao existe adaptador de saida para o canal whatsapp" em todo envio,
   porque a mensagem nasce `entregue=false` e quem entrega e o cron de 1 min. Novo no "Limpar Aviso" no Painel API
   (`nodes/painel-api-limpar-aviso.js`) tira o aviso para WhatsApp e Telegram.
+- **Envio na hora**: o "Limpar Aviso" dispara `POST /webhook/serena-inbox-enviar-agora` (no "Enviar Agora" do mesmo
+  workflow) a cada mensagem de WhatsApp enviada pelo Inbox; antes so o cron de 1 min entregava. A fila trava cada
+  mensagem com `entrega_erro = 'enviando@<epoch>'` (FOR UPDATE SKIP LOCKED), entao webhook e cron juntos nao duplicam;
+  falha volta para a fila em 2 min.
