@@ -3311,3 +3311,17 @@ A pedido do Jaderson, estes avisos de rotina pararam de ir para o grupo Alertas.
 | ⚠️ ATENCAO - PRECISA DE HUMANO (02/12) | `Grupos \| Radar de Oportunidade e Risco` (`8ejWMM4ENM5PPjeH`), node `Decidir e Alertar` | Risco não avisa mais ninguém (nem Telegram nem WhatsApp da Cris); fica só gravado em `grupo_radar` com `alertado = false`. Compra quente e depoimento seguem iguais |
 
 Para religar PIX/boleto basta reativar o node `Avisar Telegram`; os outros precisam de ajuste no código.
+
+## Assinatura nao localizada: fallback por e-mail (04/12/2026)
+
+Caso de um assinante: o WhatsApp da assinatura estava gravado truncado e o contato nao tinha e-mail salvo. Ele
+pediu para cancelar e passou o e-mail na conversa, mas o Core so repassa a `gerenciar_assinatura` o e-mail do
+cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu que nada ia se repetir.
+
+- Novo no **Fallback e-mail** no workflow `[Serena Tool] Assinatura` (WfxlFkDA9U9yYeR7), entre "Fidelidade 30%"
+  e "Resposta" (`nodes/assinatura-fallback-email.js`). Quando o "Gerenciar" nao acha a assinatura, tenta de novo com
+  os e-mails que o cliente escreveu na conversa (120 dias) e com o e-mail da Shopify achado pelo telefone, chamando
+  a propria ferramenta (`_fallback: true`). Sem achar, mas com pedido tag `ASSINATURA`, manda a Serena escalar em
+  vez de negar. Sem nada, a nota deixa de dizer "NAO tem" e proibe garantir que nada se repete.
+- Ao publicar, entrou junto o rascunho de 09/11 do "Gerenciar", que le as chaves do no desligado
+  "Chaves (nao apagar)". Esse no precisa estar preenchido para a ferramenta consultar o banco.
