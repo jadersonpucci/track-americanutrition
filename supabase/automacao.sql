@@ -123,8 +123,9 @@ end $$;
 
 -- ---------------------------------------------------------------------
 -- 5o dia util do mes: prazo do salario (CLT art. 459). Conta segunda a
--- sabado (IN MTb 1/1989: sabado e dia util), pula domingo e feriado
--- nacional, inclusive Sexta-feira Santa. Usado pelo gerador de previstos.
+-- sexta (decisao do Jaderson em 04/12/2026: sabado nao conta), pula sabado,
+-- domingo e feriado nacional, inclusive Sexta-feira Santa. Usado pelo
+-- gerador de previstos.
 -- ---------------------------------------------------------------------
 create or replace function fin_quinto_dia_util(p_mes date) returns date language plpgsql immutable as $f$
 declare d date := date_trunc('month', p_mes)::date; n int := 0; y int := extract(year from p_mes)::int; a int; b int; c int; dd int; e int; f int; g int; h int; i int; k int; l int; m int; pascoa date;
@@ -133,7 +134,7 @@ begin
   h := (19 * a + b - dd - g + 15) % 30; i := c / 4; k := c % 4; l := (32 + 2 * e + 2 * i - h - k) % 7; m := (a + 11 * h + 22 * l) / 451;
   pascoa := make_date(y, (h + l - 7 * m + 114) / 31, ((h + l - 7 * m + 114) % 31) + 1);
   loop
-    if extract(dow from d) <> 0 and to_char(d, 'MM-DD') not in ('01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25') and d <> pascoa - 2 then
+    if extract(dow from d) not in (0, 6) and to_char(d, 'MM-DD') not in ('01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25') and d <> pascoa - 2 then
       n := n + 1; if n = 5 then return d; end if;
     end if;
     d := d + 1;
