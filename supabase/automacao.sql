@@ -400,6 +400,33 @@ end $$;
 --    fin_sync_staging): classifica pendentes, concilia previstos com o
 --    real, estende as recorrências e limpa anexos órfãos.
 -- ---------------------------------------------------------------------
+-- 04/12/2026: transferencias semanais fixas (ex.: R$ 100 toda segunda, banco -> Caixa). O lancamento mais recente do grupo
+-- (recorrencia_id) e o modelo; recorrencia: {freq:'semanal', inicio:'AAAA-MM-DD' (uma segunda), ativo:true, ate?:data}.
+-- Cria uma transferencia por semana a partir do dia (hora de Brasilia); semana apagada a mao nao volta (origem_ref unico).
+-- Para parar: recorrencia.ativo=false no lancamento mais recente. Futuras nao sao criadas antes do dia porque v_saldos
+-- soma transferencias sem olhar a data.
+create or replace function fin_transferencias_semanais(p_empresa uuid) returns int language plpgsql as $$
+declare t record; d date; hoje date := (now() at time zone 'America/Sao_Paulo')::date; n int := 0; k int;
+begin
+  for t in select * from (select distinct on (l.recorrencia_id) l.* from lancamentos l
+      where l.empresa_id = p_empresa and l.deletado_em is null and l.tipo = 'transferencia' and l.recorrencia->>'freq' = 'semanal'
+        and l.recorrencia ? 'inicio' and l.recorrencia_id is not null
+      order by l.recorrencia_id, l.vencimento desc, l.criado_em desc) x
+    where coalesce((x.recorrencia->>'ativo')::boolean, true)
+  loop
+    d := (t.recorrencia->>'inicio')::date;
+    while d <= hoje and ((t.recorrencia->>'ate') is null or d <= (t.recorrencia->>'ate')::date) loop
+      insert into lancamentos (empresa_id, tipo, descricao, valor, vencimento, competencia, contato_id, conta_id, conta_destino_id, forma_pagamento, status, baixas, tags, referencia, observacoes, recorrencia, recorrencia_id, origem, origem_ref)
+      values (p_empresa, 'transferencia', t.descricao, t.valor, d, date_trunc('month', d)::date, t.contato_id, t.conta_id, t.conta_destino_id, 'transferencia', 'pago', '[]'::jsonb, t.tags,
+              'Semana de ' || to_char(d, 'DD/MM'), t.observacoes, t.recorrencia || jsonb_build_object('semana', d), t.recorrencia_id, 'recorrencia', 'semanal:' || t.recorrencia_id || ':' || d)
+      on conflict (empresa_id, origem, origem_ref) where origem_ref is not null do nothing;
+      get diagnostics k = row_count; n := n + k;
+      d := d + 7;
+    end loop;
+  end loop;
+  return n;
+end $$;
+
 create or replace function fin_rotina(p_empresa uuid) returns jsonb language plpgsql as $$
 declare cls int; conc int; ger jsonb; orf int; com jsonb;
 begin
@@ -408,5 +435,6 @@ begin
   ger := fin_recorrencias_gerar(p_empresa, 6);
   com := fin_comissoes_prever(p_empresa);
   orf := fin_anexos_limpar();
+  perform fin_transferencias_semanais(p_empresa);
   return jsonb_build_object('ok', true, 'classificados', cls, 'previstos_removidos', conc, 'previstos_criados', ger->'criados', 'pares', ger->'pares', 'comissoes', com, 'anexos_orfaos', orf);
 end $$;
