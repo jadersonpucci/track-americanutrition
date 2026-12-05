@@ -52,7 +52,9 @@ Todos os nós `api.pagar.me` usam autenticação `httpBasicAuth` (a credencial P
   - `DELETE /core/v5/charges/{ch_}`
 - **Função:** estorno automático do cartão. Boleto vira aviso manual.
 - **Dados:** idempotência em staticData. Avisos no Telegram, tópico 13.
-- **Atenção:** parece duplicar o iRJF. Ver Dúvidas.
+- **DESLIGADO em 05/12/2026** (pedido do Jaderson). Duplicava o iRJF: no AN-16610 os dois rodaram, este estornou primeiro e o
+  iRJF gravou `erro` no `estornos_log`. Fica só o iRJF, que estorna cartão e Pix e grava `estornos_log`. Diferença: quando o
+  iRJF não acha o pagamento de origem, o caso fica `manual` (este ainda tentava casar por e-mail e valor).
 
 ### 5. 1gTQlcjAjOAXVNBP · AN - Pagar.me Sync (Supabase) (fora do TSV)
 - **Gatilho:** cron de 15 min (janela de 6h, mais um passe de 15 dias uma vez por hora) e `POST /webhook/pagarme-sync {since,until}`.
