@@ -3446,3 +3446,8 @@ pendente ela só mandava lembrete, e a proposta 10 (16/11) ficou parada, além d
 - **Inbox** (05/12/2026): a ficha aparece no topo da aba Resumo da ficha 360 ("Ficha do cliente", com a data da última
   atualização). A ação `ficha360` do `[Serena] Painel API` devolve `ficha_ia` (`serena_fichas`); `inbox.html` publicado no asset
   `assets/serena_inbox.html` do tema 153190498476.
+- **Decisões da equipe (05/12/2026)**, gravadas no mesmo bloco do topo dos adendos: parcelamento até 12x, sendo até 3x sem
+  juros; pode contar a história do Dr. Gilberto Chierice (o químico atual continua em sigilo); "empresa de brasileiros,
+  fundada nos Estados Unidos"; wa.me/13472225493 é o WhatsApp da Serena; order bump do Ômega 3 sem cupom (nada de
+  OMEGA_UP_F, OMEGA_UP_10 ou IMUNOFOSFO). Os dois cupons OMEGA_UP existem na Shopify desde 29/03/2026 (10% no Ômega, usado
+  5 vezes; frete grátis para um grupo de clientes, usado 3 vezes) e continuam ativos.
