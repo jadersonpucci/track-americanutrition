@@ -3378,8 +3378,9 @@ vezes a busca por telefone já acha os pedidos.
   cadastro ligado nem e-mail. O e-mail do contato não é mexido, então assinatura e Estrelas não mudam.
 - **Usar** ([`nodes/tool-telefone-ligado.sql`](nodes/tool-telefone-ligado.sql) + [`nodes/tool-telefone-avaliar.js`](nodes/tool-telefone-avaliar.js)):
   na ferramenta de pedidos por telefone, se a Shopify não acha o número, o nó "Cadastro ligado" pega o cadastro ligado pela
-  Serena e o "Avaliar resposta cliente" busca o cliente por ele. A resposta sai com e-mail e telefone mascarados. Só vale
-  ligação feita pela Serena: os 6.284 `shopify_customer_id` antigos de importação (até 03/09/2026) não entram.
+  Serena e o "Avaliar resposta cliente" busca o cliente por ele. A resposta sai com e-mail e telefone mascarados. Vale a
+  ligação feita pela Serena (preferida) e, desde 05/12, também os 6.284 `shopify_customer_id` antigos de importação (até
+  03/09/2026); amostra de 12 conferida contra a Shopify, 12 com o mesmo e-mail.
 - **Oferta depois de reembolso** (05/12/2026, achado no teste da ligação): o "Aplicar Regras" também tira oferta de compra
   quando a própria resposta afirma que algo foi reembolsado, estornado ou cancelado, mesmo que a última mensagem do cliente
   não tenha palavra de suporte (ex.: ele só respondeu o nome). Falar de política numa venda ("tem devolução", "pode ser
