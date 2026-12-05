@@ -3410,3 +3410,36 @@ Cérebro, no "Regras de Atendimento" ([`nodes/core-regras-atendimento.js`](nodes
   mínimo `auditoria_amostra`, máximo `auditoria_max` = 40), começando pelas que tiveram handoff, assunto sensível
   (reembolso, cancelamento, Procon, atraso...) ou fala marcada `revisar:`. As chaves novas ficam em `serena_config`
   (sem elas, valem os padrões).
+
+## Serena mais inteligente: aprendizado semanal, base organizada e ficha do cliente (05/12/2026)
+
+**1. Aprendizado semanal** (`[Serena] Proposta Semanal da Base v2`, `LBHZpr2vCgrWMzpk`, segunda 7h45 BRT; código em
+[`proposta-base-v2/`](proposta-base-v2/)). Substitui a v1 (`uAMAhYyFsr1fMQPx`, despublicada), que travava: com uma proposta
+pendente ela só mandava lembrete, e a proposta 10 (16/11) ficou parada, além de sair cortada no limite de tokens.
+- Lê as lacunas abertas, as correções da equipe, **os problemas que a auditoria diária achou** (nota ≤ 7 ou fato errado,
+  invenção, pergunta ignorada) e os itens não aprovados da proposta anterior. Pede até 8 adendos (Opus, `base_proposta_modelo`).
+- Proposta pendente há 6+ dias vira `substituida` e os itens dela entram de novo para reavaliação; antes disso, só lembrete.
+- Sem chave no código: banco pelo nó Postgres, aviso pelo `/webhook/serena-alerta` (Telegram 289) com o link da página de
+  aprovação de sempre (`/webhook/serena-base-proposta`). Texto de saúde fora da base vira item `pergunta` (equipe define).
+- O repasse `claude-call` corta em 120 s; por isso effort `low` e textos curtos.
+- Primeira rodada (05/12): proposta 11, 8 itens; a 10 ficou `substituida`; 66 lacunas fechadas como ruído/já cobertas.
+
+**2. Base organizada** (scripts em [`base-revisao/`](base-revisao/)).
+- `serena_config.system_prompt` (adendos) agrupado por tema, sem mudar o texto de nenhum adendo (60 mantidos, conferido),
+  e uma seção "ADENDOS NOVOS" no fim, onde a página de aprovação continua anexando. Cópia antiga em `system_prompt_backup_20261205`.
+- Saíram os 4 adendos de promoção vencida (Esquenta e Black Friday 2026); entrou um aviso curto de promoção encerrada.
+- Análise da base inteira + adendos (Opus, duas chamadas em paralelo; resultado em `serena_config.base_revisao_20261205`):
+  15 contradições, 15 trechos desatualizados, 10 repetições. Os que um adendo aprovado já resolvia entraram como um bloco
+  "ONDE A BASE DIVERGE DOS ADENDOS" no topo dos adendos (Cris, médico, "sem contraindicações", rins, estudos, comparar com
+  concorrente, PIX 24 h, desconto só IMUNOFOSFO, revenda, compra para terceiros, link dos depoimentos, promoção do Plus 180).
+  O texto da base em si não foi mexido. Os que dependem de decisão ficaram para a equipe.
+
+**3. Ficha do cliente** (`[Serena] Ficha do Cliente`, `9omOG1tk1Qn9dq6i`, a cada 15 min; código em [`ficha-cliente/`](ficha-cliente/)).
+- Tabela `serena_fichas(contato_id, ficha, fonte_ate, atualizado_em, modelo)`. Contato com mensagem nova (parado há 30+ min)
+  ganha uma ficha curta feita pelo Haiku 5.5 a partir de `serena_fatos`, dos pedidos e das últimas 40 mensagens: quem é,
+  saúde relatada, uso, compras, preferências, combinados e pendências, atenção. Até 40 por rodada (`ficha_lote`);
+  desligar com `ficha_ativa = off`.
+- Core, "Carregar Contexto" ([`nodes/core-carregar-contexto.sql`](nodes/core-carregar-contexto.sql)): a ficha entra em
+  primeiro lugar no bloco de fatos; os fatos automáticos (`whatsapp_auto`) que a ficha já cobre saem, e notas vencidas
+  também (Esquenta, "atendimento devolvido" com 3+ dias, "retirada correios" com 20+ dias). Notas da equipe e do sistema ficam.
+  Antes, o contato acumulava fatos soltos e repetidos ("compra 7", "saude 5") e notas de promoção vencida.
