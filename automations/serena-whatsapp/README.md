@@ -3443,3 +3443,6 @@ pendente ela só mandava lembrete, e a proposta 10 (16/11) ficou parada, além d
   primeiro lugar no bloco de fatos; os fatos automáticos (`whatsapp_auto`) que a ficha já cobre saem, e notas vencidas
   também (Esquenta, "atendimento devolvido" com 3+ dias, "retirada correios" com 20+ dias). Notas da equipe e do sistema ficam.
   Antes, o contato acumulava fatos soltos e repetidos ("compra 7", "saude 5") e notas de promoção vencida.
+- **Inbox** (05/12/2026): a ficha aparece no topo da aba Resumo da ficha 360 ("Ficha do cliente", com a data da última
+  atualização). A ação `ficha360` do `[Serena] Painel API` devolve `ficha_ia` (`serena_fichas`); `inbox.html` publicado no asset
+  `assets/serena_inbox.html` do tema 153190498476.
