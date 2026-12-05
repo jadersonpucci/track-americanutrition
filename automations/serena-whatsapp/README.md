@@ -3451,3 +3451,22 @@ pendente ela só mandava lembrete, e a proposta 10 (16/11) ficou parada, além d
   fundada nos Estados Unidos"; wa.me/13472225493 é o WhatsApp da Serena; order bump do Ômega 3 sem cupom (nada de
   OMEGA_UP_F, OMEGA_UP_10 ou IMUNOFOSFO). Os dois cupons OMEGA_UP existem na Shopify desde 29/03/2026 (10% no Ômega, usado
   5 vezes; frete grátis para um grupo de clientes, usado 3 vezes) e continuam ativos.
+
+## Histórico de pedidos no contexto da Serena (05/12/2026)
+
+Pedido do Jaderson: a Serena precisa saber o status e o histórico completo dos pedidos (onde está, quando foi enviado, quando foi recebido, data do último pedido).
+
+Antes ela via só os 3 últimos pedidos do `serena_pedidos_cache` com status "Enviado" (mesmo para pedido entregue) e sem datas de postagem ou entrega.
+
+Agora:
+
+- **Workflow `[Serena] Historico de Pedidos`** (`dqpJd6C536xil5K6`, a cada 5 min, publicado). Código em `historico-pedidos/`.
+  - Escolhe contatos que falaram nas últimas 6 h e cujo histórico é mais velho que a última mensagem (e tem 10+ min) ou que 3 h; depois faz a carga inicial de quem falou nos últimos 45 dias. Lote de 30 (`historico_pedidos_lote`), liga/desliga em `historico_pedidos_ativo`.
+  - Fontes: `/webhook/buscar-pedidos-telefone` (acha o cliente), Shopify `customers/{id}/orders.json` (pagamento, cancelamento, estorno, envio, todos os pedidos) e o motor do track `/webhook/rastreio/buscar` (postagem, último evento e local, previsão, entrega e quem recebeu).
+  - Rastreio já entregue fica guardado em `serena_pedidos_status.pedidos` e não é consultado de novo. Consulta até 8 rastreios por contato, só de pedidos do último ano.
+  - Pedido antigo com rastreio parado há mais de 30 dias não vira "em trânsito / prazo vencido": sai como "rastreio sem atualização desde dd/mm", com a ordem de não afirmar entrega nem atraso sem `consultar_status_pedido`.
+- **Tabela `serena_pedidos_status`** (`contato_id` pk, `telefone`, `texto`, `pedidos` jsonb, `total`, `ultimo_pedido_em`, `atualizado_em`).
+- **Core / Carregar Contexto** lê o texto como o fato "historico de pedidos (dados do sistema...)", logo depois da ficha, se tiver menos de 2 dias. O Cérebro não foi alterado.
+
+Exemplo de linha:
+`- AN-17038 · pedido 01/12/2026 · 1x ImunoFosfo (Tradicionais / 60 Caps) · R$ 261,49 · pago (Banco Inter) · postado em 01/12 via Correios ENCOMENDA PAC, codigo AP... · EM TRANSITO: ultimo evento 04/12 "Objeto em transferência" CURITIBA/PR -> GUARAPUAVA/PR; previsao 14/12 (no prazo)`
