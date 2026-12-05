@@ -3338,3 +3338,15 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
   workflow) a cada mensagem de WhatsApp enviada pelo Inbox; antes so o cron de 1 min entregava. A fila trava cada
   mensagem com `entrega_erro = 'enviando@<epoch>'` (FOR UPDATE SKIP LOCKED), entao webhook e cron juntos nao duplicam;
   falha volta para a fila em 2 min.
+
+## Reembolso com comprovante (05/12/2026)
+
+- **[Serena Tool] Detalhes do Reembolso** (`x1J4oO0d7bQcMbkv`): `POST /webhook/serena-reembolso {numero_pedido}` junta Shopify
+  (valor, data), Pagar.me (cartão, parcelas, autorização, NSU, código do estorno `rf_…`) e `estornos_log` (Pix pelo Inter) e
+  devolve o texto, a `nota_serena` e o link do comprovante. Código em [`nodes/reembolso-montar.js`](nodes/reembolso-montar.js).
+- **Comprovante**: `GET /webhook/comprovante-estorno?p=AN-XXXXX&k=TOKEN`, página que pode ser salva em PDF. O token é
+  `md5(numero || serena_config.comprovante_segredo)`; com token errado a página não mostra nada. Mostra só o primeiro nome
+  e não mostra CPF. Código em [`nodes/reembolso-pagina.js`](nodes/reembolso-pagina.js).
+- **Consultar Status Pedido** (`84YAdtnfbX1Iscxa`), nó Consolidar ([`nodes/tool-status-consolidar.js`](nodes/tool-status-consolidar.js)):
+  pedido reembolsado responde com os dados do estorno e o comprovante (não vai mais para o rastreio, que dizia "entregue");
+  pedido cancelado sem reembolso responde o status e manda escalar se o cliente perguntar pelo dinheiro.
