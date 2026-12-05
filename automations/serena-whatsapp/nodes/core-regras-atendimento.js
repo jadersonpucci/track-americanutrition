@@ -5,6 +5,7 @@
 //  - protocolo repetido: pediu protocolo de novo -> passa para a equipe.
 //  - modo suporte: reembolso, cancelamento, atraso, troca, reclamacao -> sem oferta de compra, salvo pedido explicito.
 //  - protocolo: quem pede, quem e escalado e quem abre troca recebe AN-AAAAMMDD-NNN (serena_protocolo_obter).
+//  - 05/12 (auditorias): silenciar despedida em loop; sinais de insistencia (metodo escolhido, link ja enviado, compra adiada, bordao).
 const c = $input.first().json || {};
 const ent = ($('Normalizar').first().json || {}).entrada || {};
 let ctx = {};
@@ -39,7 +40,30 @@ for (let i = 0; !pedido && i < hist.length && i < 12; i++) pedido = achaPedido(h
 const precisaProt = ativo && (pedeProt(txt) || juridico || protRepetido || c.handoff === true || ferr.indexOf('registrar_troca') >= 0);
 const tipo = juridico ? 'juridico' : (ferr.indexOf('registrar_troca') >= 0 ? 'troca' : (c.handoff ? 'escalonamento' : (suporte ? 'suporte' : 'atendimento')));
 
+// ---- 05/12/2026 (auditorias de nov/26): despedida em loop e insistencia ----
+// Despedida: a ultima fala da Serena ja se despediu (sem pergunta no fim) e o cliente so agradeceu/confirmou -> silencio.
+const serHist = hist.filter(h => h && h.papel === 'serena');
+const ultSerena = norm((serHist[0] || {}).texto);
+const DESPEDIDA = /(e so me chamar|pode me chamar|me chama|qualquer duvida|fico (a|aqui a) disposicao|estou a (sua )?disposicao|disponha|ate (mais|logo|breve|amanha|a proxima)|bom dia|boa tarde|boa noite|otimo dia|otima semana|bom descanso|boa recuperacao|fique com deus|deus (te |a |o )?abencoe|abraco|beijo|por nada|imagina|tenha um)/;
+const serenaDespediu = !!ultSerena && !/\?[^a-z0-9]*$/.test(ultSerena) && DESPEDIDA.test(ultSerena.slice(-160));
+const OK_PALAVRAS = new Set(('ok okay okey oki ta tah bom boa beleza blz show otimo otima perfeito perfeita certo certinho combinado entendi entendido valeu vlw obrigado obrigada obrigados obg brigado brigada muito muitissimo demais mesmo viu grato grata gratidao amem senhor deus te a o abencoe abencoa igualmente voce vc tambem tb pra para dia noite tarde tchau ate mais logo isso sim top maravilha serena querida flor tmj ja eu e de nada imagina sucesso amanha').split(' '));
+const palavras = txt.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+const sobra = palavras.filter(w => !OK_PALAVRAS.has(w));
+// precisa de agradecimento/confirmacao de verdade (ou so emoji): "Bom dia" no dia seguinte e conversa nova, nao despedida
+const ACK = /^(ok|okay|okey|oki|beleza|blz|show|otimo|otima|perfeito|perfeita|certo|certinho|combinado|entendi|entendido|valeu|vlw|obrigado|obrigada|obrigados|obg|brigado|brigada|grato|grata|gratidao|amem|abencoe|abencoa|igualmente|tchau|top|maravilha|tmj)$/;
+const soAgradece = txt.length <= 80 && txt.indexOf('?') < 0 && sobra.length === 0 && (palavras.length === 0 || palavras.some(w => ACK.test(w)));
+const silenciar = ativo && serenaDespediu && soAgradece && ferr.length === 0 && c.handoff !== true && !juridico && !protRepetido;
+// Insistencia: forma de pagamento ja escolhida, link ja enviado (sem problema relatado), compra adiada, bordao repetido.
+const METODO = t => { const m = t.match(/(?:vou (?:pagar|fazer|querer)|prefiro|quero|pode ser|vai ser|faco|pago|escolhi|fico com|melhor|opto por)(?: (?:no|na|o|a|pelo|pela|por|com|em|de))? (boleto|pix|cartao|credito)/) || t.match(/^(?:no |pelo |de |via )?(boleto|pix|cartao|credito)\W*$/); return m ? (m[1] === 'credito' ? 'cartao' : m[1]) : null; };
+let metodo = null;
+for (const t of [txt].concat(cliHist.slice(0, 4))) { metodo = METODO(t); if (metodo) break; }
+const linkProblema = /(nao (abre|abriu|carrega|carregou|consigo|consegui|funciona|funcionou|foi|deu|aparece|gerou)|deu erro|\berro\b|expir|vencid|venceu|invalid|travou)/.test([txt].concat(cliHist.slice(0, 1)).join(' | '));
+const linkJaEnviado = serHist.slice(0, 6).some(h => /seguro\.americanutrition\.com\/(?!depoimentos|avaliar)[a-z0-9]{6,9}\b|\/checkout|\/cart\//.test(norm(h.texto)));
+const adiou = !querComprar && /(fim do mes|final do mes|mes que vem|proximo mes|semana que vem|depois (eu )?(compro|vejo|faco|peco|te chamo|te falo)|vou pensar|mais (pra|para) frente|quando (receber|cair|sair|entrar)|agora nao|outro dia|amanha (eu )?(vejo|compro|continuo|faco|te chamo)|continuidade amanha)/.test([txt].concat(cliHist.slice(0, 2)).join(' | '));
+const bordaoAntes = /(e so me chamar|pode me chamar|qualquer duvida|estou por aqui|to por aqui|fico (a|aqui a) disposicao|estou a (sua )?disposicao)/.test(ultSerena);
+
 return [{ json: {
-  regras: { ativo, juridico, protRepetido, pedeProt: ativo && pedeProt(txt), suporte, querComprar, vendeu, precisaProt, tipo, pedido },
+  regras: { ativo, juridico, protRepetido, pedeProt: ativo && pedeProt(txt), suporte, querComprar, vendeu, precisaProt, tipo, pedido,
+    silenciar, serenaDespediu, metodo, linkProblema, linkJaEnviado, adiou, bordaoAntes },
   proto_payload: JSON.stringify({ precisa: precisaProt ? 'true' : 'false', contato_id: c.contato_id || '', telefone: String(ent.telefone || '').replace(/\D/g, ''), tipo: tipo, pedido: pedido || '', resumo: String(ent.texto || '').slice(0, 300) })
 } }];

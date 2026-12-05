@@ -3385,3 +3385,28 @@ vezes a busca por telefone já acha os pedidos.
   quando a própria resposta afirma que algo foi reembolsado, estornado ou cancelado, mesmo que a última mensagem do cliente
   não tenha palavra de suporte (ex.: ele só respondeu o nome). Falar de política numa venda ("tem devolução", "pode ser
   cancelada") não conta. Frases novas de oferta: "quer receber/comprar os N frascos", "quer refazer o pedido".
+
+## Regras das auditorias: equipe, despedida e insistência (05/12/2026)
+
+Saiu da leitura das auditorias de novembro (processo 23, tom 11, fato errado 5, invenção 5). Tudo nas camadas em volta do
+Cérebro, no "Regras de Atendimento" ([`nodes/core-regras-atendimento.js`](nodes/core-regras-atendimento.js)), que decide, e no
+"Aplicar Regras" ([`nodes/core-aplicar-regras.js`](nodes/core-aplicar-regras.js)), que muda a resposta.
+- **"Passei para a equipe" sem passar**: se a resposta diz que passou/encaminhou para a equipe ou registrou a
+  devolução/reclamação e nenhuma ferramenta (`escalar_humano`, `registrar_troca`) foi chamada, a regra chama
+  `serena-escalar` e abre o handoff de verdade (pausa `wpp_pausa_handoff_min`, etiqueta `humano`). Só na primeira vez da conversa.
+- **Prazo inventado para a equipe** ("responde em até 1 dia útil", "ainda hoje"): sai da frase que fala da equipe, do
+  financeiro ou da logística. Fica quando a ferramenta de troca foi usada, porque ali o prazo é oficial.
+- **"Olhei aqui" sem consultar**: se nenhuma ferramenta de consulta rodou no turno, o "olhei/consultei/verifiquei" sai da
+  frase e a mensagem é gravada com autor `revisar:sem_consulta`, que a auditoria do dia seguinte confere primeiro.
+- **Despedida em loop**: se a última fala da Serena já foi uma despedida (sem pergunta no fim) e o cliente só agradece ou
+  confirma ("obrigada", "amém, igualmente", "ok 👍"), a Serena não responde. Fica gravado como silêncio (texto vazio,
+  autor `silencio`) para a rotina de sem-resposta não reprocessar. "Bom dia" sozinho no dia seguinte e "ok, cancela" respondem.
+- **Insistência** (só quando o cliente não pediu para comprar): forma de pagamento já escolhida tira a oferta das outras;
+  link já enviado sem problema relatado tira "posso gerar outro link"; compra adiada ("fim do mês", "vou pensar") tira pedido
+  de CEP e oferta de link (fica a frase com "quando quiser"); bordão "é só me chamar" não repete. Frase com link nunca sai.
+- **Auditoria** ([`auditoria/amostra-de-ontem.sql`](auditoria/amostra-de-ontem.sql) + [`auditoria/auditar-com-claude.js`](auditoria/auditar-com-claude.js),
+  workflow `1oB1bJlRNnuIR97Z`): o `max_tokens` 600 cortava o JSON e só 1 a 5 das 15 conversas gravavam por dia. Agora 2500,
+  5 em paralelo, e a saída do nó conta `falhas`. A amostra passou a ser `auditoria_pct`% das conversas do dia (padrão 10,
+  mínimo `auditoria_amostra`, máximo `auditoria_max` = 40), começando pelas que tiveram handoff, assunto sensível
+  (reembolso, cancelamento, Procon, atraso...) ou fala marcada `revisar:`. As chaves novas ficam em `serena_config`
+  (sem elas, valem os padrões).
