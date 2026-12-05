@@ -3470,3 +3470,5 @@ Agora:
 
 Exemplo de linha:
 `- AN-17038 · pedido 01/12/2026 · 1x ImunoFosfo (Tradicionais / 60 Caps) · R$ 261,49 · pago (Banco Inter) · postado em 01/12 via Correios ENCOMENDA PAC, codigo AP... · EM TRANSITO: ultimo evento 04/12 "Objeto em transferência" CURITIBA/PR -> GUARAPUAVA/PR; previsao 14/12 (no prazo)`
+
+**Incidente (05/12/2026, 20:04–20:56 BRT):** ao colar a consulta nova do Carregar Contexto eu redigitei o texto e entrou um `)` a mais no trecho da assinatura (`cemail.v))`). O Core quebrou com "Syntax error near )" e 2 clientes que escreveram entre 20:08 e 20:10 ficaram sem resposta (equipe avisada no Telegram). Corrigido publicando o conteúdo exato de `nodes/core-carregar-contexto.sql`, conferido byte a byte com o rascunho antes de publicar e testado num nó Postgres do n8n com uma mensagem real. Regra daqui pra frente: nunca redigitar consulta grande; gerar o valor a partir do arquivo e comparar o rascunho com o arquivo antes de publicar.
