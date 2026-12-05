@@ -4,7 +4,7 @@
 const respPedidos = $input.first().json;
 const clienteInput = $('Avaliar resposta cliente').first().json;
 const cliente = clienteInput.cliente;
-// Busca por CPF (so na ferramenta de email): quem digitou o CPF pode nao ser o dono. Email e telefone saem mascarados.
+// Busca por CPF ou nome+CEP (so na ferramenta de email; via_cpf vale para as duas): quem digitou pode nao ser o dono. Email e telefone saem mascarados.
 let viaCpf = false;
 try { viaCpf = $('Validar email').first().json.via_cpf === true; } catch (e) { viaCpf = false; }
 const mascEmail = e => { const m = String(e || '').match(/^(.)([^@]*)(@.*)$/); return m ? m[1] + '***' + m[3] : null; };
@@ -71,7 +71,7 @@ const pedidosFormatados = orders.map(o => {
 });
 
 const notas = [];
-if (viaCpf) notas.push('Busca feita pelo CPF: confirme o primeiro nome com o cliente antes de dar detalhes dos pedidos. Nao diga o email nem o telefone completos.');
+if (viaCpf) notas.push('Busca feita pelo CPF ou por nome e CEP: confirme o primeiro nome com o cliente antes de dar detalhes dos pedidos. Nao diga o email nem o telefone completos.');
 if (pedidosFormatados.some(p => p.reembolso)) notas.push('Ha pedido reembolsado nesta lista: diga a data e o valor do reembolso; para os codigos do estorno e o comprovante, chame consultar_status_pedido com o numero do pedido.');
 
 return [{ json: {

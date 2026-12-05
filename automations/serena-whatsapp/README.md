@@ -3360,3 +3360,8 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
 - Quando a busca vem por CPF, a resposta traz `busca_por_cpf: true`, email e telefone mascarados (`l***@dominio`, `***1234`) e
   uma `nota_serena` para confirmar o primeiro nome antes de dar detalhes, porque quem digitou o CPF pode não ser o dono.
 - CPF sem compra: "Nao encontrei compra com esse CPF. Pode me passar o email usado na compra ou o numero do pedido?".
+- **Nome e CEP** (05/12/2026): a mesma ferramenta aceita `{"nome": "...", "cep": "..."}`. O nó "Email por nome e CEP"
+  ([`nodes/tool-email-nome-cep.js`](nodes/tool-email-nome-cep.js)) busca o nome na Shopify (via `/webhook/shopify-admin`;
+  a busca da Shopify não filtra CEP) e fica só com quem tem o CEP em algum endereço e todas as partes do nome. Tenta o nome
+  completo, depois primeiro + último nome, depois só o sobrenome. Mais de um cadastro: pede e-mail ou CPF. Sem CEP: pede o CEP.
+  Sai mascarado como na busca por CPF. A regra 5 do adendo de 05/12 foi atualizada para a Serena usar nome + CEP.
