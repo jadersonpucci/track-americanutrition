@@ -66,3 +66,13 @@ os `soc:*` para `POST /webhook/serena-social-botao` no workflow de moderação. 
 `Marcar Oculto DB` (`moderacao-marcar-oculto.js`) fecha: grava `oculto`/`acao`/`motivo` com quem clicou e
 edita o aviso ("🙈 Ocultado por Fulano às 10:29", com botão Reexibir; se a Graph falhar, "❌ Não consegui
 ocultar: …" com Tentar de novo). Deixar só registra "mantido por Fulano" e tira os botões.
+
+## Ocultar no Facebook falhando (02/12/2026)
+
+O botão **🙈 Ocultar** passou a devolver `(#200) Requires pages_read_engagement permission to manage the object` em
+qualquer comentário do Facebook (a última ocultação no FB que funcionou foi em 04/11). Diagnóstico: o token das
+credenciais `Meta Graph API` e `Meta DM Instagram` é de página (ImunoFosfo - Phospho Brasil), lê o comentário
+(`can_hide: true`) e continua respondendo comentários, mas a Graph recusa `is_hidden` por falta de
+`pages_read_engagement`. Instagram não é afetado (usa `instagram_manage_comments`). Correção: gerar um token de página
+novo com `pages_read_engagement` + `pages_manage_engagement` (e as permissões que já tinha) e trocar o valor nas
+credenciais do n8n. Nada no workflow precisa mudar.

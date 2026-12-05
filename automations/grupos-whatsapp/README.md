@@ -455,7 +455,7 @@ gravadas assim (as 26 da limpeza de 14/09 não aparecem). Quem mandou foi a sess
 conta própria. Outro sintoma antes da rajada: de 10:24 até a queda, cada envio nosso aparecia em
 dobro, uma cópia para o número e outra para o `@lid`; depois da reconexão (11:16) sumiu.
 
-**Sentinela** (`Grupos | Sentinela de Bolhas`, fonte `sentinela-bolhas.js`): a cada 2 min lê as
+**Sentinela** (`Grupos | Sentinela de Bolhas`, fonte `sentinela-bolhas.js`; desde 01/12/2026 só avisa no Telegram quando o restart falha): a cada 2 min lê as
 últimas 100 mensagens da Evolution; 4 ou mais mensagens nossas vazias em grupo nos últimos 6 min
 disparam aviso no Telegram (tópicos 289 e 1630) e `PUT /instance/restart/Samuel` (sessão nova,
 sem QR); 6 ou mais envios duplicados para `@lid` só avisam. Dedupe de 20 min. Desligar o restart

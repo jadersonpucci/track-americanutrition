@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Terapeutas Parceiros · America Nutrition</title>
+<meta name="description" content="Cadastro de terapeutas parceiros da America Nutrition.">
+<meta property="og:title" content="Terapeutas Parceiros · America Nutrition">
+<meta property="og:description" content="Cadastre-se para indicar a America Nutrition aos seus pacientes com um link só seu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06122B; --blue:#07388E; --blue-el:#2E6BE6; --blue-soft:#9CC2FF;
+  --red:#AD0404; --red-br:#D21414;
+  --paper:#F6F8FC; --line:#DCE5F2; --tx:#0C1A30; --mut:#5A6B86;
+  --ok:#127A33; --erro:#B42318;
+  --disp:"Barlow Condensed",system-ui,sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);color:var(--tx);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:var(--blue)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--ink);color:#fff;padding:22px 0 34px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(46,107,230,.35),transparent 70%)}
+.logo{height:30px;display:block;margin-bottom:26px}
+.eyebrow{font-family:var(--disp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--blue-soft)}
+h1{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.95;font-size:clamp(2.2rem,8vw,3.4rem);margin:8px 0 14px}
+h1 b{color:#fff;background:linear-gradient(180deg,transparent 62%,rgba(210,20,20,.85) 62%);padding:0 4px}
+.lead{color:#D5E0F3;font-size:1.06rem;max-width:520px}
+.beneficios{display:grid;gap:10px;margin:-18px 0 22px;position:relative;z-index:1}
+.ben{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 10px 26px rgba(8,30,72,.06)}
+.ben .ic{flex:0 0 34px;height:34px;border-radius:10px;background:#E7F0FF;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--disp)}
+.ben b{display:block;font-size:1rem}
+.ben span{color:var(--mut);font-size:.94rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;box-shadow:0 18px 44px rgba(8,30,72,.08);margin-bottom:28px}
+.card h2{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1;margin-bottom:4px}
+.card .sub{color:var(--mut);font-size:.95rem;margin-bottom:18px}
+fieldset{border:0;margin:0 0 18px}
+legend{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-size:.95rem;margin-bottom:10px}
+.grid{display:grid;gap:12px}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr}}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+label small{font-weight:500;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#FBFCFE;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+select{-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2307388E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px}
+select::-ms-expand{display:none}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-el);box-shadow:0 0 0 3px rgba(46,107,230,.15);background:#fff}
+.inval{border-color:var(--erro)!important;box-shadow:0 0 0 3px rgba(180,35,24,.12)!important}
+.msg-campo{color:var(--erro);font-size:.84rem;margin-top:4px;display:none}
+.inval + .msg-campo{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;background:#FBFCFE;font-size:.95rem}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips input:checked + span{color:var(--blue)}
+.chips label:has(input:checked){border-color:var(--blue);background:#E7F0FF}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--mut);margin:6px 0 18px}
+.aceite input{width:20px;height:20px;flex:0 0 20px;margin-top:2px;accent-color:var(--blue)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.2rem;color:#fff;border:0;border-radius:13px;padding:16px;cursor:pointer;background:linear-gradient(180deg,var(--red-br),var(--red));box-shadow:0 12px 26px rgba(173,4,4,.3)}
+button:disabled{opacity:.6;cursor:wait}
+.alerta{display:none;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.95rem}
+.alerta.erro{display:block;background:#FEF3F2;color:var(--erro);border:1px solid #FECDCA}
+.ok-box{display:none;text-align:center;padding:10px 4px}
+.ok-box .sel{width:62px;height:62px;border-radius:50%;background:#E8F6EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:2rem;font-weight:800}
+.ok-box h2{margin-bottom:8px}
+.ok-box p{color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 34px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img class="logo" src="https://supabase.americanutrition.com/storage/v1/object/public/imagens/logos/america-nutrition-white.png" alt="America Nutrition">
+    <div class="eyebrow">Programa de terapeutas parceiros</div>
+    <h1>Indique com um <b>link só seu</b></h1>
+    <p class="lead">Para terapeutas e profissionais de saúde que recomendam a America Nutrition aos seus pacientes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="beneficios">
+    <div class="ben"><div class="ic">1</div><div><b>Você se cadastra</b><span>Leva uns 2 minutos. Seus dados ficam só com a nossa equipe.</span></div></div>
+    <div class="ben"><div class="ic">2</div><div><b>Nossa equipe analisa</b><span>Conferimos o cadastro e falamos com você pelo WhatsApp.</span></div></div>
+    <div class="ben"><div class="ic">3</div><div><b>Você recebe seu link</b><span>Um link exclusivo para o site e para cada produto, para indicar aos seus pacientes.</span></div></div>
+  </div>
+
+  <section class="card" id="card">
+    <form id="f" novalidate>
+      <h2>Cadastro</h2>
+      <p class="sub">Campos com * são obrigatórios.</p>
+      <div class="alerta" id="alerta"></div>
+
+      <fieldset>
+        <legend>Seus dados</legend>
+        <div class="grid">
+          <div><label for="nome">Nome completo *</label><input id="nome" name="nome" autocomplete="name" required maxlength="120"><div class="msg-campo">Informe seu nome completo.</div></div>
+          <div class="grid g2">
+            <div><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"><div class="msg-campo">E-mail inválido.</div></div>
+            <div><label for="whatsapp">WhatsApp com DDD *</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 98765-4321" required maxlength="20"><div class="msg-campo">Informe o WhatsApp com DDD.</div></div>
+          </div>
+          <div class="grid g2">
+            <div><label for="cpf">CPF *</label><input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required maxlength="14"><div class="msg-campo">CPF inválido.</div></div>
+            <div><label for="instagram">Instagram <small>(opcional)</small></label><input id="instagram" name="instagram" placeholder="@seuperfil" maxlength="60"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Atuação profissional</legend>
+        <div class="grid">
+          <div><label for="especialidade">Especialidade *</label>
+            <select id="especialidade" name="especialidade" required>
+              <option value="">Selecione</option>
+              <option>Naturopatia</option><option>Terapia ortomolecular</option><option>Nutrição</option><option>Farmácia</option>
+              <option>Medicina integrativa</option><option>Fisioterapia</option><option>Terapias integrativas</option><option>Outra</option>
+            </select><div class="msg-campo">Selecione sua especialidade.</div></div>
+          <div id="outra-box" style="display:none"><label for="especialidade_outra">Qual especialidade? *</label><input id="especialidade_outra" name="especialidade_outra" maxlength="50" placeholder="Ex.: Quiropraxia"><div class="msg-campo">Informe qual é a sua especialidade.</div></div>
+          <div class="grid g2">
+            <div><label for="conselho">Conselho <small>(se tiver)</small></label>
+              <select id="conselho" name="conselho">
+                <option value="">Não tenho / não se aplica</option>
+                <option>CRTH</option><option>CRN</option><option>CRF</option><option>CRM</option><option>CREFITO</option><option>CRBM</option><option>COREN</option><option>Outro</option>
+              </select></div>
+            <div><label for="registro">Número do registro</label><input id="registro" name="registro" maxlength="30"><div class="msg-campo">Informe o número do registro.</div></div>
+          </div>
+          <div class="grid g3">
+            <div><label for="cidade">Cidade onde atende *</label><input id="cidade" name="cidade" autocomplete="address-level2" required maxlength="80"><div class="msg-campo">Informe a cidade.</div></div>
+            <div><label for="uf">UF *</label>
+              <select id="uf" name="uf" required><option value="">UF</option>
+                <option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option><option value="EX">Fora do Brasil</option>
+              </select><div class="msg-campo">Selecione a UF.</div></div>
+          </div>
+          <div><label>Atendimento *</label>
+            <div class="chips" id="atend">
+              <label><input type="radio" name="atendimento" value="Presencial"><span>Presencial</span></label>
+              <label><input type="radio" name="atendimento" value="Online"><span>Online</span></label>
+              <label><input type="radio" name="atendimento" value="Presencial e online"><span>Presencial e online</span></label>
+            </div><div class="msg-campo" id="atend-msg">Escolha como você atende.</div></div>
+          <div><label for="mensagem">Conte um pouco do seu trabalho <small>(opcional)</small></label><textarea id="mensagem" name="mensagem" maxlength="800" placeholder="Que tipo de paciente você atende, há quanto tempo, se já indica nossos produtos..."></textarea></div>
+        </div>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+
+      <label class="aceite"><input type="checkbox" id="aceite" name="aceite"><span>Autorizo a America Nutrition a usar estes dados para analisar meu cadastro e entrar em contato comigo. Os dados não são compartilhados com terceiros. *</span></label>
+      <button type="submit" id="btn">Enviar cadastro</button>
+    </form>
+
+    <div class="ok-box" id="ok">
+      <div class="sel">✓</div>
+      <h2>Cadastro recebido</h2>
+      <p id="ok-txt">Obrigado! Nossa equipe vai analisar e falar com você pelo WhatsApp.</p>
+    </div>
+  </section>
+</main>
+<footer>America Nutrition · Programa de terapeutas parceiros</footer>
+
+<script>
+(function(){
+  var ENVIO = 'https://n8n.americanutrition.com/webhook/terapeutas-cadastro';
+  var f = document.getElementById('f'), btn = document.getElementById('btn'), alerta = document.getElementById('alerta');
+  function $(id){ return document.getElementById(id); }
+  function dig(s){ return String(s || '').replace(/\D/g, ''); }
+  function cpfOk(c){ c = dig(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    for (var t = 9; t < 11; t++) { var s = 0; for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i); var d = ((10 * s) % 11) % 10; if (+c[t] !== d) return false; } return true; }
+  $('cpf').addEventListener('input', function(e){ var v = dig(e.target.value).slice(0, 11); e.target.value = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
+  $('whatsapp').addEventListener('input', function(e){ var v = dig(e.target.value).slice(0, 11); e.target.value = v.length > 10 ? v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : v.replace(/(\d{2})(\d{0,4})(\d{0,4})/, function(m, a, b, c){ return '(' + a + ') ' + b + (c ? '-' + c : ''); }); });
+  function marca(id, ruim){ var el = $(id); if (el) el.classList.toggle('inval', !!ruim); return !ruim; }
+  $('especialidade').addEventListener('change', function(){ var o = this.value === 'Outra'; $('outra-box').style.display = o ? 'block' : 'none'; if (o) $('especialidade_outra').focus(); });
+  ['nome','email','whatsapp','cpf','especialidade','especialidade_outra','cidade','uf','registro'].forEach(function(id){ $(id).addEventListener('input', function(){ this.classList.remove('inval'); }); $(id).addEventListener('change', function(){ this.classList.remove('inval'); }); });
+  function valida(){
+    var ok = true, nome = $('nome').value.trim();
+    ok = marca('nome', nome.split(/\s+/).length < 2 || nome.length < 5) && ok;
+    ok = marca('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) && ok;
+    var w = dig($('whatsapp').value); ok = marca('whatsapp', w.length < 10 || w.length > 13) && ok;
+    ok = marca('cpf', !cpfOk($('cpf').value)) && ok;
+    ok = marca('especialidade', !$('especialidade').value) && ok;
+    ok = marca('especialidade_outra', $('especialidade').value === 'Outra' && $('especialidade_outra').value.trim().length < 3) && ok;
+    ok = marca('cidade', $('cidade').value.trim().length < 2) && ok;
+    ok = marca('uf', !$('uf').value) && ok;
+    ok = marca('registro', !!$('conselho').value && !$('registro').value.trim()) && ok;
+    var at = f.querySelector('input[name=atendimento]:checked'); $('atend-msg').style.display = at ? 'none' : 'block'; ok = !!at && ok;
+    return ok;
+  }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); alerta.className = 'alerta';
+    if (!valida()) { var p = f.querySelector('.inval'); if (p) p.focus(); else $('atend').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (!$('aceite').checked) { alerta.className = 'alerta erro'; alerta.textContent = 'Para enviar, marque a autorização de uso dos dados.'; return; }
+    var at = f.querySelector('input[name=atendimento]:checked');
+    var dados = { nome: $('nome').value.trim(), email: $('email').value.trim(), whatsapp: $('whatsapp').value, cpf: $('cpf').value, instagram: $('instagram').value.trim(),
+      especialidade: $('especialidade').value === 'Outra' ? 'Outra: ' + $('especialidade_outra').value.trim() : $('especialidade').value, conselho: $('conselho').value, registro: $('registro').value.trim(), cidade: $('cidade').value.trim(), uf: $('uf').value,
+      atendimento: at ? at.value : '', mensagem: $('mensagem').value.trim(), aceite: true, site: $('site').value };
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+      .then(function(r){ return r.json().catch(function(){ return { ok: false }; }); })
+      .then(function(r){
+        if (r && r.ok) { f.style.display = 'none'; $('ok').style.display = 'block'; if (r.mensagem) $('ok-txt').textContent = r.mensagem; window.scrollTo({ top: $('card').offsetTop - 10, behavior: 'smooth' }); return; }
+        alerta.className = 'alerta erro'; alerta.textContent = (r && r.erro) || 'Não conseguimos enviar agora. Tente de novo em alguns minutos.';
+      })
+      .catch(function(){ alerta.className = 'alerta erro'; alerta.textContent = 'Sem conexão. Confira sua internet e tente de novo.'; })
+      .then(function(){ btn.disabled = false; btn.textContent = 'Enviar cadastro'; });
+  });
+})();
+</script>
+</body>
+</html>

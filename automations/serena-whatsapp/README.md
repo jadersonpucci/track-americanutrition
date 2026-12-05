@@ -107,7 +107,9 @@ A thread agora separa as mensagens por dia e mostra o canal de cada uma.
 ## Contexto e pedidos pelo telefone (Core)
 
 O `[Serena] Core` carrega as últimas 20 mensagens do contato (qualquer canal, qualquer data) mais os fatos de
-`serena_fatos`. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
+`serena_fatos`. **04/12/2026:** passa a carregar todas as mensagens das últimas 36 h, com mínimo de 20 e teto de 60, e
+sem os "Só um instante…" (`autor = 'ack'`). Caso real: a cliente mandou nome, endereço, bairro e e-mail às 11h31 e
+o CPF/CEP às 23h27; com só 20 mensagens os dados da manhã tinham saído do contexto e a Serena pediu tudo de novo. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
 entrega ou rastreio, chamar `buscar_pedido_telefone` com o número do WhatsApp sem pedir nada ao cliente e, se
 for o caso, `consultar_status_pedido` com o rastreio do pedido mais recente.
 
@@ -3218,3 +3220,168 @@ esperando.
 **Fica de fora:** a devolução automática do `[Serena] Fila Humana Parada` só cobre WhatsApp (envia pelo
 `serena-samuel-enviar`). No Telegram, o encaminhamento parado agora aparece no alerta do tópico 289, mas
 não volta sozinho para a Serena.
+
+### Mensagens automáticas da Serena passam a ler o cache (26/11/2026)
+
+Na noite de 25/11, às 22h52, o crédito da API acabou e a Serena parou de responder. O robô `Reprocessar sem
+resposta` voltou a atender sozinho quando o crédito foi recarregado. Olhando o consumo:
+
+- **Conversa normal:** cada chamada manda cerca de 178 mil tokens de base, entre a base de treinamento e os
+  adendos. Com o cache de 1 hora, esse trecho é lido do cache e a chamada sai por uns US$ 0,035.
+- **Mensagem automática:** o modo proativo do Core (carrinho, retomada, lembretes, follow-ups) chamava o modelo
+  **sem `tools`**. As ferramentas entram antes do `system` no prefixo do cache, então essas chamadas não
+  aproveitavam o cache da conversa e **regravavam os 177 mil tokens**, cerca de US$ 0,71 cada. Exemplo:
+  recuperação de carrinho das 22h50 de 25/11, com `cache_creation_input_tokens: 177290`.
+
+**Correção:** no passthrough (`nodes/passthrough-preparar-req.js`), uma chamada com a base da Serena e sem `tools`
+recebe as mesmas ferramentas da conversa, com `tool_choice: none`. Assim o modelo continua sem chamar
+ferramenta. Não mexi no Core, que tem a chave do Supabase no código.
+
+Teste com a base real: uma chamada no formato de conversa gravou o cache (estava frio depois da parada). A chamada
+seguinte, no formato proativo, leu tudo: `cache_read_input_tokens: 178036`, `cache_creation: 0`.
+
+Se o Core mudar a definição da ferramenta `consultar_sistema`, a cópia no passthrough precisa ser atualizada.
+Se não for, nada quebra: só volta o custo antigo. O modo `sugerir` do Inbox usa outra lista de ações e continua
+fora do cache.
+
+## Loop do "Reprocessar sem resposta" com número dos EUA (30/11/2026)
+
+O `[Serena WhatsApp] Reprocessar sem resposta` (`wXN30aD4YloMV2NN`, a cada 3 min) mandou 25 mensagens para um contato
+dos EUA (+1 407…) entre 16h48 e 17h57. A conversa era do Jaderson com ele (mensagens `humano`), a pausa de humano venceu
+às 16h46 e a última mensagem era do contato. O Core grava a resposta da Serena em OUTRO contato (o número de 11 dígitos
+começando com 1 vira `+55 14…`), então o contato original continuava "sem resposta" e era reprocessado a cada rodada.
+
+Correção na consulta `Quem ficou sem resposta`:
+- não reprocessa contato com mensagem `humano` nas últimas 12 h (a equipe está cuidando);
+- não reprocessa se já existe resposta (qualquer papel que não `cliente`) depois da última mensagem do cliente em
+  qualquer contato com os mesmos 10 últimos dígitos do telefone.
+Testado em simulação (0 alvos) e republicado.
+
+Pendente: o Core normaliza número dos EUA de 11 dígitos (1 + DDD americano) como brasileiro (`+55` + DDD 14…), e o
+histórico da conversa fica dividido em dois contatos.
+
+## Repasse para a equipe: 15 min e anotar no pedido (30/11/2026)
+
+Caso que originou: cliente pediu "avisar no WhatsApp antes da entrega". A Serena não tinha como anotar no pedido,
+encaminhou para a equipe às 17h31 e se calou por 12h (`wpp_pausa_handoff_min = 720`). Ninguém respondeu; ele mandou
+"será que caí no golpe" e "vou no Procon". A devolução da fila (`fila_devolver_horas = 2`) ainda não tinha chegado.
+
+Decisão do Jaderson (três pontos):
+
+| | O que ficou |
+| --- | --- |
+| 1. Avisar a equipe na hora com o resumo | Já existia: todo `escalar_humano` (e o repasse automático de cliente irritado) posta o card com resumo no tópico 94 (Escalonamento) no mesmo segundo. Nada mudou. |
+| 2. Ninguém respondeu em 15 min → a Serena volta | `serena_config.wpp_pausa_handoff_min = 15`. Depois da pausa, o `Reprocessar sem resposta` (3 min) responde o que ficou pendente, pedindo desculpa. Ele pulava todo contato com atribuição aberta; agora só pula se o repasse tiver menos de `wpp_pausa_handoff_min`, qualquer que seja o motivo (`handoff`, `irritado`, `troca`). Se alguém da equipe respondeu (mensagem `humano`), vale a pausa de humano (120 min) e o reprocessar não entra. As 5 pausas de 12h ativas foram encurtadas no mesmo momento. A devolução da fila (2h) continua como rede de segurança e fecha a atribuição. |
+| 3. Pedido simples ela mesma anota | Ação nova `anotar_pedido`. |
+
+### `anotar_pedido`
+
+- Workflow `[Serena Tool] Anotar Pedido` (`hjPWAwK7zSLUvvKn`, fonte `anotar-pedido.workflow.js`), `POST /webhook/serena-anotar-pedido`.
+  Acha o pedido pelo número (`AN-xxxxx`), recusa cancelado ou já enviado (a nota não chega mais na expedição),
+  acrescenta uma linha na nota do pedido (não apaga o que existe), põe a tag `OBS CLIENTE` e avisa no Telegram.
+- ROUTER (`vj60gYHM8PsEztEG`, nó `Preparar rota`): rota `anotar_pedido → serena-anotar-pedido`.
+- A ação entra no enum da ferramenta pelo passthrough (`pFGLkmnCizme9s7u`, `nodes/passthrough-preparar-req.js`), em toda chamada que
+  tem `consultar_sistema` com `escalar_humano`, sempre igual, para o cache continuar compartilhado entre conversa e proativo.
+  O Core não foi mexido (o laço dele manda qualquer ação desconhecida para o ROUTER).
+- Adendo *Pedido simples vira nota no pedido* no `system_prompt` (cópia em `nodes/serena-config-adendos-prompt.md`).
+
+Testes: webhook com pedido inexistente (recusa), sem observação (recusa), pedido antigo já entregue (recusa sem gravar);
+ROUTER com `anotar_pedido`; sandbox com "meu pedido é o AN-15000, pode pedir pra me avisarem no WhatsApp antes de
+entregar?" → ferramentas `anotar_pedido`, `buscar_pedido_numero`, `consultar_status_pedido`, **sem handoff**, e ela
+explicou que o pedido já foi entregue.
+
+**Ajuste do mesmo dia (19h).** Na primeira versão o repasse automático por cliente irritado ficou de fora (pausa de 60 min
+e reprocessar pulando a atribuição `irritado`). O mesmo cliente parou de novo: às 18h42 a resposta da Serena fez o
+detector de humor marcar "irritado" pelas mensagens antigas (golpe, Procon), embora ele já estivesse calmo, e a pergunta
+das 18h44 ficou sem resposta. Agora a regra vale para todo repasse: `wpp_pausa_irritado_min = 15` e o reprocessar só
+olha a idade do repasse, não o motivo. Ele foi respondido às 19h08.
+
+## Avisos do Telegram desligados (01/12/2026)
+
+A pedido do Jaderson, estes avisos de rotina pararam de ir para o grupo Alertas. Os fluxos continuam fazendo o trabalho:
+
+| Aviso | Workflow | O que mudou |
+| --- | --- | --- |
+| 💊 Pílula do Dia agendada | `AN - Pílula do Dia (Grupos WhatsApp)` (`uiYe1soekUUaSki6`) | Só avisa se o áudio falhar, a fila estiver baixa, faltar grupo ou a imagem não baixar |
+| 🥗 Receita do Dia enviada | `AN - Receita do Dia (Grupos WhatsApp)` (`5ZJByEsg1RWkk9gr`) | Só avisa com estoque baixo de receitas, sem grupo ou falha na imagem |
+| 🚨 SENTINELA DE BOLHAS | `Grupos \| Sentinela de Bolhas` (`uHQeTcoIJ7DMyQDq`) | Continua reiniciando o Samuel sozinha; só avisa (tópico 289) se o restart falhar |
+| 🚀 Nova conversa no Telegram | `Serena \| Telegram` (`GwreSR7VN3bfSqaO`), node `Tratar Mensagem` | `avisarNova` virou no-op; "cliente pediu atendente" continua avisando |
+| 💠 PIX GERADO | `[Serena Tool] Gerar PIX` (`SkETGTmcqtlTR0Lp`) | Node `Avisar Telegram` desativado |
+| 🧾 BOLETO GERADO | `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) | Node `Avisar Telegram` desativado |
+| ⚠️ ATENCAO - PRECISA DE HUMANO (02/12) | `Grupos \| Radar de Oportunidade e Risco` (`8ejWMM4ENM5PPjeH`), node `Decidir e Alertar` | Risco não avisa mais ninguém (nem Telegram nem WhatsApp da Cris); fica só gravado em `grupo_radar` com `alertado = false`. Compra quente e depoimento seguem iguais |
+
+Para religar PIX/boleto basta reativar o node `Avisar Telegram`; os outros precisam de ajuste no código.
+
+## Assinatura nao localizada: fallback por e-mail (04/12/2026)
+
+Caso de um assinante: o WhatsApp da assinatura estava gravado truncado e o contato nao tinha e-mail salvo. Ele
+pediu para cancelar e passou o e-mail na conversa, mas o Core so repassa a `gerenciar_assinatura` o e-mail do
+cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu que nada ia se repetir.
+
+- Novo no **Fallback e-mail** no workflow `[Serena Tool] Assinatura` (WfxlFkDA9U9yYeR7), entre "Fidelidade 30%"
+  e "Resposta" (`nodes/assinatura-fallback-email.js`). Quando o "Gerenciar" nao acha a assinatura, tenta de novo com
+  os e-mails que o cliente escreveu na conversa (120 dias) e com o e-mail da Shopify achado pelo telefone, chamando
+  a propria ferramenta (`_fallback: true`). Sem achar, mas com pedido tag `ASSINATURA`, manda a Serena escalar em
+  vez de negar. Sem nada, a nota deixa de dizer "NAO tem" e proibe garantir que nada se repete.
+- Ao publicar, entrou junto o rascunho de 09/11 do "Gerenciar", que le as chaves do no desligado
+  "Chaves (nao apagar)". Esse no precisa estar preenchido para a ferramenta consultar o banco.
+
+## Inbox: assinatura do atendente e aviso falso (04/12/2026)
+
+- **Assinatura**: o "Saida Painel -> Samuel" (BTJBa03LiBillfHy) manda toda mensagem como
+  `*Samuel - America Nutrition:*` + quebra de linha + texto. Autor `equipe*` vira "Equipe"; `celular`, `agente`, `painel` e vazio saem sem assinatura. O texto gravado
+  no banco nao muda.
+- **Aviso falso**: a API do Inbox avisava "ainda nao existe adaptador de saida para o canal whatsapp" em todo envio,
+  porque a mensagem nasce `entregue=false` e quem entrega e o cron de 1 min. Novo no "Limpar Aviso" no Painel API
+  (`nodes/painel-api-limpar-aviso.js`) tira o aviso para WhatsApp e Telegram.
+- **Envio na hora**: o "Limpar Aviso" dispara `POST /webhook/serena-inbox-enviar-agora` (no "Enviar Agora" do mesmo
+  workflow) a cada mensagem de WhatsApp enviada pelo Inbox; antes so o cron de 1 min entregava. A fila trava cada
+  mensagem com `entrega_erro = 'enviando@<epoch>'` (FOR UPDATE SKIP LOCKED), entao webhook e cron juntos nao duplicam;
+  falha volta para a fila em 2 min.
+
+## Reembolso com comprovante (05/12/2026)
+
+- **[Serena Tool] Detalhes do Reembolso** (`x1J4oO0d7bQcMbkv`): `POST /webhook/serena-reembolso {numero_pedido}` junta Shopify
+  (valor, data), Pagar.me (cartão, parcelas, autorização, NSU, código do estorno `rf_…`) e `estornos_log` (Pix pelo Inter) e
+  devolve o texto, a `nota_serena` e o link do comprovante. Código em [`nodes/reembolso-montar.js`](nodes/reembolso-montar.js).
+- **Comprovante**: `GET /webhook/comprovante-estorno?p=AN-XXXXX&k=TOKEN`, página que pode ser salva em PDF. O token é
+  `md5(numero || serena_config.comprovante_segredo)`; com token errado a página não mostra nada. Mostra só o primeiro nome
+  e não mostra CPF. Código em [`nodes/reembolso-pagina.js`](nodes/reembolso-pagina.js).
+- **Consultar Status Pedido** (`84YAdtnfbX1Iscxa`), nó Consolidar ([`nodes/tool-status-consolidar.js`](nodes/tool-status-consolidar.js)):
+  pedido reembolsado responde com os dados do estorno e o comprovante (não vai mais para o rastreio, que dizia "entregue");
+  pedido cancelado sem reembolso responde o status e manda escalar se o cliente perguntar pelo dinheiro.
+
+## Busca de cliente por CPF (05/12/2026)
+
+- **[Serena Tool] Buscar Pedidos por Email** (`r37h1fbdsBAwH7fA`) aceita `{"cpf": "..."}` (ou `documento`, ou o CPF digitado no
+  campo `email`). O nó Postgres "Email por CPF" acha o email da compra mais recente com esse documento em `pagarme_orders`,
+  `checkout_pix_inter`, `checkout_boleto_inter`, `pix_inter_cobrancas`, `appmax_pedidos` e `vendas_manuais`, e a busca segue
+  pela Shopify como antes. Código em [`nodes/tool-email-validar.js`](nodes/tool-email-validar.js).
+- Quando a busca vem por CPF, a resposta traz `busca_por_cpf: true`, email e telefone mascarados (`l***@dominio`, `***1234`) e
+  uma `nota_serena` para confirmar o primeiro nome antes de dar detalhes, porque quem digitou o CPF pode não ser o dono.
+- CPF sem compra: "Nao encontrei compra com esse CPF. Pode me passar o email usado na compra ou o numero do pedido?".
+- **Nome e CEP** (05/12/2026): a mesma ferramenta aceita `{"nome": "...", "cep": "..."}`. O nó "Email por nome e CEP"
+  ([`nodes/tool-email-nome-cep.js`](nodes/tool-email-nome-cep.js)) busca o nome na Shopify (via `/webhook/shopify-admin`;
+  a busca da Shopify não filtra CEP) e fica só com quem tem o CEP em algum endereço e todas as partes do nome. Tenta o nome
+  completo, depois primeiro + último nome, depois só o sobrenome. Mais de um cadastro: pede e-mail ou CPF. Sem CEP: pede o CEP.
+  Sai mascarado como na busca por CPF. A regra 5 do adendo de 05/12 foi atualizada para a Serena usar nome + CEP.
+
+## Ligação de números (05/12/2026)
+
+Cliente que escreve de um número diferente do cadastro e se identifica fica ligado ao cadastro da Shopify, e nas próximas
+vezes a busca por telefone já acha os pedidos.
+- **Gravar** ([`nodes/core-ligar-numero.js`](nodes/core-ligar-numero.js) + [`nodes/core-gravar-ligacao.sql`](nodes/core-gravar-ligacao.sql)):
+  nós "Ligar numero" e "Gravar ligacao" do Core, depois do "Responder Core" (não atrasam a resposta). Leem o que o próprio
+  cliente escreveu (e-mail, CPF ou nome com CEP; número de pedido não, porque é sequencial), refazem a busca e só ligam com
+  cadastro único **e depois que o cliente escreveu o primeiro nome do titular** (a Serena pede essa confirmação). Grava
+  `serena_contatos.shopify_customer_id` e `custom_fields.ligacao {via, em, origem: serena}`, só se o contato não tinha
+  cadastro ligado nem e-mail. O e-mail do contato não é mexido, então assinatura e Estrelas não mudam.
+- **Usar** ([`nodes/tool-telefone-ligado.sql`](nodes/tool-telefone-ligado.sql) + [`nodes/tool-telefone-avaliar.js`](nodes/tool-telefone-avaliar.js)):
+  na ferramenta de pedidos por telefone, se a Shopify não acha o número, o nó "Cadastro ligado" pega o cadastro ligado pela
+  Serena e o "Avaliar resposta cliente" busca o cliente por ele. A resposta sai com e-mail e telefone mascarados. Vale a
+  ligação feita pela Serena (preferida) e, desde 05/12, também os 6.284 `shopify_customer_id` antigos de importação (até
+  03/09/2026); amostra de 12 conferida contra a Shopify, 12 com o mesmo e-mail.
+- **Oferta depois de reembolso** (05/12/2026, achado no teste da ligação): o "Aplicar Regras" também tira oferta de compra
+  quando a própria resposta afirma que algo foi reembolsado, estornado ou cancelado, mesmo que a última mensagem do cliente
+  não tenha palavra de suporte (ex.: ele só respondeu o nome). Falar de política numa venda ("tem devolução", "pode ser
+  cancelada") não conta. Frases novas de oferta: "quer receber/comprar os N frascos", "quer refazer o pedido".

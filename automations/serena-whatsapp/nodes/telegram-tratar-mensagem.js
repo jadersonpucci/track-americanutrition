@@ -203,7 +203,8 @@ const enviar = async (texto, extra) => {
 const tg = async (metodo, corpo) => await req({ method: 'POST', url: BOT + metodo, headers: { 'Content-Type': 'application/json' }, body: (bcid ? Object.assign({ business_connection_id: bcid }, corpo) : corpo), json: true, timeout: 30000 });
 // o webhook ja mandou a resposta: marca entregue para o cron de 1 minuto nao mandar de novo
 const marcarEntregue = async () => await sql("update serena_mensagens set entregue = true where contato_id = " + E(contatoId) + "::uuid and papel = 'serena' and entregue is distinct from true");
-const avisarNova = async () => await avisarEquipe('\u{1F680} <b>Nova conversa no Telegram</b>' + NL + (nome || 'sem nome') + (bcid ? ' (pelo Samuel)' : ' (pelo bot)') + NL + NL + '<a href="' + INBOX + '">Abrir no Inbox</a>');
+// 01/12/2026: o aviso "Nova conversa no Telegram" foi desligado a pedido do dono. Pedido de atendente continua avisando.
+const avisarNova = async () => {};
 
 let texto = '';
 if (cq) {
