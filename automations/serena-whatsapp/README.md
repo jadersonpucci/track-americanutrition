@@ -3350,3 +3350,13 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
 - **Consultar Status Pedido** (`84YAdtnfbX1Iscxa`), nó Consolidar ([`nodes/tool-status-consolidar.js`](nodes/tool-status-consolidar.js)):
   pedido reembolsado responde com os dados do estorno e o comprovante (não vai mais para o rastreio, que dizia "entregue");
   pedido cancelado sem reembolso responde o status e manda escalar se o cliente perguntar pelo dinheiro.
+
+## Busca de cliente por CPF (05/12/2026)
+
+- **[Serena Tool] Buscar Pedidos por Email** (`r37h1fbdsBAwH7fA`) aceita `{"cpf": "..."}` (ou `documento`, ou o CPF digitado no
+  campo `email`). O nó Postgres "Email por CPF" acha o email da compra mais recente com esse documento em `pagarme_orders`,
+  `checkout_pix_inter`, `checkout_boleto_inter`, `pix_inter_cobrancas`, `appmax_pedidos` e `vendas_manuais`, e a busca segue
+  pela Shopify como antes. Código em [`nodes/tool-email-validar.js`](nodes/tool-email-validar.js).
+- Quando a busca vem por CPF, a resposta traz `busca_por_cpf: true`, email e telefone mascarados (`l***@dominio`, `***1234`) e
+  uma `nota_serena` para confirmar o primeiro nome antes de dar detalhes, porque quem digitou o CPF pode não ser o dono.
+- CPF sem compra: "Nao encontrei compra com esse CPF. Pode me passar o email usado na compra ou o numero do pedido?".

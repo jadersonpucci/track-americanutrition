@@ -4,6 +4,10 @@
 const respPedidos = $input.first().json;
 const clienteInput = $('Avaliar resposta cliente').first().json;
 const cliente = clienteInput.cliente;
+// Busca por CPF (so na ferramenta de email): quem digitou o CPF pode nao ser o dono. Email e telefone saem mascarados.
+let viaCpf = false;
+try { viaCpf = $('Validar email').first().json.via_cpf === true; } catch (e) { viaCpf = false; }
+const mascEmail = e => { const m = String(e || '').match(/^(.)([^@]*)(@.*)$/); return m ? m[1] + '***' + m[3] : null; };
 
 if (!respPedidos || respPedidos.errors) {
   return [{ json: {
@@ -24,8 +28,8 @@ if (orders.length === 0) {
     encontrado: true,
     customer_id: cliente.id,
     cliente_nome: ((cliente.first_name || '') + ' ' + (cliente.last_name || '')).trim(),
-    cliente_email: cliente.email,
-    cliente_telefone: cliente.phone || null,
+    cliente_email: viaCpf ? mascEmail(cliente.email) : cliente.email,
+    cliente_telefone: viaCpf ? (cliente.phone ? '***' + String(cliente.phone).slice(-4) : null) : (cliente.phone || null),
     total_pedidos: 0,
     mensagem: 'Cliente cadastrado mas sem pedidos.'
   }}];
@@ -66,13 +70,18 @@ const pedidosFormatados = orders.map(o => {
   };
 });
 
+const notas = [];
+if (viaCpf) notas.push('Busca feita pelo CPF: confirme o primeiro nome com o cliente antes de dar detalhes dos pedidos. Nao diga o email nem o telefone completos.');
+if (pedidosFormatados.some(p => p.reembolso)) notas.push('Ha pedido reembolsado nesta lista: diga a data e o valor do reembolso; para os codigos do estorno e o comprovante, chame consultar_status_pedido com o numero do pedido.');
+
 return [{ json: {
   encontrado: true,
+  busca_por_cpf: viaCpf || undefined,
   customer_id: cliente.id,
   cliente_nome: ((cliente.first_name || '') + ' ' + (cliente.last_name || '')).trim(),
-  cliente_email: cliente.email,
-  cliente_telefone: cliente.phone || null,
+  cliente_email: viaCpf ? mascEmail(cliente.email) : cliente.email,
+  cliente_telefone: viaCpf ? (cliente.phone ? '***' + String(cliente.phone).slice(-4) : null) : (cliente.phone || null),
   total_pedidos: pedidosFormatados.length,
   pedidos: pedidosFormatados,
-  nota_serena: pedidosFormatados.some(p => p.reembolso) ? 'Ha pedido reembolsado nesta lista: diga a data e o valor do reembolso; para os codigos do estorno e o comprovante, chame consultar_status_pedido com o numero do pedido.' : undefined
+  nota_serena: notas.length ? notas.join(' ') : undefined
 }}];
