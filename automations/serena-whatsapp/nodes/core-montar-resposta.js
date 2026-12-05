@@ -1,4 +1,5 @@
-const c = $('Cerebro Serena').first().json;
+// 05/12/2026: le do Aplicar Regras (regras de atendimento e protocolo), que repassa a saida do Cerebro ajustada.
+const c = $('Aplicar Regras').first().json;
 const ent = $('Normalizar').first().json.entrada;
 const canal = ent.canal;
 
