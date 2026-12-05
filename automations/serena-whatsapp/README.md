@@ -3461,7 +3461,7 @@ Antes ela via só os 3 últimos pedidos do `serena_pedidos_cache` com status "En
 Agora:
 
 - **Workflow `[Serena] Historico de Pedidos`** (`dqpJd6C536xil5K6`, a cada 5 min, publicado). Código em `historico-pedidos/`.
-  - Escolhe contatos que falaram nas últimas 6 h e cujo histórico é mais velho que a última mensagem (e tem 10+ min) ou que 3 h; depois faz a carga inicial de quem falou nos últimos 45 dias. Lote de 30 (`historico_pedidos_lote`), liga/desliga em `historico_pedidos_ativo`.
+  - Escolhe contatos que falaram nas últimas 6 h e cujo histórico é mais velho que a última mensagem (e tem 10+ min) ou que 3 h; depois faz a carga inicial de quem falou nos últimos 45 dias. Lote de 15 (`historico_pedidos_lote`; era 30, baixado para não disputar o executor de Code com a Serena), liga/desliga em `historico_pedidos_ativo`.
   - Fontes: `/webhook/buscar-pedidos-telefone` (acha o cliente), Shopify `customers/{id}/orders.json` (pagamento, cancelamento, estorno, envio, todos os pedidos) e o motor do track `/webhook/rastreio/buscar` (postagem, último evento e local, previsão, entrega e quem recebeu).
   - Rastreio já entregue fica guardado em `serena_pedidos_status.pedidos` e não é consultado de novo. Consulta até 8 rastreios por contato, só de pedidos do último ano.
   - Pedido antigo com rastreio parado há mais de 30 dias não vira "em trânsito / prazo vencido": sai como "rastreio sem atualização desde dd/mm", com a ordem de não afirmar entrega nem atraso sem `consultar_status_pedido`.
