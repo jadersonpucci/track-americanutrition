@@ -3365,3 +3365,22 @@ cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu
   a busca da Shopify não filtra CEP) e fica só com quem tem o CEP em algum endereço e todas as partes do nome. Tenta o nome
   completo, depois primeiro + último nome, depois só o sobrenome. Mais de um cadastro: pede e-mail ou CPF. Sem CEP: pede o CEP.
   Sai mascarado como na busca por CPF. A regra 5 do adendo de 05/12 foi atualizada para a Serena usar nome + CEP.
+
+## Ligação de números (05/12/2026)
+
+Cliente que escreve de um número diferente do cadastro e se identifica fica ligado ao cadastro da Shopify, e nas próximas
+vezes a busca por telefone já acha os pedidos.
+- **Gravar** ([`nodes/core-ligar-numero.js`](nodes/core-ligar-numero.js) + [`nodes/core-gravar-ligacao.sql`](nodes/core-gravar-ligacao.sql)):
+  nós "Ligar numero" e "Gravar ligacao" do Core, depois do "Responder Core" (não atrasam a resposta). Leem o que o próprio
+  cliente escreveu (e-mail, CPF ou nome com CEP; número de pedido não, porque é sequencial), refazem a busca e só ligam com
+  cadastro único **e depois que o cliente escreveu o primeiro nome do titular** (a Serena pede essa confirmação). Grava
+  `serena_contatos.shopify_customer_id` e `custom_fields.ligacao {via, em, origem: serena}`, só se o contato não tinha
+  cadastro ligado nem e-mail. O e-mail do contato não é mexido, então assinatura e Estrelas não mudam.
+- **Usar** ([`nodes/tool-telefone-ligado.sql`](nodes/tool-telefone-ligado.sql) + [`nodes/tool-telefone-avaliar.js`](nodes/tool-telefone-avaliar.js)):
+  na ferramenta de pedidos por telefone, se a Shopify não acha o número, o nó "Cadastro ligado" pega o cadastro ligado pela
+  Serena e o "Avaliar resposta cliente" busca o cliente por ele. A resposta sai com e-mail e telefone mascarados. Só vale
+  ligação feita pela Serena: os 6.284 `shopify_customer_id` antigos de importação (até 03/09/2026) não entram.
+- **Oferta depois de reembolso** (05/12/2026, achado no teste da ligação): o "Aplicar Regras" também tira oferta de compra
+  quando a própria resposta afirma que algo foi reembolsado, estornado ou cancelado, mesmo que a última mensagem do cliente
+  não tenha palavra de suporte (ex.: ele só respondeu o nome). Falar de política numa venda ("tem devolução", "pode ser
+  cancelada") não conta. Frases novas de oferta: "quer receber/comprar os N frascos", "quer refazer o pedido".

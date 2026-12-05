@@ -7,6 +7,8 @@ const cliente = clienteInput.cliente;
 // Busca por CPF ou nome+CEP (so na ferramenta de email; via_cpf vale para as duas): quem digitou pode nao ser o dono. Email e telefone saem mascarados.
 let viaCpf = false;
 try { viaCpf = $('Validar email').first().json.via_cpf === true; } catch (e) { viaCpf = false; }
+// numero ligado pela Serena (ferramenta de telefone): mesma mascara
+try { if ($('Avaliar resposta cliente').first().json.via_ligacao === true) viaCpf = true; } catch (e) { /* sem ligacao */ }
 const mascEmail = e => { const m = String(e || '').match(/^(.)([^@]*)(@.*)$/); return m ? m[1] + '***' + m[3] : null; };
 
 if (!respPedidos || respPedidos.errors) {
@@ -71,7 +73,7 @@ const pedidosFormatados = orders.map(o => {
 });
 
 const notas = [];
-if (viaCpf) notas.push('Busca feita pelo CPF ou por nome e CEP: confirme o primeiro nome com o cliente antes de dar detalhes dos pedidos. Nao diga o email nem o telefone completos.');
+if (viaCpf) notas.push('Cadastro achado por CPF, por nome e CEP ou por numero ligado a este cliente: confirme o primeiro nome com o cliente antes de dar detalhes dos pedidos. Nao diga o email nem o telefone completos.');
 if (pedidosFormatados.some(p => p.reembolso)) notas.push('Ha pedido reembolsado nesta lista: diga a data e o valor do reembolso; para os codigos do estorno e o comprovante, chame consultar_status_pedido com o numero do pedido.');
 
 return [{ json: {

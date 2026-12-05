@@ -42,8 +42,12 @@ if (R.juridico || R.protRepetido) {
   c.tags = payload.tags;
 } else {
   // Modo suporte: tira as frases que oferecem compra nova quando o cliente nao pediu.
-  if (R.suporte && !R.querComprar && !R.vendeu && resp) {
-    const OFERTA = /(novo pedido|pedido novo|nova compra|comprar (de novo|novamente)|link de pagamento|ger(ar|o|e) (o |seu |um )?(link|pix|boleto)|(deixe|deixar|deixo|monte|montar|monto|prepare|preparar|preparo|repita|repetir|repito) (um |o |esse |seu )?(novo |mesmo )?pedido|quer que eu (monte|deixe|prepare|gere|repita)|aproveit\w* (o |um |esse )?(desconto|cupom))/i;
+  // Tambem quando a propria resposta AFIRMA que algo foi reembolsado/estornado/cancelado (05/12: cliente so respondeu o
+  // nome e a Serena, depois de contar do reembolso, ofereceu montar pedido novo). Falar de politica ("tem devolucao",
+  // "pode ser cancelada") numa venda nao conta.
+  const suporteResp = /\b(foi|foram|j[aá] foi|est[aá]|est[aã]o|ficou)\s+(\S+\s+)?[*_]?(reembolsad|estornad|cancelad|devolvid)|\b(reembolsad|estornad)[oa]s?[*_]?\s+(integral|em\s|no valor|de\s)/i.test(original);
+  if ((R.suporte || suporteResp) && !R.querComprar && !R.vendeu && resp) {
+    const OFERTA = /(novo pedido|pedido novo|nova compra|comprar (de novo|novamente)|link de pagamento|ger(ar|o|e) (o |seu |um )?(link|pix|boleto)|(deixe|deixar|deixo|monte|montar|monto|prepare|preparar|preparo|repita|repetir|repito) (um |o |esse |seu )?(novo |mesmo )?pedido|quer que eu (monte|deixe|prepare|gere|repita)|aproveit\w* (o |um |esse )?(desconto|cupom)|quer (receber|comprar|levar|pedir) (de novo |novamente )?(os |o |as |a |mais )?(\d+ )?(frascos?|potes?|unidades?|produtos?|itens?|kits?)|quer (fazer|refazer) (o |um |outro )?pedido)/i;
     const paragrafos = resp.split(/\n{2,}/).map(par => {
       const frases = par.split(/(?<=[.!?…])\s+/);
       const ficam = frases.filter(f => !OFERTA.test(f));
