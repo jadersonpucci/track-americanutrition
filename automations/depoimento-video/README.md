@@ -30,7 +30,15 @@ Divulgação: e-mail rotativo `8.12-video` (`email-marketing/ses`), que leva par
    - **simular**: mostra o que seria criado, sem escrever nada.
    Shopify pela ponte `/webhook/shopify-admin` (GraphQL); nenhuma chave nova nos workflows.
 
-O vídeo em si não fica salvo pela Serena (só a fala transcrita): para usar no site ou em anúncio, baixe da conversa no WhatsApp da Serena.
+4. **`[Serena] Video premiado: video ao Telegram`** (`L7Y9VsDRtBlvYjJK`, a cada 10 min; `video-telegram.workflow.js`): para cada vídeo
+   pendente, busca os últimos vídeos recebidos na Evolution (instância Samuel), escolhe o do cliente pelo telefone
+   (`key.remoteJidAlt`, 8 últimos dígitos) e pelo horário, baixa (`getBase64FromMediaMessage`) e manda o arquivo no tópico 289,
+   com os links de aprovar e recusar na legenda. Marca `video_tg` (enviado, não achado ou erro) e não tenta de novo.
+   Por que não busca pelo chat do telefone: na Evolution, o que o cliente manda fica no chat `@lid`; no `telefone@s.whatsapp.net`
+   só ficam as nossas mensagens. Credenciais do n8n (Evolution Samuel, Telegram account), sem token no código.
+   Testado em 06/12 com o vídeo real mais recente (03/12): achou pelo telefone e chegou no Telegram. O registro de teste foi apagado.
+
+Baixe o vídeo do Telegram para usar no site ou em anúncio.
 
 Mensagem ao cliente quando aprova: "Oi, {nome}! 🎉 Seu vídeo foi aprovado. Muito obrigado por contar a sua experiência com o
 ImunoFosfo, isso ajuda muita gente que está começando agora. Já separamos o seu prêmio: 1 frasco de ImunoFosfo 90 cápsulas, sem

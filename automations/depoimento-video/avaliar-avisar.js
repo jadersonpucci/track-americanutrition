@@ -56,7 +56,7 @@ for (const c of lista) {
     + (resumo ? '*Resumo:* ' + resumo + NL : (j ? '' : '*Resumo:* avaliação automática falhou, assista ao vídeo' + NL))
     + (alertas.length ? '*Atenção:* ' + alertas.join('; ') + NL : '')
     + NL + '*Fala:* "' + (trecho.length > 700 ? trecho.slice(0, 700) + '…' : (trecho || 'sem fala')) + '"' + NL + NL
-    + 'O vídeo está na conversa dela no WhatsApp da Serena (Inbox).' + NL + NL
+    + 'O vídeo vem logo abaixo (se não vier, está na conversa dela no WhatsApp da Serena).' + NL + NL
     + '✅ Aprovar e mandar o frasco: ' + LINK + '?id=' + c.id + '&t=' + c.token + '&acao=aprovar' + NL
     + '❌ Recusar: ' + LINK + '?id=' + c.id + '&t=' + c.token + '&acao=recusar';
   let detalhe = '';
