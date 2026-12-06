@@ -325,3 +325,23 @@ período), **Saíram** (descadastro + email inválido/bounce + spam), **Saldo**,
   "Responder HTML" do `[Email] Painel (pagina + API)`. Conferido no navegador (`painel-contatos-movimento.png`).
 - Primeira leitura (30 dias até 05/12): entraram 362, saíram 547 (28 descadastros, 517 emails inválidos nas campanhas
   da Black, 2 spam), saldo −185; 611 de 624 compradores inscritos depois da correção do checkout.
+
+## Rotativos 8.x: 2 por semana (06/12/2026)
+
+Aprovados pelo Jaderson em 06/12. Doze emails de conteúdo (`8.1-como-tomar` a `8.12-video`, em `padrao.py`; o upsert
+sai em `rotativos-modelos.sql`). Terça e sexta às 10h cada inscrito recebe um modelo sorteado entre os que ainda não
+recebeu.
+
+- **Agendador:** `email_rotativo_agendar()` (`rotativos.sql`), chamado de hora em hora pelo workflow
+  `[Email] Rotativos (ter e sex)` `qHLisSxKBUzuhaxW` (`rotativos.workflow.js`). Só age ter/sex (horário de Brasília), uma
+  vez por dia (`ref = rotativo-AAAA-MM-DD`), a partir de `rotativo_inicio` (11/12: a campanha do ImunoPet de qua 09/12
+  seria adiada pela regra de 44h).
+- **Aquecimento:** `rotativo_lote` começa em 1.500 por rodada, engajados primeiro (compra em 180 dias ou abertura/clique
+  em 90), depois quem recebeu menos rotativos. Rodada anterior com bounce permanente abaixo de 2%: o lote sobe
+  `rotativo_passo` (1.000) até 9.000. Acima de 3%: segura a rodada e avisa no Telegram. A rampa do dia (`envio_rampa`)
+  sobe sozinha para caber o lote + 600.
+- **Pausar:** `update email_config set valor = 'off' where chave = 'rotativo_modo';`
+- **E-mail 12 (vídeo):** prêmio de 1 ImunoFosfo 90 cápsulas, 1 por pessoa, para quem já recebeu pedido, até 31/01/2027.
+- **Life Hair:** o texto aprovado dizia "uma cápsula por dia"; saiu "2 cápsulas por dia", que é a dose do produto (60 cáps, 2/dia).
+- **Compradores do checkout (origem `checkout`):** o despacho (`email_proximos`) passou a aceitar `origem = 'checkout'`
+  mesmo com o Shopify em NOT_SUBSCRIBED. Sem isso os 1.181 movidos para inscrito em 06/12 continuavam sem receber marketing.

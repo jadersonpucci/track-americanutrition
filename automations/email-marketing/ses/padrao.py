@@ -680,6 +680,169 @@ PREVIAS = {
     "7.4-cyber-monday": "Só até hoje, 23h59. O desconto entra sozinho no carrinho.",
 }
 
+# ================================================================== 8.x rotativos (aprovados pelo Jaderson em 06/12/2026)
+# Campanha de conteudo: ter e sex 10h, cada inscrito recebe um modelo sorteado que ainda nao recebeu (email_rotativo_agendar).
+def U(url, slug):
+    return url + ("&" if "?" in url else "?") + "utm_source=email&utm_medium=email&utm_campaign=rotativo&utm_content=" + slug.split("-")[0]
+
+D3_IMG = CDN + "Mockup---Vitamin-D3_e68dfc5f-4442-4f03-ba0b-cfe981eb6522.jpg?v=1770058482&width=600"
+HAIR_IMG = CDN + "lifehair.jpg?v=1760037313&width=600"
+D3_PG = SITE + "/products/vitamina-d3-50000-ui-k2-a-e"
+PROP_PG = SITE + "/products/green-propolis-premium-propolis-verde"
+HAIR_PG = SITE + "/products/life-hair"
+MARILIN = "https://seguro.americanutrition.com/DrMarilin"
+SERENA_ROTINA = SERENA + "?text=Ol%C3%A1%20Serena!%20Quero%20montar%20meus%20hor%C3%A1rios%20do%20ImunoFosfo"
+SERENA_VIDEO = SERENA + "?text=Ol%C3%A1%20Serena!%20Quero%20enviar%20meu%20v%C3%ADdeo%20de%20depoimento"
+
+def ola(*pars, pad="30px 32px 22px"):
+    return texto(f"Olá, {NOME}! " + pars[0], *pars[1:], pad=pad)
+
+EMAILS["8.1-como-tomar"] = [
+    hero("Dica de uso", "Como tomar", "O detalhe que muda o resultado", "Horário, intervalo e o que fazer se esquecer uma dose.", IMG["imuno"]),
+    ola("Muita gente toma certo, mas no horário errado. A regra é simples: deixe pelo menos " + b("3 horas entre uma cápsula e outra") + ", por exemplo às 8h, 14h e 20h."),
+    passos(["Pode tomar com água ou com alimento.", "Quem tem dificuldade de engolir pode abrir a cápsula.",
+            "Esqueceu uma dose? Não dobre a próxima, só siga o horário seguinte."], "Do jeito certo"),
+    texto("Quer que a Serena monte os seus horários? É de graça.", pad="0 32px 14px"),
+    acao([("Montar minha rotina", SERENA_ROTINA, "green")]),
+]
+
+EMAILS["8.2-constancia"] = [
+    hero("Rotina", "Constância", "Quem não para tem os melhores relatos", "O que os depoimentos dos nossos clientes têm em comum.", IMG["imuno"]),
+    ola("Lendo os relatos dos nossos clientes, uma coisa se repete: quem sentiu diferença foi quem manteve o uso " + b("todo dia, sem pausas") + ". Cada organismo tem seu tempo, e a constância é o que faz o protocolo funcionar."),
+    destaque("Dica: deixe o frasco à vista, perto da escova de dentes ou da cafeteira."),
+    texto("E para não ficar sem, a " + b("assinatura") + " entrega todo mês com 10% de desconto.", pad="0 32px 14px"),
+    acao([("Ver a assinatura", U(PROD, "8.2"), "red")], "Escolha a opção de assinatura na página do produto"),
+]
+
+EMAILS["8.3-duvidas"] = [
+    hero("Perguntas frequentes", "Dúvidas", "As 5 dúvidas que mais chegam pra gente", "Remédios, versão vegana, taxa de importação e mais."),
+    ola("Separamos as perguntas que mais recebemos:"),
+    ficha([("Posso tomar com meus remédios?", "Ele não é medicamento e pode ser usado junto com o seu tratamento. Avise o seu médico."),
+           ("Tem versão vegana?", "Tem, com cápsula vegetal."),
+           ("Quanto dura um frasco de 90?", "30 dias na dose de 3 por dia."),
+           ("Pago taxa de importação?", "Não, a gente cuida disso."),
+           ("Quanto tempo para chegar?", "Enviamos com rastreio, e você acompanha tudo pelo site.")], "Perguntas e respostas"),
+    texto("Outra dúvida? A Serena responde 24h.", pad="0 32px 14px"),
+    acao([("Falar com a Serena", SERENA, "green")]),
+]
+
+EMAILS["8.4-quem-somos"] = [
+    hero("Quem somos", "America Nutrition", "De onde vem o que você toma", "Uma empresa de brasileiros, fundada nos Estados Unidos."),
+    ola("A America Nutrition é uma empresa de brasileiros fundada nos Estados Unidos. Cada lote tem " + b("laudo") + ", que você pode pedir à Serena quando quiser, e mais de " + b("10.000 clientes") + " no Brasil já usam nossos produtos."),
+    numeros([("10.000+", "clientes no Brasil"), ("Laudo", "em cada lote"), ("24h", "Serena no WhatsApp")]),
+    destaque("Nosso compromisso é simples: produto de verdade, entrega rastreada e gente de verdade do outro lado quando você precisar."),
+    acao([("Conhecer a America Nutrition", U(SITE, "8.4"), "red")]),
+]
+
+EMAILS["8.5-depoimentos"] = [
+    hero("Depoimentos", "Relato real", "&ldquo;Nunca imaginei que um suplemento fizesse tanta diferença&rdquo;", "A história de quem seguiu o protocolo."),
+    ola("Separamos relatos reais de clientes, que estão no nosso site."),
+    depoimento("Em 3 semanas já senti diferença na disposição diária. Nunca imaginei que um suplemento pudesse fazer tanta diferença.", "Roberto F.", "Cliente America Nutrition"),
+    depoimentos_grid([("Uso há 4 meses e não pretendo parar. Me sinto muito mais equilibrada. É difícil explicar, mas o organismo responde.", "Cláudia M."),
+                      ("Estava com desconfiança total. Resolvi tentar. Após 21 dias no protocolo de choque, os resultados apareceram. Hoje indico para a família inteira.", "Juliana C.")]),
+    texto("Cada organismo responde no seu tempo, e o que une esses relatos é a constância. Quer contar a sua história também? Responda este e-mail.", pad="8px 32px 14px"),
+    acao([("Ver mais depoimentos", U(DEP, "8.5"), "red")]),
+]
+
+EMAILS["8.6-omega"] = [
+    hero("Combinação", "Ômega 3", "O par que muita gente usa junto", "Ômega 3 ultra puro, com vitamina E.", IMG["omega"]),
+    ola("Muitos clientes combinam o ImunoFosfo com o nosso " + b("Ômega 3") + ", um óleo de peixe ultra puro com vitamina E."),
+    destaque("É simples encaixar: 2 cápsulas por dia, junto com as refeições, nos mesmos horários do ImunoFosfo."),
+    texto("A Serena te mostra como fica a rotina completa.", pad="0 32px 14px"),
+    acao([("Ver o Ômega 3", U(OMEGA_PG, "8.6"), "red"), ("Falar com a Serena", SERENA, "green")]),
+]
+
+EMAILS["8.7-propolis"] = [
+    hero("Da natureza", "Própolis Verde", "Um clássico brasileiro na sua rotina", "Própolis verde premium, do jeito que a gente gosta.", IMG["propolis"]),
+    ola("A própolis verde é um dos ingredientes mais tradicionais do Brasil, usada há gerações no dia a dia. A nossa é " + b("premium e vem em cápsula") + ", sem aquele gosto forte.",
+        "É uma boa companheira para a rotina de quem já cuida da saúde com o ImunoFosfo."),
+    acao([("Ver a Própolis Verde", U(PROP_PG, "8.7"), "red")]),
+]
+
+EMAILS["8.8-d3"] = [
+    hero("Vitamina D", "D3 50.000 UI", "Você toma sol o suficiente?", "Quem trabalha em ambiente fechado costuma ter pouca vitamina D.", D3_IMG),
+    ola("Quem passa o dia em casa ou no escritório nem sempre recebe sol suficiente. A vitamina D auxilia no funcionamento do sistema imune e na formação de ossos e dentes."),
+    destaque("A nossa D3 de 50.000 UI vem com K2, A e E e é tomada uma vez por semana."),
+    texto("Vale conferir seus níveis com o seu médico.", pad="0 32px 14px"),
+    acao([("Ver a D3", U(D3_PG, "8.8"), "red")]),
+]
+
+EMAILS["8.9-life-hair"] = [
+    hero("Beleza por dentro", "Life Hair", "Cabelo e unhas também pedem cuidado", "Biotina e vitaminas na rotina.", HAIR_IMG, tag_color="#7C3AED"),
+    ola("O Life Hair reúne " + b("biotina e vitaminas") + " em uma fórmula pensada para a rotina de quem quer cuidar de cabelo, pele e unhas por dentro.",
+        "São 2 cápsulas por dia, fácil de manter."),
+    acao([("Ver o Life Hair", U(HAIR_PG, "8.9"), "red")]),
+]
+
+EMAILS["8.10-serena"] = [
+    hero("Atendimento 24h", "Serena", "Sua rotina montada em 2 minutos", "A Serena responde 24h pelo WhatsApp."),
+    ola("Sabia que você tem uma assistente só para tirar dúvidas? A Serena responde a qualquer hora pelo WhatsApp:"),
+    checklist("", ["Monta os seus horários", "Explica como combinar os produtos", "Mostra onde está o seu pedido", "Manda o laudo do produto"]),
+    serena(["Oi! Eu sou a Serena 😊", "Me conta o que você precisa que eu te ajudo agora."], "Falar com a Serena"),
+]
+
+EMAILS["8.11-orientacao"] = [
+    hero("Orientação", "Personalizada", "Quer alguém olhando o seu caso com calma?", "Conheça a Marilin, naturopata parceira."),
+    ola("Se você quer ir além da posologia padrão, montando um protocolo para o seu caso e combinando com alimentação e outros suplementos, temos uma parceira: " + b("Marilin Leal, naturopata ortomolecular") + ".",
+        "Ela não substitui o seu médico, mas pode te ajudar a organizar tudo."),
+    acao([("Falar com a Marilin", MARILIN, "green")]),
+]
+
+EMAILS["8.12-video"] = [
+    hero("Sua história", "Ganhe um frasco", "Conte sua história e ganhe um ImunoFosfo", "Grave um vídeo curto e receba 1 frasco de ImunoFosfo 90 cápsulas.", IMG["imuno"]),
+    ola("Sua experiência pode ajudar quem está começando agora. Grave um vídeo curto, de " + b("30 segundos a 2 minutos") + ", contando como tem sido usar o ImunoFosfo.",
+        "Se o vídeo for aprovado, você ganha " + b("1 frasco de ImunoFosfo 90 cápsulas") + ", enviado para a sua casa."),
+    passos(["Grave o vídeo com o celular, falando da sua experiência.", "Mande pelo WhatsApp da Serena.", "Nossa equipe avalia em até 5 dias úteis e, se aprovado, envia o seu frasco."], "Como participar"),
+    checklist("Regras", ["Vale 1 prêmio por pessoa", "Para quem já recebeu um pedido da America Nutrition",
+                         "Fale da sua experiência, sem prometer cura nem falar em parar tratamento",
+                         "Ao enviar, você autoriza o uso do vídeo no site, nas redes e em anúncios", "Válido até 31/01/2027"], icon="•", cor=NAVY),
+    acao([("Enviar meu vídeo", SERENA_VIDEO, "green")]),
+]
+
+ASSUNTOS.update({
+    "8.1-como-tomar": "O detalhe que muda o resultado do seu ImunoFosfo",
+    "8.2-constancia": "Por que quem não para tem os melhores relatos",
+    "8.3-duvidas": "As 5 dúvidas que mais chegam pra gente",
+    "8.4-quem-somos": "De onde vem o que você toma",
+    "8.5-depoimentos": "“Nunca imaginei que um suplemento fizesse tanta diferença”",
+    "8.6-omega": "O par que muita gente usa junto com o ImunoFosfo",
+    "8.7-propolis": "Um clássico brasileiro na sua rotina",
+    "8.8-d3": "Você toma sol o suficiente?",
+    "8.9-life-hair": "Cabelo e unhas também pedem cuidado",
+    "8.10-serena": "Sua rotina montada em 2 minutos",
+    "8.11-orientacao": "Quer alguém olhando o seu caso com calma?",
+    "8.12-video": "Conte sua história e ganhe um frasco",
+})
+PREVIAS.update({
+    "8.1-como-tomar": "Horário, intervalo e o que fazer se esquecer uma dose.",
+    "8.2-constancia": "O que os depoimentos têm em comum.",
+    "8.3-duvidas": "Remédios, versão vegana, taxa de importação e mais.",
+    "8.4-quem-somos": "Uma empresa de brasileiros, fundada nos Estados Unidos.",
+    "8.5-depoimentos": "A história de quem seguiu o protocolo.",
+    "8.6-omega": "Ômega 3 ultra puro, com vitamina E.",
+    "8.7-propolis": "Própolis verde premium, do jeito que a gente gosta.",
+    "8.8-d3": "Quem trabalha em ambiente fechado costuma ter pouca vitamina D.",
+    "8.9-life-hair": "Biotina e vitaminas na rotina.",
+    "8.10-serena": "A Serena responde 24h pelo WhatsApp.",
+    "8.11-orientacao": "Conheça a Marilin, naturopata parceira.",
+    "8.12-video": "Grave um vídeo curto e receba 1 frasco de ImunoFosfo 90 cápsulas.",
+})
+NOMES_8 = {"8.1-como-tomar": "Como tomar", "8.2-constancia": "Constância", "8.3-duvidas": "5 dúvidas", "8.4-quem-somos": "Quem somos",
+           "8.5-depoimentos": "Depoimentos", "8.6-omega": "Ômega 3", "8.7-propolis": "Própolis Verde", "8.8-d3": "Vitamina D3",
+           "8.9-life-hair": "Life Hair", "8.10-serena": "Serena 24h", "8.11-orientacao": "Orientação (Marilin)", "8.12-video": "Mande seu vídeo"}
+
+def gerar_rotativos(out_dir):
+    """rotativos-modelos.sql: upsert dos 12 modelos 8.x em email_templates"""
+    linhas = []
+    for slug, nome in NOMES_8.items():
+        html = documento(ASSUNTOS[slug].replace("{{ nome }}", "").strip(" ,"), PREVIAS[slug], EMAILS[slug])
+        linhas.append(f"({sql_texto(slug)}, {sql_texto('Rotativo · ' + nome)}, {sql_texto(ASSUNTOS[slug])}, {sql_texto(PREVIAS[slug])}, {sql_texto(html)}, now())")
+    sql = ("-- Gerado por padrao.py (nao editar a mao). Modelos rotativos 8.x, aprovados em 06/12/2026.\n"
+           "insert into email_templates (slug, nome, assunto, previa, html, atualizado_em) values\n" + ",\n".join(linhas) +
+           "\non conflict (slug) do update set nome = excluded.nome, assunto = excluded.assunto, previa = excluded.previa, html = excluded.html, atualizado_em = now();\n")
+    with open(os.path.join(out_dir, "rotativos-modelos.sql"), "w") as f:
+        f.write(sql)
+
 def sql_texto(x):
     return "null" if x is None else "'" + str(x).replace("'", "''") + "'"
 
@@ -714,3 +877,5 @@ if __name__ == "__main__":
     print(len(EMAILS), "modelos em", out)
     gerar_sql(os.path.dirname(out))
     print(len(PRODUTOS), "produtos em produtos.sql")
+    gerar_rotativos(os.path.dirname(out))
+    print(len(NOMES_8), "rotativos em rotativos-modelos.sql")
