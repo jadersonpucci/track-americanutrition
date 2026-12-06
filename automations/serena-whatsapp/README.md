@@ -3472,3 +3472,14 @@ Exemplo de linha:
 `- AN-17038 · pedido 01/12/2026 · 1x ImunoFosfo (Tradicionais / 60 Caps) · R$ 261,49 · pago (Banco Inter) · postado em 01/12 via Correios ENCOMENDA PAC, codigo AP... · EM TRANSITO: ultimo evento 04/12 "Objeto em transferência" CURITIBA/PR -> GUARAPUAVA/PR; previsao 14/12 (no prazo)`
 
 **Incidente (05/12/2026, 20:04–20:56 BRT):** ao colar a consulta nova do Carregar Contexto eu redigitei o texto e entrou um `)` a mais no trecho da assinatura (`cemail.v))`). O Core quebrou com "Syntax error near )" e 2 clientes que escreveram entre 20:08 e 20:10 ficaram sem resposta (equipe avisada no Telegram). Corrigido publicando o conteúdo exato de `nodes/core-carregar-contexto.sql`, conferido byte a byte com o rascunho antes de publicar e testado num nó Postgres do n8n com uma mensagem real. Regra daqui pra frente: nunca redigitar consulta grande; gerar o valor a partir do arquivo e comparar o rascunho com o arquivo antes de publicar.
+
+## Indicação da Marilin: mais indicações e aviso automático para ela (06/12/2026)
+
+Pedido do Jaderson: indicar mais a Marilin quando a pessoa precisa de algo mais profundo e avisar a Marilin de cada indicação, com nome, telefone e motivo.
+
+- **Adendo da Serena ampliado** (`serena_config.system_prompt`, texto em `indicacao-parceira/adendo-marilin.md`): indica também sem a pessoa pedir, em quadro complexo (câncer em tratamento, várias condições, muitos remédios, criança, idoso fragilizado, gestante), combinação com outros suplementos/fitoterápicos/alimentação, dúvida de saúde que a base não cobre, ou quando o médico não orienta. Junto com o link, a Serena avisa que vai passar nome e telefone para a Marilin e que basta dizer se não quiser. Uma indicação por conversa, sem insistir.
+- **Workflow `[Serena] Aviso de Indicacao a Parceira`** (`PvdYPh86RfXbbl98`, a cada 5 min, publicado; código em `indicacao-parceira/`): 15 min depois de a Serena (ou a equipe) mandar `seguro.americanutrition.com/DrMarilin`, o Haiku lê a conversa e diz se o cliente recusou e o motivo em uma frase. Se não recusou, manda pelo WhatsApp da Serena (`/webhook/serena-samuel-enviar`) para a Marilin:
+  `*Mensagem automática de indicação* · America Nutrition` / Nome / Telefone / Por que indicamos / "A pessoa recebeu o link do seu WhatsApp pela Serena...".
+  Um aviso por contato a cada 60 dias. Registro em `serena_indicacoes_parceira` (enviado, recusou, erro; erro tenta de novo por até 3 dias).
+- Config: `indicacao_marilin_aviso` (on/off), `indicacao_marilin_tel`, `indicacao_marilin_desde` (só links mandados depois de 05/12 21:45; as 4 indicações antigas não geram aviso, porque esses clientes não foram avisados que o contato seria passado).
+- O número da Marilin entrou em `serena_wpp_bloqueados` (motivo `parceira`): se ela responder no WhatsApp da Serena, a Serena não responde sozinha; a conversa aparece no Inbox para a equipe.
