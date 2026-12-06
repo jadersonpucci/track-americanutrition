@@ -26,3 +26,19 @@ Primeiro caso: cliente do Esquenta (pedido AN-16608), tag colocada em 27/11/2026
 Venda AN-17031 (4 frascos, paga 23h16) → brinde AN-17032 (1 ImunoFosfo 90, R$ 0, BONIFICACAO), tags nos dois pedidos e
 aviso no Telegram. Defeito achado: a tag do cliente tinha vírgula ("..., junto com ...") e a Shopify quebrou em duas tags.
 Corrigida no cliente e no nó `Marcar tags` (sem vírgula); workflow republicado.
+
+## Promoções com brinde: Dia do Presente (06/12/2026)
+
+Pedido do Jaderson: domingo 06/12, o dia todo, quem compra ImunoFosfo 90 cápsulas ganha 1 Life Hair, sem mexer no preço.
+
+- **Filtrar** (`nodes/filtrar.js`) ganhou a lista `PROMOCOES`: pedido pago **criado** entre 06/12 00:00 e 23:59 (Brasília), com
+  a variante 44436756234412 (Tradicional 90) ou 44436756267180 (Vegano 90), gera 1 Life Hair (variante 44852610826412) no
+  mesmo pedido de bonificação R$ 0 (tags `BONIFICACAO`, `BRINDE`, `DIA DO PRESENTE`), 1 por pedido. Pedido sem cliente na
+  Shopify só avisa no Telegram. `PRODUTOS` ganhou `life hair`. A busca (`nodes/buscar-jsonbody.txt`) passou a trazer os itens.
+  Testado com pedidos falsos (só o de domingo com 90 cápsulas entrou). Publicado 05/12 23h20.
+- **Site:** snippet `snippets/an-dia-presente.liquid` (fonte `automations/site/an-dia-presente.liquid`) no tema
+  155877212332, chamado no `layout/theme.liquid` logo depois do `an-nav`. Faixa no topo com relógio e card "Presente de
+  hoje: 1 Life Hair" acima da caixa de compra da página do ImunoFosfo. Só aparece no dia 06/12; prévia com `?presente=preview`.
+- **Serena:** adendo temporário no fim do `system_prompt` ("Dia do Presente, SOMENTE em 06/12/2026").
+- Encerramento agendado para 07/12 00:20: tirar o adendo e o render do layout e mandar o resultado do dia.
+- Ponto de atenção: o Life Hair sai com NF-e de bonificação (remessa em brinde), como os outros brindes; estoque 135.

@@ -1,0 +1,64 @@
+{%- comment -%}
+  Dia do Presente (06/12/2026): ImunoFosfo 90 capsulas (Tradicional ou Vegano) ganha 1 Life Hair de presente.
+  Fonte: automations/site/an-dia-presente.liquid. Chamado no layout/theme.liquid.
+  So aparece de 06/12 00:00 a 06/12 23:59 (horario de Brasilia). Previa: ?presente=preview.
+  O brinde sai sozinho: o fluxo [Brindes] (JCUNAiZTB65Mx9eH) cria o pedido de bonificacao junto com a venda.
+{%- endcomment -%}
+{%- assign an_lh = all_products['life-hair'] -%}
+<style>
+  #an-presente-bar{display:none;position:relative;z-index:60;background:linear-gradient(90deg,#0b2a4a,#123f6e 50%,#0b2a4a);color:#fff;font:600 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:9px 40px 9px 14px}
+  #an-presente-bar a{color:#fff;text-decoration:none}
+  #an-presente-bar b{color:#ffd76a}
+  #an-presente-bar .an-pr-relogio{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+  #an-presente-bar .an-pr-fechar{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:.75;padding:4px 8px}
+  .an-presente-card{display:flex;gap:12px;align-items:center;margin:12px 0 14px;padding:12px 14px;border:2px dashed #d4a017;border-radius:12px;background:#fffaf0;color:#1d2a3a;font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .an-presente-card img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 64px}
+  .an-presente-card strong{display:block;font-size:15px;color:#0b2a4a}
+  .an-presente-card small{display:block;color:#5b6675;margin-top:2px}
+  .an-presente-card .an-pr-relogio{font-weight:700;color:#b8860b;font-variant-numeric:tabular-nums}
+  @media (max-width:600px){#an-presente-bar{font-size:13px;padding:8px 36px 8px 10px}}
+</style>
+<div id="an-presente-bar" role="region" aria-label="Promoção de hoje">
+  <a href="/products/imunofosfo-fosfoetanolamina-phospho">🎁 <b>Só hoje:</b> comprou ImunoFosfo 90 cápsulas, ganha 1 <b>Life Hair</b> de presente<span class="an-pr-relogio" data-an-pr-relogio>--:--:--</span></a>
+  <button type="button" class="an-pr-fechar" aria-label="Fechar">×</button>
+</div>
+<script>
+(function () {
+  var INI = Date.parse('2026-12-06T00:00:00-03:00'), FIM = Date.parse('2026-12-07T00:00:00-03:00');
+  var previa = /[?&]presente=preview/.test(location.search);
+  var agora = Date.now();
+  if (!previa && (agora < INI || agora >= FIM)) return;
+  var PDP = {{ template.name | json }} === 'product' && {{ product.handle | json }} === 'imunofosfo-fosfoetanolamina-phospho';
+  var IMG = {{ an_lh.featured_image | image_url: width: 160 | json }};
+  function fmt(ms) { if (ms < 0) ms = 0; var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function tick() {
+    var resta = FIM - Date.now();
+    var t = 'termina em ' + fmt(resta);
+    document.querySelectorAll('[data-an-pr-relogio]').forEach(function (el) { el.textContent = t; });
+    if (!previa && Date.now() >= FIM) { var b = document.getElementById('an-presente-bar'); if (b) b.remove(); document.querySelectorAll('.an-presente-card').forEach(function (c) { c.remove(); }); clearInterval(iv); }
+  }
+  function init() {
+    var bar = document.getElementById('an-presente-bar');
+    var fechado = false; try { fechado = sessionStorage.getItem('an_presente_fechado') === '1'; } catch (e) {}
+    if (bar && !fechado) {
+      document.body.insertBefore(bar, document.body.firstChild);
+      bar.style.display = 'block';
+      bar.querySelector('.an-pr-fechar').addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('an_presente_fechado', '1'); } catch (e) {} });
+    }
+    if (PDP) {
+      // a PDP do ImunoFosfo usa a caixa de compra propria (.bb2-cta no topo, .bb-buy no meio); o tema padrao usa .product-form-wrapper
+      ['.bb2-cta', '.bb-buy', '.product-form-wrapper'].map(function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { return e.offsetParent !== null; })[0]; }).filter(Boolean).slice(0, 2).forEach(function (alvo) {
+        var c = document.createElement('div');
+        c.className = 'an-presente-card';
+        c.innerHTML = (IMG ? '<img src="' + IMG + '" alt="Life Hair - Biotina e Vitaminas" loading="lazy">' : '<span style="font-size:36px">🎁</span>')
+          + '<div><strong>🎁 Presente de hoje: 1 Life Hair</strong>Na compra do ImunoFosfo <b>90 cápsulas</b> (Tradicional ou Vegano), o Life Hair vai junto no mesmo pacote, sem custo.'
+          + '<small>1 por pedido · <span class="an-pr-relogio" data-an-pr-relogio></span></small></div>';
+        alvo.parentNode.insertBefore(c, alvo);
+      });
+    }
+    tick();
+  }
+  var iv = setInterval(tick, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
