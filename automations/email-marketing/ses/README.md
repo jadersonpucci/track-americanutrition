@@ -291,3 +291,24 @@ tags dele foram tiradas na Shopify (ficou só ASSINATURA).
 
 ## Próximos passos
 3. Assinatura no sistema próprio; conferir sobreposição do carrinho com os fluxos de carrinho do Klaviyo e pausá-los; depois, cancelar o Klaviyo.
+
+## Aceite de e-mail do checkout não chegava ao sistema (06/12/2026)
+
+Achado: 89% dos compradores novos (218 de 246 em 30 dias) entravam como `nao_inscrito` / `NOT_SUBSCRIBED`, apesar
+de o checkout próprio ter a caixinha "Quero receber novidades... por e-mail" **marcada por padrão**. O checkout manda
+`marketing_email` em `metadata.shipping` do pedido, mas o "Pagar.me — Confirmação Pago → Shopify" (`dtDYBZJuAbFZV3cB`)
+só lia `marketing_wpp`; o cliente nascia na Shopify sem aceite e a sincronização o mantinha fora das campanhas.
+
+Correção (o Jaderson confirmou: caixinha já marcada vale como inscrição):
+- **Nó "Gravar Dados no Cliente"** (PUT `customers/{id}.json`, roda em todo pedido): o corpo agora lê
+  `metadata.shipping.marketing_email` do próprio webhook e, se não for `false`, grava
+  `email_marketing_consent = subscribed / single_opt_in`. Quem já estava `unsubscribed` na Shopify não é reinscrito.
+  Expressão testada nos 4 casos (marcou, desmarcou, já tinha saído, sem campo). Vale para Pagar.me, Inter e AppMax,
+  porque os três criam o pedido por esse mesmo fluxo (`/webhook/pagarme-pago`). A sincronização vira `inscrito`.
+  O nó "Montar Pedido Shopify" não foi alterado (tem chave no código; não mexer por aqui).
+- **Retroativo:** 1.181 contatos `nao_inscrito` + `NOT_SUBSCRIBED` que compraram a partir de 03/06/2026 (checkout
+  próprio, caixinha marcada) viraram `inscrito`, `origem = 'checkout'` (a sincronização só rebaixa `origem = 'shopify'`).
+  Ficaram de fora: 207 que só compraram antes de junho (checkout antigo da Shopify, caixinha desmarcada), 424 sem compra,
+  1.334 `UNSUBSCRIBED` na Shopify, bounce e reclamação.
+- Cuidado de entrega: esses 1.181 nunca receberam campanha; entram aos poucos nas campanhas (começar pelos que
+  compraram nos últimos 90 dias), olhando bounce e reclamação no painel.
