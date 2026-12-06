@@ -312,3 +312,16 @@ Correção (o Jaderson confirmou: caixinha já marcada vale como inscrição):
   1.334 `UNSUBSCRIBED` na Shopify, bounce e reclamação.
 - Cuidado de entrega: esses 1.181 nunca receberam campanha; entram aos poucos nas campanhas (começar pelos que
   compraram nos últimos 90 dias), olhando bounce e reclamação no painel.
+
+## Painel: movimento da base de contatos (06/12/2026)
+
+Aba **Contatos** ganhou o bloco "Movimento da base" (no período escolhido): **Entraram** (inscritos com aceite no
+período), **Saíram** (descadastro + email inválido/bounce + spam), **Saldo**, gráfico de entradas e saídas por dia,
+**compradores do período que estão inscritos** e **inscritos por origem** (Shopify, Checkout do site...).
+- Banco: `painel-contatos-movimento.sql` injeta as chaves `movimento`, `contatos_por_dia`, `por_origem` e `compradores`
+  no objeto `contatos` da `email_painel` **viva** (a versão do banco difere de `painel.sql`, então o bloco entra na
+  definição do banco via `pg_get_functiondef`, antes de `'sincronizacao'`; idempotente).
+- Página: `email-painel.js` (função `contatos` e o gráfico `c4`), subido no tema 155877212332 e `?v=2026120601` no
+  "Responder HTML" do `[Email] Painel (pagina + API)`. Conferido no navegador (`painel-contatos-movimento.png`).
+- Primeira leitura (30 dias até 05/12): entraram 362, saíram 547 (28 descadastros, 517 emails inválidos nas campanhas
+  da Black, 2 spam), saldo −185; 611 de 624 compradores inscritos depois da correção do checkout.
