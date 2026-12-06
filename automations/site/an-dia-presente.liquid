@@ -40,6 +40,11 @@
   .an-presente-card .an-pr-rod{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65)}
   .an-presente-card .an-pr-relogio .an-pr-b{min-width:32px;height:30px}
   .an-presente-card .an-pr-relogio .an-pr-n{font-size:14px}
+  /* 06/12: o card ficava espremido na caixa de compra (o tema zera o padding): respiro fixo e texto que quebra */
+  .an-presente-card{box-sizing:border-box;width:100%;padding:16px 18px!important;gap:14px}
+  .an-presente-card > div{flex:1 1 auto;min-width:0;padding-right:2px}
+  .an-presente-card .an-pr-rod{row-gap:6px}
+  @media (max-width:560px){.an-presente-card{align-items:flex-start} .an-presente-card img{width:56px;height:56px;flex-basis:56px}}
   @keyframes anPrBrilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
   @keyframes anPrLinha{to{background-position:200% 0}}
   @keyframes anPrMexe{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg) scale(1.1)}82%{transform:rotate(12deg) scale(1.1)}89%{transform:rotate(-6deg)}}

@@ -641,6 +641,18 @@ EMAILS["7.4-cyber-monday"] = [
     acao([("Aproveitar a Cyber Monday", CM_LINK, "red")], "Só até hoje, 30/11, às 23h59", pad="8px 32px 26px"),
 ]
 
+PET_LINK = SITE + "/products/imunopet?variant=45211644461228&utm_source=email&utm_medium=email&utm_campaign=dia-imunopet"
+PET_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-dia-imunopet-email.jpg?v=1796526397"
+
+EMAILS["7.5-dia-imunopet"] = [
+    topo_arte(PET_ARTE, PET_LINK, "Dia do ImunoPet: ImunoPet Cápsulas de R$ 247 por R$ 157, só nesta quarta"),
+    titulo("Dia do ImunoPet · só hoje", f"Oi, {NOME}! Hoje o ImunoPet Cápsulas sai de R$ 247 por R$ 157.", pad="30px 32px 10px"),
+    texto("É só nesta quarta-feira, 09/12, até 23h59, e vale para o " + b("ImunoPet Cápsulas (60 cápsulas)") + ". O desconto entra sozinho no carrinho, sem cupom.", pad="8px 32px 12px"),
+    destaque("ImunoPet Cápsulas: de R$ 247 por R$ 157. São R$ 90 a menos por frasco."),
+    texto("Dúvida sobre como usar no seu pet? A Serena responde no WhatsApp, a qualquer hora.", pad="0 32px 14px"),
+    acao([("Aproveitar o Dia do ImunoPet", PET_LINK, "red"), ("Falar com a Serena", SERENA, "green")], "Só hoje, 09/12, até 23h59 · vale só para o ImunoPet Cápsulas", pad="8px 32px 26px"),
+]
+
 ASSUNTOS = {
     "1.1-boas-vindas-cupom": "{{ nome }}, seu cupom de 10% OFF chegou 🎁",
     "1.3-boas-vindas-como-age": "{{ nome }}, sabe como o ImunoFosfo age no seu organismo?",
@@ -659,6 +671,7 @@ ASSUNTOS = {
     "7.2-black-antecipado": "Sua Black Friday começou antes 🔥",
     "7.3-black-friday": "Black Friday: até 40% OFF em todos os produtos",
     "7.4-cyber-monday": "Cyber Monday: último dia com até 40% OFF",
+    "7.5-dia-imunopet": "🐾 Dia do ImunoPet: Cápsulas de R$ 247 por R$ 157, só hoje",
 }
 PREVIAS = {
     "1.1-boas-vindas-cupom": "Código exclusivo dentro. O desconto aplica sozinho no clique.",
@@ -678,6 +691,7 @@ PREVIAS = {
     "7.2-black-antecipado": "Quanto mais frascos, maior o desconto: até 40% OFF, já aplicado no carrinho.",
     "7.3-black-friday": "1 frasco 20%, 2 frascos 30%, 3 frascos 35%, 4 ou mais 40% OFF. Até segunda, 30/11.",
     "7.4-cyber-monday": "Só até hoje, 23h59. O desconto entra sozinho no carrinho.",
+    "7.5-dia-imunopet": "Só nesta quarta, até 23h59. O desconto entra sozinho no carrinho.",
 }
 
 # ================================================================== 8.x rotativos (aprovados pelo Jaderson em 06/12/2026)
