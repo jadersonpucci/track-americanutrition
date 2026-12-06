@@ -65,3 +65,13 @@ Alterados (com a AppMax desligada se comportam igual a antes): Fluxo A `DHeud8c0
 Painel → **Voltar tudo** (cartão Pagar.me, Pix e boleto Inter). Vale na hora para novas vendas; pedidos AppMax já criados
 continuam sendo acompanhados (status, estorno, rastreio). O checkout tem backup automático da versão anterior
 (`/checkout-deploy` `{"action":"rollback"}`).
+
+## Removida por enquanto (06/12/2026)
+
+Decisão do Jaderson: não vamos usar a AppMax por enquanto. Ela nunca chegou a vender (nenhum pedido em `appmax_pedidos`;
+`card_provider = pagarme`, `pix_provider = inter`, `boleto_provider = inter`). Despublicados: `AN - AppMax (Provedor)`
+`a91hRDMM9Ka7TE4T` (webhooks e crons), `AN - AppMax (Painel)` `23k6WPmDmxsDuz6R`, `AppMax · Atualizar pedido`
+`VBIQW0UauXebjyrY` e `AppMax · Chamada API` `iQQ9hZ6hh2bi6iS4`. O checkout chama `/appmax-checkout-cfg` ao abrir; com o
+webhook fora, a chamada falha em silêncio e o Appmax JS não carrega (conferido no navegador: checkout normal, sem erro).
+Os desvios nos fluxos do Pagar.me (Roteador AppMax, prefixo `amx_`) ficam inertes. Para voltar: republicar os quatro e
+seguir "Virada" acima.
