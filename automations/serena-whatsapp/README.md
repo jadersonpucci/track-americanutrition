@@ -3483,3 +3483,11 @@ Pedido do Jaderson: indicar mais a Marilin quando a pessoa precisa de algo mais 
   Um aviso por contato a cada 60 dias. Registro em `serena_indicacoes_parceira` (enviado, recusou, erro; erro tenta de novo por até 3 dias).
 - Config: `indicacao_marilin_aviso` (on/off), `indicacao_marilin_tel`, `indicacao_marilin_desde` (só links mandados depois de 05/12 21:45; as 4 indicações antigas não geram aviso, porque esses clientes não foram avisados que o contato seria passado).
 - O número da Marilin entrou em `serena_wpp_bloqueados` (motivo `parceira`): se ela responder no WhatsApp da Serena, a Serena não responde sozinha; a conversa aparece no Inbox para a equipe.
+
+## Comentário ou depoimento negativo (06/12/2026)
+
+Pedido do Jaderson depois de um atendimento real: um cliente mandou print de um comentário negativo na página do Facebook "ImunoFosfo - Phospho Brasil", a Serena disse que a página não era nossa e mandou ele para os depoimentos do site, onde ele achou o mesmo anúncio e o mesmo depoimento. Ele concluiu que "só vale quando o comentário é favorável".
+
+- **Adendo em `serena_config.system_prompt`** (texto em `nodes/serena-config-adendos-prompt.md`, "06/12/2026 · Comentario ou depoimento negativo"): a página "ImunoFosfo - Phospho Brasil" é nossa (confirmado pelo Jaderson) e nunca deve ser negada; página ou perfil fora da lista de canais vira "vou confirmar com a equipe", nunca "não é nosso". Diante de relato negativo: acolher, nunca desqualificar o relato nem a fonte (mesmo peso do positivo), resposta honesta sem prometer resultado, trazer para o caso do cliente (tempo de uso, dose, rotina), piora ou reação do próprio cliente vai para o médico e `escalar_humano`, fatos conferíveis uma vez só, admitir erro uma vez e não repetir a mesma orientação em mensagens seguidas.
+- Aplicado em 06/12 às 17h41 (BRT). O encerramento do Dia do Presente (check-in de 07/12) apaga só o parágrafo do adendo temporário, então não mexe neste.
+- Pendente de decisão: o convite proativo da comunidade saiu 33 min depois de o cliente ser encaminhado para a equipe. Sugestão: não mandar convite para quem tem encaminhamento aberto ou reclamação recente.
