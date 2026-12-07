@@ -38,5 +38,23 @@ um de poucos textos com centenas de nomes diferentes (o do ImunoPet aparece 432 
 fila do robô, 12.786 dos 12.989 elegíveis eram desses textos; 7 já tinham ido ao grupo entre 03 e 06/12. Fora deles
 sobram 191 depoimentos de texto único na fila (origens `site`, `whatsapp` e `importado` sem repetição).
 
-`serena_config.depoimentos_antigos = 'off'` até decisão do Jaderson. Proposta: voltar só com texto único (excluir texto
-que aparece com mais de 1 nome).
+Ficou `off` das 9h do dia 07/12 até a decisão do Jaderson, no mesmo dia.
+
+## Só o que está na página de depoimentos (07/12/2026)
+
+Decisão do Jaderson: o grupo recebe **somente o que aparece em americanutrition.com/pages/depoimentos**. A página
+(template `page.depoimentos-2`, seção `depoimentos-galeria`) mostra os metaobjects `depoimento` da Shopify: 447 em 07/12,
+361 prints (`tipo = imagem`) e 86 vídeos, com `midia`, `produto`, `tom` e `confianca`. Nenhum dos textos da base
+`reviews` importada está nela.
+
+- **Escolher depoimento** (Postgres): só decide se é hora de mandar (mesma regra de manhã/tarde e o `depoimentos_antigos`)
+  e devolve `{ ok, enviados[] }` com os metaobjects já enviados.
+- **Gerar card** (código em [`depoimentos-pagina.js`](depoimentos-pagina.js), sem chave nenhuma): lê os metaobjects pela
+  `shopify-admin`, tira os já enviados, sorteia um, baixa a mídia (imagem; vídeo mp4 de até 2 min, na versão de 480p) e
+  monta a legenda sorteada **sem nome de cliente** (o print não tem nome no cadastro).
+- **Agendar no grupo**: grava em `broadcasts_grupos` com o mime e o `media_tipo` da mídia e marca em
+  `depoimentos_grupo_enviados` (um envio por metaobject, para sempre). Os 15 reviews do site que já tinham ido ao grupo
+  entraram marcados de saída.
+- Testado em 07/12 com o nó de agendamento simulado: escolheu um print do ImunoFosfo (jpg, 100 KB), legenda certa,
+  426 restantes. Publicado e religado (`depoimentos_antigos = 'on'`) no mesmo dia.
+- O filtro de texto único na tabela `reviews` (feito antes, no mesmo dia) ficou sem uso: a tabela não é mais lida.
