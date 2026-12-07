@@ -75,3 +75,16 @@ Decisão do Jaderson: não vamos usar a AppMax por enquanto. Ela nunca chegou a 
 webhook fora, a chamada falha em silêncio e o Appmax JS não carrega (conferido no navegador: checkout normal, sem erro).
 Os desvios nos fluxos do Pagar.me (Roteador AppMax, prefixo `amx_`) ficam inertes. Para voltar: republicar os quatro e
 seguir "Virada" acima.
+
+## Conta AppMax tirada do financeiro (06/12/2026)
+
+Pedido do Jaderson: tirar a AppMax das contas do sistema financeiro. A AppMax nunca entrou em produção (`appmax_env = sandbox`,
+cartão no Pagar.me, Pix e boleto no Inter) e a conta "AppMax" (`contas.id = 5a6df28b-04d9-4df9-a64e-02e0e5409253`, tipo
+gateway) estava vazia: 0 lançamentos e 0 baixas.
+
+- A conta ficou `arquivada = true` e `deletado_em` preenchido (sai da lista; nada foi apagado de verdade).
+- `checkout_config.appmax_fin_conta` ficou vazio: os nós `atualizar-criar-pedido.js`, `atualizar-decidir.js` e
+  `eventos-proximo.js` só lançam no financeiro com essa chave preenchida, então se a AppMax for ligada um dia não cai nada
+  numa conta apagada. Cliente e fornecedor "AppMax" do financeiro continuam cadastrados.
+- Desfazer: `update contas set arquivada = false, deletado_em = null where id = '5a6df28b-04d9-4df9-a64e-02e0e5409253';`
+  e `update checkout_config set valor = '5a6df28b-04d9-4df9-a64e-02e0e5409253' where chave = 'appmax_fin_conta';`
