@@ -40,5 +40,11 @@ Pedido do Jaderson: domingo 06/12, o dia todo, quem compra ImunoFosfo 90 cápsul
   155877212332, chamado no `layout/theme.liquid` logo depois do `an-nav`. Faixa no topo com relógio e card "Presente de
   hoje: 1 Life Hair" acima da caixa de compra da página do ImunoFosfo. Só aparece no dia 06/12; prévia com `?presente=preview`.
 - **Serena:** adendo temporário no fim do `system_prompt` ("Dia do Presente, SOMENTE em 06/12/2026").
-- Encerramento agendado para 07/12 00:20: tirar o adendo e o render do layout e mandar o resultado do dia.
+- **Encerrado em 07/12 00:20:** adendo da Serena removido (só o bloco do Presente, 829 caracteres; o do ImunoPet, logo
+  antes, ficou) e `{% render 'an-dia-presente' %}` tirado do `layout/theme.liquid` (conferido pelo md5). O snippet continua
+  no tema, sem uso. A regra do Filtrar fica (só vale para pedido criado em 06/12).
+- **Resultado (pedidos pagos, criados no dia, em 07/12 00:20):** 11 Life Hair de brinde (11 pedidos de bonificação). Pedidos
+  com ImunoFosfo 90: 11 (média dos domingos 08, 15 e 22/11: 10); frascos de 90: 15 (média 12,7); faturamento do dia
+  R$ 7.664,67 (média R$ 7.365,49). O domingo 29/11 (fim de semana da Black Friday: 34 pedidos com 90, R$ 24.746,51) ficou
+  fora da média.
 - Ponto de atenção: o Life Hair sai com NF-e de bonificação (remessa em brinde), como os outros brindes; estoque 135.
