@@ -181,23 +181,28 @@
     color: {{ section.settings.cor_primaria }};
   }
 
+  /* 07/12/2026: grade em vez de CSS columns. No Safari do computador os cards das colunas 2 a 4 ficavam invisiveis
+     (a animacao de entrada, que comeca em opacity 0, nao rodava dentro de columns); no celular (1 coluna) estava certo. */
   .depoimentos-gallery {
-    columns: 4;
-    column-gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
     min-height: 200px;
   }
+  .depoimentos-gallery > * { margin-bottom: 0 !important; }
 
   @media (max-width: 1024px) {
-    .depoimentos-gallery { columns: 3; }
+    .depoimentos-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   @media (max-width: 768px) {
-    .depoimentos-gallery { columns: 1; column-gap: 0; }
+    .depoimentos-gallery { grid-template-columns: minmax(0, 1fr); }
     .depoimentos-section { padding: 60px 16px; }
   }
 
   @media (max-width: 480px) {
-    .depoimentos-gallery { columns: 1; column-gap: 0; }
+    .depoimentos-gallery { grid-template-columns: minmax(0, 1fr); }
     .depoimento-card { margin-bottom: 20px; }
   }
 
@@ -330,8 +335,7 @@
     text-align: center;
     position: relative;
     box-shadow: 0 8px 28px rgba(8, 57, 142, 0.1);
-    opacity: 0;
-    animation: dep-fadeIn 0.5s ease forwards;
+    animation: dep-fadeIn 0.5s ease backwards;
   }
 
   .depoimento-cta-card::before {
@@ -476,8 +480,7 @@
     background: #f3f4f6;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    opacity: 0;
-    animation: dep-fadeIn 0.5s ease forwards;
+    animation: dep-fadeIn 0.5s ease backwards;
   }
 
   @keyframes dep-fadeIn {

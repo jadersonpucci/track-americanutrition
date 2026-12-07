@@ -46,3 +46,9 @@ saiu junto com ele; agora mora num arquivo próprio. Caixa da foto no computador
 Correção só de CSS: `.depoimento-card`, `.depoimento-cta-card` e `.depoimento-skeleton` viraram `inline-block` com
 `width: 100%`, a animação de entrada ficou só fade (sem `translateY`) e o hover não levanta mais o card (só a sombra).
 Conferido no tema pelo md5 e no Chromium em 1440 px (60 cards, nenhum sem imagem).
+- **Segunda correção (mesmo dia):** o Jaderson confirmou que só o Safari do computador não mostrava (Chrome e celular
+  ok). O sintoma (card com altura, mas em branco) é o card preso em `opacity: 0`: a animação de entrada não rodava nos
+  cards das colunas 2 a 4. Agora o card não começa invisível (`animation: dep-fadeIn ... backwards`, sem `opacity: 0`
+  fixo; vale também para o card de CTA) e a galeria virou **grade** (`display: grid`, 4/3/1 colunas) em vez de CSS
+  `columns`. As linhas ficam alinhadas (sobra um espaço embaixo do card mais curto da linha). Conferido no tema pelo md5
+  e no Chromium (desktop: 4 colunas; iPhone 13: 1 coluna; opacity 1).
