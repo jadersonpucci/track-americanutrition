@@ -29,3 +29,14 @@ botão do painel continua com data).
 ## Ligar / desligar
 
 `serena_config.depoimentos_antigos` = `on` (padrão) ou `off`.
+
+## Pausado em 07/12/2026: textos em massa na base "importado"
+
+O Jaderson viu o mesmo depoimento ("Ótima creatina" / "Comecei a dar o ImunoPet para meu cachorro...") sair com dois nomes
+(Daniela S. e Gabriel M.). Na base `reviews`: 42.331 avaliações com `origem = 'importado'`, das quais 42.067 repetem
+um de poucos textos com centenas de nomes diferentes (o do ImunoPet aparece 432 vezes), todas com `verified = true`. Na
+fila do robô, 12.786 dos 12.989 elegíveis eram desses textos; 7 já tinham ido ao grupo entre 03 e 06/12. Fora deles
+sobram 191 depoimentos de texto único na fila (origens `site`, `whatsapp` e `importado` sem repetição).
+
+`serena_config.depoimentos_antigos = 'off'` até decisão do Jaderson. Proposta: voltar só com texto único (excluir texto
+que aparece com mais de 1 nome).
