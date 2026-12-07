@@ -37,3 +37,12 @@ do Esquenta sai e a Black entra em todas as páginas.
 `an-esquenta-popup`. Deixa a foto de `#anlp .offer-br-vis` no tamanho natural (não estica até a altura da coluna de preços),
 fixa ao rolar no computador e com no máximo 360 px no celular. A correção de 24/11 estava dentro do bloco da Black 2026 e
 saiu junto com ele; agora mora num arquivo próprio. Caixa da foto no computador: 1.175 px antes, 442 px depois.
+
+## Galeria de depoimentos: cards em branco no desktop (07/12/2026)
+
+`sections/depoimentos-galeria.liquid` (cópia em `depoimentos-galeria.liquid`), usada pela página /pages/depoimentos
+(template `page.depoimentos-2`). No desktop (4 colunas com CSS `columns`) alguns cards apareciam em branco; no celular
+(1 coluna) estava tudo certo. Causa provável: o Safari não pinta bem item com `transform`/animação dentro de `columns`.
+Correção só de CSS: `.depoimento-card`, `.depoimento-cta-card` e `.depoimento-skeleton` viraram `inline-block` com
+`width: 100%`, a animação de entrada ficou só fade (sem `translateY`) e o hover não levanta mais o card (só a sombra).
+Conferido no tema pelo md5 e no Chromium em 1440 px (60 cards, nenhum sem imagem).
