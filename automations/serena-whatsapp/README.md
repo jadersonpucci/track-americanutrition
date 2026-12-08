@@ -3517,3 +3517,5 @@ porque o `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) só aceitava CPF.
 - O caminho reserva (Pagar.me, rascunho na Shopify) aceita o CNPJ formatado no `TAX_CREDENTIAL_BR`, mas não leva a IE.
 - Testado fora do n8n (validador com 6 casos; Boleto Inter em modo teste com CNPJ sem IE, com IE e CPF), publicado em 08/12
   (versão b0580b02) e conferido byte a byte com o repo.
+- Adendo aprovado pelo Jaderson (08/12, "Boleto com CNPJ pelo gerar_boleto"): cliente com CNPJ que quer boleto recebe o boleto
+  pelo gerar_boleto com `cnpj` e `ie` (sem IE = isento, sem perguntar); cartão ou Pix no CNPJ continua pelo link do checkout.
