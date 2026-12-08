@@ -17,7 +17,11 @@ if (!itens.length) {
 }
 
 const nome = (body.nome || body.nome_cliente || '').toString().trim();
-const cpfRaw = (body.cpf || body.documento || '').toString().replace(/\D/g, '');
+// 08/12/2026, pedido do Jaderson: aceita CNPJ (14 digitos) alem de CPF. A Serena manda em cnpj (ou no proprio cpf/documento).
+// Com CNPJ, a IE vem em ie/inscricao_estadual; sem IE (ou 'isento'), vai ISENTO, igual ao checkout do site (shipping.ie).
+const cpfRaw = (body.cnpj || body.cpf || body.documento || '').toString().replace(/\D/g, '');
+const ehCnpj = cpfRaw.length === 14;
+const ieInformada = (body.ie || body.inscricao_estadual || body.inscricao || '').toString().trim();
 const email = (body.email || '').toString().trim();
 const telefoneRaw = (body.telefone || '').toString().replace(/\D/g, '');
 
@@ -45,7 +49,7 @@ function cpfValido(c) {
 }
 const faltando = [];
 if (!nome || nome.split(' ').length < 2) faltando.push('nome completo');
-if (cpfRaw.length !== 11) faltando.push('CPF valido');
+if (cpfRaw.length !== 11 && cpfRaw.length !== 14) faltando.push('CPF ou CNPJ valido');
 if (!email || !email.includes('@')) faltando.push('email');
 if (telefoneRaw.length < 10) faltando.push('telefone');
 if (!rua) faltando.push('rua');
@@ -60,7 +64,30 @@ if (faltando.length) {
     mensagem: 'Para gerar o boleto preciso de: ' + faltando.join(', ') + '.'
   }}];
 }
-if (!cpfValido(cpfRaw)) {
+function cnpjValido(c) {
+  c = String(c || '').replace(/\D/g, '');
+  if (c.length !== 14 || /^(\d)\1{13}$/.test(c)) return false;
+  const dv = (base, pesos) => { const s = base.split('').reduce((a, n, i) => a + Number(n) * pesos[i], 0); const r = s % 11; return r < 2 ? 0 : 11 - r; };
+  const p1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2], p2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  return dv(c.slice(0, 12), p1) === Number(c[12]) && dv(c.slice(0, 13), p2) === Number(c[13]);
+}
+const cnpjFmt = (c) => c.slice(0, 2) + '.' + c.slice(2, 5) + '.' + c.slice(5, 8) + '/' + c.slice(8, 12) + '-' + c.slice(12, 14);
+if (ehCnpj && !cnpjValido(cpfRaw)) {
+  const cf = cnpjFmt(cpfRaw);
+  return [{ json: {
+    erro: true,
+    motivo: 'cnpj_invalido',
+    cpf_recebido: cf,
+    mensagem: 'O CNPJ ' + cf + ' nao e valido (o digito verificador nao confere), entao o boleto nao pode ser gerado com ele. NAO fale em instabilidade: diga ao cliente que o CNPJ parece ter um numero trocado ou faltando e peca para ele conferir e mandar de novo. Quando vier o CNPJ correto, chame gerar_boleto outra vez com os mesmos dados.'
+  }}];
+}
+// IE so existe para CNPJ: numero (2 a 14 digitos) ou ISENTO (padrao quando nao vem nada).
+let ie = '';
+if (ehCnpj) {
+  const ieDig = ieInformada.replace(/\D/g, '');
+  ie = (/isent/i.test(ieInformada) || ieDig.length < 2 || ieDig.length > 14) ? 'ISENTO' : ieDig;
+}
+if (!ehCnpj && !cpfValido(cpfRaw)) {
   const cf = cpfRaw.slice(0,3) + '.' + cpfRaw.slice(3,6) + '.' + cpfRaw.slice(6,9) + '-' + cpfRaw.slice(9,11);
   return [{ json: {
     erro: true,
@@ -77,7 +104,7 @@ if (telefone.startsWith('55') && telefone.length >= 12) {
 const ddd = telefone.slice(0, 2);
 const numeroTel = telefone.slice(2);
 
-const cpfFmt = cpfRaw.slice(0,3) + '.' + cpfRaw.slice(3,6) + '.' + cpfRaw.slice(6,9) + '-' + cpfRaw.slice(9,11);
+const cpfFmt = ehCnpj ? cnpjFmt(cpfRaw) : (cpfRaw.slice(0,3) + '.' + cpfRaw.slice(3,6) + '.' + cpfRaw.slice(6,9) + '-' + cpfRaw.slice(9,11));
 
 
 // FRETE (13/09/2026). O Gerar Boleto aceitava frete opcional, mas se a Serena nao mandasse o boleto
@@ -156,6 +183,7 @@ return [{ json: {
     nome: nome,
     cpf: cpfRaw,
     cpf_formatado: cpfFmt,
+    tipo_documento: ehCnpj ? 'CNPJ' : 'CPF',
     email: email,
     ddd: ddd,
     numero_telefone: numeroTel,
@@ -168,6 +196,7 @@ return [{ json: {
     cidade: cidade,
     estado: estado,
     cep: cepRaw,
-    complemento: complemento
+    complemento: complemento,
+    ie: ie
   }
 }}];

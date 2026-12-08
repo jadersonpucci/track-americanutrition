@@ -3502,3 +3502,18 @@ Adendo novo em `serena_config.system_prompt` (aprovado pelo Jaderson; texto em `
 "08/12/2026 · Nota fiscal no CNPJ"): antes da compra a Serena responde que sim, explica que no checkout vai o CNPJ no campo
 CPF/CNPJ e a IE (ou Isento), prefere mandar o link do checkout para compra com CNPJ e segue o atendimento. Só escala
 quando o pedido já foi pago e a nota precisa sair em outro CNPJ, nome ou dados. Aplicado às 11h00 (BRT).
+
+## Gerar Boleto da Serena aceita CNPJ (08/12/2026)
+
+Pedido do Jaderson depois do boleto da Viviane (Província Elisabeth de Robiano), que teve de ser gerado pelo checkout
+porque o `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) só aceitava CPF.
+
+- **Validar dados** (`nodes/gerar-boleto-validar-dados.js`): documento em `cnpj`, `cpf` ou `documento`; 11 dígitos = CPF,
+  14 = CNPJ (dígitos verificadores conferidos; CNPJ inválido devolve `motivo: cnpj_invalido` com a mensagem para a Serena
+  pedir de novo). Com CNPJ, a IE vem em `ie` / `inscricao_estadual`; sem IE, com "isento" ou com tamanho fora de 2 a 14
+  dígitos, vai **ISENTO** (regra do Jaderson). Saída ganha `cliente.tipo_documento` e `endereco.ie`.
+- **Boleto Inter** (`nodes/gerar-boleto-inter.js`): manda `shipping.ie` (mesmo campo do checkout do site), então o pedido e
+  a NF-e saem com a IE ou ISENTO.
+- O caminho reserva (Pagar.me, rascunho na Shopify) aceita o CNPJ formatado no `TAX_CREDENTIAL_BR`, mas não leva a IE.
+- Testado fora do n8n (validador com 6 casos; Boleto Inter em modo teste com CNPJ sem IE, com IE e CPF), publicado em 08/12
+  (versão b0580b02) e conferido byte a byte com o repo.
