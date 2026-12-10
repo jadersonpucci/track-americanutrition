@@ -16,3 +16,19 @@ Só o ImunoPet Cápsulas; o Líquido (já R$ 157) e o resto da loja não mudam.
 Os e-mails rotativos 8.x começam só na sex 11/12 para a regra de 44h não adiar este e-mail.
 Desfazer depois do dia: tirar o render `an-dia-imunopet` do `layout/theme.liquid` e o adendo da Serena (o desconto e a faixa
 terminam sozinhos).
+
+## Fechamento (10/12/2026, 00:20)
+
+Desfeito:
+- `layout/theme.liquid` do tema 155877212332: tirados o comentário e o `{% render 'an-dia-imunopet' %}` (checksum conferido
+  depois do upload). O snippet `an-dia-imunopet.liquid` continua no tema, sem render.
+- Adendo temporário tirado do `system_prompt` da Serena (713 caracteres; nenhuma menção ao Dia do ImunoPet ficou).
+- Desconto automático 1517429489836: `EXPIRED` desde 09/12 23:59:59.
+- E-mail: 66 que ainda estavam `pendente` na fila viraram `pulado` ("campanha encerrada"), para não saírem com a promoção vencida.
+
+Resultado de 09/12:
+- **ImunoPet Cápsulas: nenhum pedido.** Nos 30 dias anteriores foram 5 unidades (1 a cada 6 dias). No dia saíram 2 ImunoPet
+  Líquida (R$ 157 cada). A loja teve 29 pedidos no dia (R$ 9.786,25).
+- E-mail (`dia-imunopet-2026`): 9.210 enviados, 8.935 entregues, 977 pessoas abriram (≈11%), 32 pessoas clicaram (158
+  cliques), 113 bounces, 7 descadastros.
+- Grupos: post 306 enviado. Serena: 2 clientes falaram de pet no dia.
