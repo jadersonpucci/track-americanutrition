@@ -31,6 +31,7 @@ header{background:#fff;border-bottom:4px solid var(--brand);box-shadow:0 2px 0 v
 .logo{height:40px;width:auto;display:block}
 .brand b{font-size:21px;font-weight:800;color:var(--brand);border-left:1px solid var(--line);padding-left:14px}
 .status{font-size:14px;color:var(--mute);font-weight:600}
+.vazio{text-align:center;color:var(--mute);padding:30px 10px}
 .app{max-width:1200px;margin:0 auto;padding-block:22px 48px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px}
 .lista{position:sticky;top:14px;padding:8px}
@@ -57,9 +58,23 @@ td.at{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
 .ideal input{width:96px;text-align:right;font-weight:800;color:var(--brand)}
 .ideal input::placeholder{color:#a8b3c7;font-weight:500}
 .ideal span{font-size:13px;color:var(--mute);width:34px}
+.ideal select{font-size:14px;padding:7px 4px;width:66px;color:var(--brand);font-weight:700}
 .dif{font-size:12px;font-weight:800;white-space:nowrap;display:block;text-align:right;margin-top:2px}
 .dif.up{color:var(--up)}.dif.down{color:var(--down)}.dif.zero{color:var(--warn)}
 tr.mud td{background:#f8faff}
+tr.rem td{background:#fff6f7}
+tr.rem td.nome b,tr.rem td.at{text-decoration:line-through;color:var(--mute)}
+.remtag{font-size:13px;font-weight:800;color:var(--warn)}
+td.acao{white-space:nowrap;text-align:right}
+.tabs{display:flex;gap:6px}
+.tabs button{min-height:38px;border-radius:99px;padding:6px 14px;font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hright{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.quando{font-size:13px;color:var(--mute)}
+.res-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:#fff}
+.res-card h3{margin:0;font-size:20px;color:var(--brand);font-weight:800}
+.res-card .quando{margin:2px 0 10px}
+.res-card .obs{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px;white-space:pre-wrap}
 td.nota input{width:100%;font-size:14px;padding:7px 9px}
 td.ref{font-size:13px;color:var(--mute);white-space:nowrap}
 td.ref.warn{color:var(--warn);font-weight:700}
@@ -89,24 +104,25 @@ dialog::backdrop{background:rgba(12,31,63,.45)}
   table,thead,tbody,tr,td{display:block}thead{display:none}
   tr{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
   td{border:none;padding:0}td.nome{grid-column:1/-1}td.at::before{content:"Atual: ";font-weight:600;color:var(--mute)}
-  td.ref{grid-column:1/-1}td.ref::before{content:"Ref. diária: "}tr.mud td{background:none}td.nota{grid-column:1/-1}.ideal{justify-content:flex-start}}
+  td.ref{grid-column:1/-1}td.acao{grid-column:1/-1;text-align:left}td.ref::before{content:"Ref. diária: "}tr.mud td{background:none}td.nota{grid-column:1/-1}.ideal{justify-content:flex-start}}
 </style>
 
 <header class="pad">
   <div class="hrow">
     <div class="brand"><img class="logo" src="__LOGO__" alt="America Nutrition"><b>Composição dos produtos</b></div>
-    <span class="status" id="status" aria-live="polite"></span>
+    <div class="hright"><div class="tabs"><button id="tabP" aria-pressed="true">Produtos</button><button id="tabR" aria-pressed="false">Resumo das alterações</button></div><span class="status" id="status" aria-live="polite"></span></div>
   </div>
 </header>
 
-<main class="app pad">
+<main class="app pad" id="vprod">
   <nav class="card lista" aria-label="Produtos"><h2>Produtos</h2><div id="lista"></div></nav>
   <section class="card det" aria-label="Tabela do produto">
     <select class="picker" id="picker" aria-label="Escolher produto"></select>
     <div id="det"></div>
   </section>
 </main>
-<p class="foot pad">Composição atual conforme rótulos e base da America Nutrition (dez/2026). Referência diária para adultos: NAM/IOM; Ômega 3: EFSA. Unidades trocadas no rótulo (mg/mcg) foram corrigidas pelo %VD.</p>
+<main class="pad" id="vres" hidden style="max-width:1000px;margin:0 auto;padding-block:22px 48px"><div id="resumo"></div></main>
+<p class="foot pad">Composição atual conforme rótulos e base da America Nutrition (dez/2026). Referência diária para adultos: NAM/IOM; Ômega 3: EFSA.</p>
 
 <dialog id="dlg"></dialog>
 <div class="login" id="login" hidden>
@@ -138,15 +154,22 @@ const NUT = {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const br = (v, d) => { const x = Number(v) || 0; const dd = d ?? (x >= 100 ? 0 : x >= 10 ? 1 : 2); return x.toLocaleString("pt-BR",{maximumFractionDigits:dd}); };
 const num = s => { let t = String(s ?? "").trim(); if (t === "") return null; if (t.includes(",")) t = t.replace(/\./g, "").replace(",", "."); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ""); const v = Number(t); return isFinite(v) && v >= 0 ? v : null; };
+const MCG = {mcg:1, mg:1000, g:1e6};
+const UIMCG = {vitD:0.025, vitA:0.3, vitE:670};
+const unidades = (k, base) => { if (!(base in MCG)) return [base]; const l = ["mcg","mg","g"]; if (UIMCG[k]) l.push("UI"); return l; };
+const conv = (k, q, de, para) => { if (q == null || de === para) return q; const f = u => u === "UI" ? UIMCG[k] : MCG[u]; const a = f(de), b = f(para); return (a && b) ? q * a / b : q; };
+const unSel = (k, base, cur, attr) => { const l = unidades(k, base); if (l.length < 2) return `<span>${esc(base)}</span>`; return `<select ${attr} aria-label="Unidade">${l.map(u => `<option ${u === cur ? "selected" : ""}>${u}</option>`).join("")}</select>`; };
 const unTxt = (p, n) => p.un === "g" ? "g" : (n === 1 ? p.un : ({"cápsula":"cápsulas","goma":"gomas","gota":"gotas"}[p.un] || p.un));
 const $ = id => document.getElementById(id);
 
 let rev = {};          // produto -> {ideais:{k:{q,nota}}, extras:[{id,nome,u,q,nota}], notas, editado_em}
 let atual = CAT[0]?.id;
+let ultimo = null;
 let pronto = false, db = null, pend = {}, timers = {}, salvando = 0, erro = "";
 
+const quando = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR") + " às " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}); };
 const revDe = pid => rev[pid] || (rev[pid] = {ideais:{}, extras:[], notas:""});
-const nAjustes = pid => { const r = rev[pid]; if (!r) return 0; return Object.values(r.ideais || {}).filter(x => x && (x.q != null || x.nota)).length + (r.extras || []).length; };
+const nAjustes = pid => { const r = rev[pid]; if (!r) return 0; return Object.values(r.ideais || {}).filter(x => x && (x.q != null || x.nota || x.remover)).length + (r.extras || []).length; };
 
 function renderLista(){
   $("lista").innerHTML = CAT.map(p => { const n = nAjustes(p.id); return `<button class="pi" data-p="${p.id}" aria-current="${p.id === atual}"><span>${esc(p.nome)}</span>${n ? `<small>${n} ${n > 1 ? "ajustes" : "ajuste"}</small>` : ""}</button>`; }).join("");
@@ -169,26 +192,27 @@ function refHTML(m, v){
 function renderDet(){
   const p = CAT.find(x => x.id === atual); if (!p) return;
   const r = revDe(p.id); const f = p.frascos[p.frasco || 0];
-  const linhas = p.nut.map(n => { const m = NUT[n.k] || {n:n.k, u:""}; const id = r.ideais[n.k] || {}; const q = id.q ?? null;
+  const linhas = p.nut.map(n => { const m = NUT[n.k] || {n:n.k, u:""}; const id = r.ideais[n.k] || {}; const q = id.q ?? null; const iu = id.u || m.u; const qb = conv(n.k, q, iu, m.u);
+    if (id.remover) return `<tr class="rem" data-k="${n.k}"><td class="nome"><b>${esc(m.n)}</b></td><td class="at n">${br(n.q)} ${m.u}</td><td class="n"><span class="remtag">remover</span></td><td class="ref"></td>
+      <td class="nota"><input data-nota="${n.k}" value="${esc(id.nota || "")}" placeholder="Motivo (opcional)" aria-label="Motivo"></td><td class="acao"><button class="link" data-desf="${n.k}">desfazer</button></td></tr>`;
     return `<tr class="${q != null ? "mud" : ""}" data-k="${n.k}">
       <td class="nome"><b>${esc(m.n)}</b></td>
       <td class="at n">${br(n.q)} ${m.u}${m.ui ? `<small>${br(n.q*m.ui,0)} UI</small>` : ""}</td>
-      <td class="n"><div class="ideal"><input inputmode="decimal" data-ideal="${n.k}" value="${q == null ? "" : String(q).replace(".", ",")}" placeholder="igual" aria-label="Quantidade ideal de ${esc(m.n)}"><span>${m.u}</span></div><span data-dif="${n.k}">${difHTML(n.q, q)}</span></td>
-      ${refHTML(m, q ?? n.q)}
-      <td class="nota"><input data-nota="${n.k}" value="${esc(id.nota || "")}" placeholder="Nota (opcional)" aria-label="Nota sobre ${esc(m.n)}"></td></tr>`; }).join("");
+      <td class="n"><div class="ideal"><input inputmode="decimal" data-ideal="${n.k}" value="${q == null ? "" : String(q).replace(".", ",")}" placeholder="igual" aria-label="Quantidade ideal de ${esc(m.n)}">${unSel(n.k, m.u, iu, `data-iu="${n.k}"`)}</div><span data-dif="${n.k}">${difHTML(n.q, qb)}</span></td>
+      ${refHTML(m, qb ?? n.q)}
+      <td class="nota"><input data-nota="${n.k}" value="${esc(id.nota || "")}" placeholder="Nota (opcional)" aria-label="Nota sobre ${esc(m.n)}"></td><td class="acao"><button class="link" data-rem="${n.k}" aria-label="Remover ${esc(m.n)}">remover</button></td></tr>`; }).join("");
   const extras = (r.extras || []).map((x, i) => `<tr class="mud" data-x="${i}">
       <td class="nome"><b>${esc(x.nome)}</b><small>componente novo</small></td>
       <td class="at n">–</td>
-      <td class="n"><div class="ideal"><input inputmode="decimal" data-xq="${i}" value="${x.q == null ? "" : String(x.q).replace(".", ",")}" aria-label="Quantidade ideal de ${esc(x.nome)}"><span>${esc(x.u)}</span></div><span class="dif up">novo</span></td>
-      ${refHTML(Object.values(NUT).find(m => m.n === x.nome), x.q)}
-      <td class="nota"><div style="display:flex;gap:6px;align-items:center"><input data-xn="${i}" value="${esc(x.nota || "")}" placeholder="Nota (opcional)" aria-label="Nota"><button class="link" data-xrm="${i}" aria-label="Remover componente">remover</button></div></td></tr>`).join("");
+      <td class="n"><div class="ideal"><input inputmode="decimal" data-xq="${i}" value="${x.q == null ? "" : String(x.q).replace(".", ",")}" aria-label="Quantidade ideal de ${esc(x.nome)}">${(() => { const k = Object.keys(NUT).find(kk => NUT[kk].n === x.nome) || ""; return unSel(k, ["mcg","mg","g"].includes(x.u) || x.u === "UI" ? (x.u === "UI" ? "mcg" : x.u) : x.u, x.u, `data-xu="${i}"`); })()}</div><span class="dif up">novo</span></td>
+      ${(() => { const kk = Object.keys(NUT).find(k => NUT[k].n === x.nome); const m = kk ? NUT[kk] : null; return refHTML(m, m ? conv(kk, x.q, x.u, m.u) : x.q); })()}
+      <td class="nota"><input data-xn="${i}" value="${esc(x.nota || "")}" placeholder="Nota (opcional)" aria-label="Nota"></td><td class="acao"><button class="link" data-xrm="${i}" aria-label="Remover componente">remover</button></td></tr>`).join("");
   const presentes = new Set(p.nut.map(n => (NUT[n.k]||{}).n).concat((r.extras||[]).map(x => x.nome)));
   const opc = Object.entries(NUT).filter(([k, m]) => !presentes.has(m.n)).map(([k, m]) => `<option value="${k}">${esc(m.n)} (${m.u})</option>`).join("");
   $("det").innerHTML = `<h1>${esc(p.nome)}</h1>
-    <p class="sub">Quantidades por porção de <b>${br(p.porcao)} ${unTxt(p, p.porcao)}</b> · ${esc(f.nome)}</p>
-    ${(p.notas || []).map(n => `<div class="note" style="margin-bottom:12px">${esc(n)}</div>`).join("")}
+    <p class="sub">Quantidades por porção de <b>${br(p.porcao)} ${unTxt(p, p.porcao)}</b> · ${esc(f.nome)}${r.editado_em ? ` · <span class="quando">última alteração ${quando(r.editado_em)}</span>` : ""}</p>
     ${p.nut.length || (r.extras||[]).length ? `<div class="scroll"><table>
-      <thead><tr><th>Componente</th><th class="n">Atual</th><th class="n">Ideal</th><th>Ref. diária adulto</th><th>Nota</th></tr></thead>
+      <thead><tr><th>Componente</th><th class="n">Atual</th><th class="n">Ideal</th><th>Ref. diária adulto</th><th>Nota</th><th></th></tr></thead>
       <tbody>${linhas}${extras}</tbody></table></div>` : '<p class="muted">Este produto não tem composição quantitativa cadastrada. Use "Adicionar componente" abaixo para escrever a ideal.</p>'}
     <div class="novo"><label>Adicionar componente<select id="nk"><option value="">Escolha…</option>${opc}<option value="__outro">Outro (escrever)</option></select></label>
       <label id="nnomeL" hidden>Nome<input id="nnome" placeholder="Ex.: Coenzima Q10" style="width:170px"></label>
@@ -198,12 +222,32 @@ function renderDet(){
     <div class="box2">
       <label class="f">Observações sobre o produto<textarea id="pnotas" placeholder="Ex.: trocar a forma do magnésio para bisglicinato; reduzir a vitamina A">${esc(r.notas || "")}</textarea></label>
       <div class="info"><div><b>Ingredientes</b>${esc(p.ing)}</div><div><b>Modo de uso atual</b>${esc(p.uso)}</div></div>
-      <div class="acoes"><button class="pri" id="copiar">Copiar alterações deste produto</button><button class="link" id="limpar">Limpar ajustes deste produto</button></div>
+      <div class="acoes"><button class="pri" id="salvarP">Salvar</button><button id="copiar">Copiar alterações</button><button class="link" id="limpar">Limpar ajustes deste produto</button></div>
+      <p class="muted" style="margin:0">Tudo o que você escreve é salvo sozinho em segundos. O botão Salvar grava na hora. A equipe vê em "Resumo das alterações".</p>
     </div>`;
 }
 
+function linhasResumo(p, r){
+  const L = [];
+  p.nut.forEach(n => { const m = NUT[n.k] || {n:n.k,u:""}; const id = r.ideais[n.k]; if (!id || (id.q == null && !id.nota && !id.remover)) return;
+    const rem = id.remover || id.q === 0; const iu = id.u || m.u;
+    L.push(`<tr class="${rem ? "rem" : "mud"}"><td class="nome"><b>${esc(m.n)}</b></td><td class="at n">${br(n.q)} ${m.u}</td><td class="n">${rem ? '<span class="remtag">remover</span>' : id.q == null ? '<span class="muted">manter</span>' : `<b>${br(id.q)} ${esc(iu)}</b>${difHTML(n.q, conv(n.k, id.q, iu, m.u))}`}</td><td>${esc(id.nota || "")}</td></tr>`); });
+  (r.extras || []).forEach(x => L.push(`<tr class="mud"><td class="nome"><b>${esc(x.nome)}</b><small>componente novo</small></td><td class="at n">–</td><td class="n"><b>${x.q == null ? "" : br(x.q) + " " + esc(x.u)}</b><span class="dif up">novo</span></td><td>${esc(x.nota || "")}</td></tr>`));
+  return L.join("");
+}
+function renderResumo(){
+  const com = CAT.filter(p => nAjustes(p.id) || (rev[p.id] && rev[p.id].notas));
+  $("resumo").innerHTML = `<div class="acoes" style="justify-content:space-between;margin-bottom:14px"><div><h1 style="margin:0;color:var(--brand);font-size:28px">Resumo das alterações</h1><p class="sub" style="margin:2px 0 0">${com.length ? com.length + " produto(s) com ajustes salvos" : ""}</p></div>${com.length ? '<button class="pri" id="copiarTudo">Copiar tudo</button>' : ""}</div>` +
+    (com.length ? com.map(p => { const r = rev[p.id]; return `<div class="res-card"><h3>${esc(p.nome)}</h3><div class="quando">Porção de ${br(p.porcao)} ${unTxt(p, p.porcao)}${r.editado_em ? " · última alteração " + quando(r.editado_em) : ""}</div>
+      ${nAjustes(p.id) ? `<div class="scroll"><table><thead><tr><th>Componente</th><th class="n">Atual</th><th class="n">Ideal</th><th>Nota</th></tr></thead><tbody>${linhasResumo(p, r)}</tbody></table></div>` : ""}
+      ${r.notas ? `<div class="obs"><b>Observações:</b> ${esc(r.notas)}</div>` : ""}
+      <div class="acoes" style="margin-top:10px"><button class="link" data-p="${p.id}" data-abrir="1">Abrir e editar</button></div></div>`; }).join("")
+    : '<div class="card vazio">Nenhuma alteração salva ainda. Quando a naturopata escrever valores ideais, eles aparecem aqui.</div>');
+}
+function mostrarAba(res){ $("vres").hidden = !res; $("vprod").hidden = res; $("tabR").setAttribute("aria-pressed", res); $("tabP").setAttribute("aria-pressed", !res); if (res) renderResumo(); else { renderLista(); renderDet(); } scrollTo({top:0}); }
+
 function setStatus(){
-  $("status").textContent = !pronto ? "" : erro ? erro : salvando ? "Salvando…" : Object.keys(pend).length ? "Alterações pendentes…" : "Tudo salvo";
+  $("status").textContent = !pronto ? "" : erro ? erro : salvando ? "Salvando…" : Object.keys(pend).length ? "Salvando em instantes…" : ultimo ? "Salvo às " + ultimo.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"}) : "Tudo salvo";
 }
 function agendar(pid){
   pend[pid] = 1; setStatus(); clearTimeout(timers[pid]);
@@ -212,16 +256,17 @@ function agendar(pid){
 async function salvar(pid){
   if (!pronto) return;
   const r = revDe(pid); const body = {ideais:r.ideais, extras:r.extras, notas:r.notas || "", editado_em:new Date().toISOString()};
+  clearTimeout(timers[pid]);
   salvando++; setStatus();
-  try { await STORE.salvar(pid, body); delete pend[pid]; erro = ""; }
+  try { await STORE.salvar(pid, body); delete pend[pid]; erro = ""; r.editado_em = body.editado_em; ultimo = new Date(); const s = document.querySelector(".sub .quando"); if (s && pid === atual) s.textContent = "última alteração " + quando(body.editado_em); }
   catch (e) { erro = "Não foi possível salvar. Verifique a conexão."; }
   salvando--; setStatus(); renderLista();
 }
 
-function textoProduto(){
-  const p = CAT.find(x => x.id === atual); const r = revDe(p.id); const L = [`${p.nome} (porção de ${br(p.porcao)} ${unTxt(p, p.porcao)})`, ""];
-  p.nut.forEach(n => { const m = NUT[n.k] || {n:n.k,u:""}; const id = r.ideais[n.k]; if (!id || (id.q == null && !id.nota)) return;
-    L.push(`- ${m.n}: ${br(n.q)} ${m.u} -> ${id.q == null ? "manter" : id.q === 0 ? "remover" : br(id.q) + " " + m.u}${id.nota ? " (" + id.nota + ")" : ""}`); });
+function textoProduto(pid){
+  const p = CAT.find(x => x.id === (pid || atual)); const r = revDe(p.id); const L = [`${p.nome} (porção de ${br(p.porcao)} ${unTxt(p, p.porcao)})`, ""];
+  p.nut.forEach(n => { const m = NUT[n.k] || {n:n.k,u:""}; const id = r.ideais[n.k]; if (!id || (id.q == null && !id.nota && !id.remover)) return;
+    L.push(`- ${m.n}: ${br(n.q)} ${m.u} -> ${id.remover ? "remover" : id.q == null ? "manter" : id.q === 0 ? "remover" : br(id.q) + " " + (id.u || m.u)}${id.nota ? " (" + id.nota + ")" : ""}`); });
   (r.extras || []).forEach(x => L.push(`- ${x.nome}: incluir ${x.q == null ? "" : br(x.q) + " " + x.u}${x.nota ? " (" + x.nota + ")" : ""}`));
   if (r.notas) { L.push(""); L.push(r.notas); }
   if (L.length === 2) L.push("Sem alterações.");
@@ -231,7 +276,9 @@ function mostrarTexto(t){ const d = $("dlg"); d.innerHTML = `<div style="padding
 
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.p) { atual = b.dataset.p; renderLista(); renderDet(); scrollTo({top:0, behavior:"smooth"}); return; }
+  if (b.dataset.p) { atual = b.dataset.p; if (b.dataset.abrir) return mostrarAba(false); renderLista(); renderDet(); scrollTo({top:0, behavior:"smooth"}); return; }
+  if (b.dataset.rem) { const r = revDe(atual); const o = r.ideais[b.dataset.rem] || (r.ideais[b.dataset.rem] = {}); o.remover = true; renderDet(); renderLista(); agendar(atual); return; }
+  if (b.dataset.desf) { const r = revDe(atual); const o = r.ideais[b.dataset.desf] || {}; delete o.remover; renderDet(); renderLista(); agendar(atual); return; }
   if (b.dataset.xrm != null) { revDe(atual).extras.splice(+b.dataset.xrm, 1); renderDet(); renderLista(); agendar(atual); return; }
   switch (b.id) {
     case "nadd": { const k = $("nk").value; const q = num($("nq").value); if (!k) return $("nk").focus();
@@ -239,16 +286,20 @@ document.addEventListener("click", e => {
       if (k === "__outro") { const nome = $("nnome").value.trim(); if (!nome) return $("nnome").focus(); r.extras.push({nome, u:$("nu").value, q, nota:""}); }
       else r.extras.push({nome:NUT[k].n, u:NUT[k].u, q, nota:""});
       renderDet(); renderLista(); agendar(atual); break; }
-    case "copiar": { const t = textoProduto(); try { navigator.clipboard.writeText(t).then(() => { $("status").textContent = "Texto copiado"; }, () => mostrarTexto(t)); } catch (x) { mostrarTexto(t); } break; }
+    case "copiar": { const t = textoProduto(atual); try { navigator.clipboard.writeText(t).then(() => { $("status").textContent = "Texto copiado"; }, () => mostrarTexto(t)); } catch (x) { mostrarTexto(t); } break; }
     case "limpar": if (b.dataset.ok) { rev[atual] = {ideais:{}, extras:[], notas:""}; renderDet(); renderLista(); agendar(atual); } else { b.dataset.ok = 1; b.textContent = "Confirmar: apagar os ajustes deste produto"; b.style.color = "var(--warn)"; } break;
     case "dlgx": $("dlg").close(); break;
+    case "tabP": mostrarAba(false); break;
+    case "tabR": mostrarAba(true); break;
+    case "salvarP": salvar(atual); break;
+    case "copiarTudo": { const t = CAT.filter(p => nAjustes(p.id) || (rev[p.id] && rev[p.id].notas)).map(p => textoProduto(p.id)).join("\n\n"); try { navigator.clipboard.writeText(t).then(() => { $("status").textContent = "Texto copiado"; }, () => mostrarTexto(t)); } catch (x) { mostrarTexto(t); } break; }
   }
 });
 document.addEventListener("input", e => {
   const el = e.target, r = revDe(atual);
   if (el.dataset.ideal) { const k = el.dataset.ideal; const q = num(el.value); const o = r.ideais[k] || (r.ideais[k] = {}); o.q = q;
     const p = CAT.find(x => x.id === atual); const n = p.nut.find(x => x.k === k);
-    const s = document.querySelector(`[data-dif="${k}"]`); if (s) s.innerHTML = difHTML(n.q, q);
+    const m = NUT[k] || {u:""}; const s = document.querySelector(`[data-dif="${k}"]`); if (s) s.innerHTML = difHTML(n.q, conv(k, q, o.u || m.u, m.u));
     el.closest("tr").classList.toggle("mud", q != null); agendar(atual); return; }
   if (el.dataset.nota) { const o = r.ideais[el.dataset.nota] || (r.ideais[el.dataset.nota] = {}); o.nota = el.value; agendar(atual); return; }
   if (el.dataset.xq != null) { r.extras[+el.dataset.xq].q = num(el.value); agendar(atual); return; }
@@ -259,6 +310,8 @@ document.addEventListener("change", e => {
   if (e.target.id === "picker") { atual = e.target.value; renderLista(); renderDet(); }
   if (e.target.id === "nk") { const o = e.target.value === "__outro"; $("nnomeL").hidden = !o; $("nuL").hidden = !o; }
   if (e.target.dataset.ideal || e.target.dataset.nota) renderLista();
+  if (e.target.dataset.iu) { const k = e.target.dataset.iu; const r = revDe(atual); const o = r.ideais[k] || (r.ideais[k] = {}); o.u = e.target.value; renderDet(); renderLista(); agendar(atual); }
+  if (e.target.dataset.xu != null) { revDe(atual).extras[+e.target.dataset.xu].u = e.target.value; renderDet(); agendar(atual); }
 });
 
 renderLista(); renderDet();
@@ -276,7 +329,8 @@ const STORE = {
   async salvar(pid, body){ if (STORE.modo === "db") return db.collection("revisao").doc(pid).set(body); await STORE.api("comp_salvar", {produto:pid, dados:body}); }
 };
 function aplicar(map){
-  for (const [pid, d] of Object.entries(map)) { if (pend[pid]) continue; if (d && (d.ideais || d.extras)) rev[pid] = {ideais:d.ideais || {}, extras:d.extras || [], notas:d.notas || ""}; }
+  for (const [pid, d] of Object.entries(map)) { if (pend[pid]) continue; if (d && (d.ideais || d.extras)) rev[pid] = {ideais:d.ideais || {}, extras:d.extras || [], notas:d.notas || "", editado_em:d.editado_em || null}; }
+  if (!$("vres").hidden) renderResumo();
   renderLista(); const a = document.activeElement; if (!a || !$("det").contains(a)) renderDet(); setStatus();
 }
 async function entrar(senha, lembrar, silencioso){
