@@ -1,16 +1,25 @@
 # Formulador AN
 
-Página publicada: https://claude.ai/artifact/YZD1JRy38ry9RzuKNqQ9Vz (privada; compartilhar pelo menu Share).
+**Site:** https://seguro.americanutrition.com/formulador (redireciona para https://n8n.americanutrition.com/webhook/formulador). Acesso por senha da equipe (a senha não fica no repositório).
+**Versão no Claude:** https://claude.ai/artifact/YZD1JRy38ry9RzuKNqQ9Vz (mesma página; lá guarda no banco do artefato).
 
-Composição dos 18 produtos e montagem de protocolos para a naturopata:
-- composição por porção e por unidade (cápsula, gota, goma, g), ingredientes e uso indicado;
-- fórmulas com fases (nome, dias), produtos com dose por tomada, tomadas por dia, dias da semana, horários e frasco;
-- balanço diário de nutrientes somando todos os produtos, contra referência e limite máximo de adultos (NAM/IOM; EPA+DHA: EFSA), faixas da fosfoetanolamina (preventiva 1300, manutenção 1950, choque 3900 mg/dia);
-- agenda do dia, frascos necessários e custo pelo preço da loja;
-- fórmulas salvas no banco do artefato (`formulas/<id>`), ajustes de composição em `composicoes/<produto>` (valem para todos).
+Produtos: vitaminas e minerais, Ômega 3, própolis, D3, linha esportiva e Carvão (rascunho). A linha ImunoFosfo e o ImunoPet ficam de fora (filtro em `build.py`).
 
-Fontes: `base_conhecimento` (seção Portfólio de Produtos) e produtos da Shopify (preços), dez/2026.
-Rótulos com unidade trocada (mg x mcg, g x mg) foram corrigidos pelo %VD e marcados no produto.
+O que faz:
+- composição por porção e por unidade, ingredientes, uso indicado; composição editável (vale para todos);
+- fórmulas com fases, dose por tomada, tomadas por dia, dias da semana, horários e frasco;
+- balanço diário de nutrientes somando todos os produtos contra referência e limite máximo de adultos (NAM/IOM; EPA+DHA: EFSA);
+- agenda do dia, frascos e custo pelo preço da loja; copiar o texto do protocolo.
 
-Para regenerar: salvar a lista de produtos da Shopify como `produtos-shopify.json`, rodar `python3 catalogo.py`
-e substituir `/*CATALOGO*/[]` do `template.html` pelo conteúdo de `catalogo.json` (com `<` como `<`).
+Peças:
+- n8n `AN - Formulador (site + API)` (`OvVctWEwJYrX04kI`, `formulador.workflow.js`): GET `/webhook/formulador` lê `formulador_config.html`; POST `/webhook/formulador-api` chama `formulador_api(jsonb)`.
+- Supabase (`schema.sql`): `formulador_config`, `formulador_formulas` (exclusão lógica), `formulador_composicoes`; RLS ligado e sem policies (só o n8n acessa).
+- Encurtador: `anl_links` slug `formulador` em seguro.americanutrition.com, com prévia.
+
+Publicar uma versão nova da página:
+1. editar `template.html` (e `catalogo.json`, gerado por `catalogo.py` a partir da base e da Shopify);
+2. `python3 build.py` gera `index.html` (catálogo filtrado + logo embutido);
+3. envolver em `<!doctype html>...<body>` e gravar em `formulador_config` chave `html` (via SQL helper com `$html$`); conferir o md5.
+O Cloudflare acrescenta um script de verificação no fim da página servida; o resto é idêntico.
+
+Unidades de rótulo trocadas (mg/mcg, g/mg) foram corrigidas pelo %VD e estão marcadas no produto.
