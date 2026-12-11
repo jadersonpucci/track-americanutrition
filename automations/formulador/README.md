@@ -1,4 +1,7 @@
-# Formulador AN
+# Composição dos produtos (Formulador AN)
+
+**Uso atual (11/12/2026):** a página mostra a tabela atual de cada produto e uma coluna para a naturopata escrever a quantidade ideal de cada componente (com nota por linha, componentes novos e observações do produto). Salva sozinha. Não monta mais fórmulas; as ações de fórmula da API ficaram sem uso.
+Os ajustes ficam em `formulador_composicoes` (site) ou na coleção `revisao` (versão no Claude), no formato `{ideais: {componente: {q, nota}}, extras: [{nome, u, q, nota}], notas}`.
 
 **Site:** https://seguro.americanutrition.com/formulador (redireciona para https://n8n.americanutrition.com/webhook/formulador). Acesso por senha da equipe (a senha não fica no repositório).
 **Versão no Claude:** https://claude.ai/artifact/YZD1JRy38ry9RzuKNqQ9Vz (mesma página; lá guarda no banco do artefato).
