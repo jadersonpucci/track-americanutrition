@@ -1,0 +1,583 @@
+<title>Formulador AN</title>
+<meta name="claude:search" content="Ferramenta de formulação de protocolos de suplementação com os produtos da America Nutrition. Mostra a composição de cada produto por porção e por unidade, monta fórmulas com fases, doses e horários, soma os nutrientes do dia contra referências e limites, calcula frascos e custo e salva as fórmulas. Parece uma ficha de manipulação de farmácia com um painel de nutrientes ao lado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a clinical naturopath
+   IDEA a compounding-pharmacy formula sheet: catalogue drawer, the prescription in the middle, the nutrient balance beside it
+   PICTURE the daily nutrient balance: one row per nutrient, bar against reference with the upper limit marked
+   COLOUR white ground, ink #0e1b1f, deep teal #0b5d6b leads, pale teal fields, coral #d9480f only for limits crossed
+   TYPE Manrope 800 for titles and figures, Manrope for text
+   LAYOUT laptop: catalogue | sheet | balance; 720px: catalogue folds above, sheet and balance side by side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1618);--ink:light-dark(#0e1b1f,#e6eef0);--mute:light-dark(#56686d,#9db0b5);--line:light-dark(#d9e4e6,#25363a);--brand:light-dark(#0b5d6b,#5cc0cf);--brand-ink:light-dark(#ffffff,#06262c);--field:light-dark(#e8f3f4,#132328);--panel:light-dark(#f5f9fa,#121d20);--warn:light-dark(#d9480f,#ff8f61);--warn-bg:light-dark(#fff1ea,#33190f);--ok:light-dark(#2b8a3e,#6fd486);--amber:light-dark(#b7791f,#f2c46d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+textarea{width:100%;resize:vertical;min-height:64px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 12px;font-weight:600;min-height:38px}
+button:hover{border-color:var(--brand)}
+button.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button.pri:hover{filter:brightness(1.08)}
+button.ghost{border-color:transparent;background:transparent;color:var(--mute)}
+button.ghost:hover{color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--brand);color:var(--brand-ink);padding-block:18px 16px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;max-width:1480px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.hctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hctl select{background:color-mix(in srgb,var(--brand-ink) 14%,var(--brand));color:var(--brand-ink);border-color:color-mix(in srgb,var(--brand-ink) 35%,transparent);max-width:300px}
+.hctl button{background:transparent;color:var(--brand-ink);border-color:color-mix(in srgb,var(--brand-ink) 45%,transparent)}
+.hctl button.pri{background:var(--brand-ink);color:var(--brand)}
+.status{font-size:13px;color:var(--brand-ink);opacity:.9;min-height:18px}
+.app{display:grid;gap:20px;max-width:1480px;margin:0 auto;padding-block:20px 48px;grid-template-columns:290px minmax(0,1fr) 380px;align-items:start}
+.col{display:grid;gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.boxh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.boxh h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.boxb{padding:12px 14px}
+.cat{position:sticky;top:12px;max-height:calc(100svh - 24px);display:flex;flex-direction:column}
+.cat .list{overflow:auto;padding:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;min-height:30px;background:var(--bg)}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:8px;border-radius:8px}
+.pitem:hover{background:var(--panel)}
+.pitem b{font-size:14px;line-height:1.25}
+.pitem small{color:var(--mute);font-size:13px;grid-column:1}
+.pitem .add{grid-row:1/3;grid-column:2;min-height:34px;padding:4px 10px}
+.pitem button.name{all:unset;cursor:pointer;display:block}
+.pitem button.name:hover b{color:var(--brand);text-decoration:underline}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--field);color:var(--brand);margin-left:4px;vertical-align:1px}
+.tag.w{background:var(--warn-bg);color:var(--warn)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+label.f input,label.f select,label.f textarea{color:var(--ink);font-weight:500}
+.ftitle{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;border:1px solid transparent;border-radius:8px;padding:2px 6px;margin-left:-7px;width:100%;background:transparent}
+.ftitle:hover{border-color:var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 14px 0}
+.tab{border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:6px 12px;background:var(--panel);font-weight:700;min-height:36px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--brand);box-shadow:0 2px 0 var(--bg);position:relative;z-index:1}
+.phase{border-top:1px solid var(--line);padding:14px}
+.prow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.items{display:grid;gap:10px}
+.it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px;background:var(--panel)}
+.it .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.it .top b{font-size:15px}
+.it .top>div:last-child{flex:none;display:flex;gap:4px}
+.it .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.it .row input[type=number]{width:76px}
+.it .row select{max-width:220px}
+.it .calc{font-size:13px;color:var(--mute)}
+.it .calc b{color:var(--ink)}
+.hor{display:flex;gap:4px;flex-wrap:wrap}
+.hor button{min-height:30px;padding:2px 9px;font-size:13px;border-radius:99px}
+.hor button[aria-pressed=true]{background:var(--field);border-color:var(--brand);color:var(--brand)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--mute)}
+.sched{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.slot{background:var(--field);border-radius:10px;padding:8px 10px;min-height:70px}
+.slot h4{margin:0 0 4px;font-size:13px;color:var(--brand)}
+.slot div{font-size:13px;line-height:1.35;margin-bottom:3px}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.fig{background:var(--panel);border-radius:10px;padding:10px 12px}
+.fig span{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.fig b{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.bal{position:sticky;top:12px}
+.nrow{padding:7px 0;border-bottom:1px solid var(--line);display:grid;gap:3px}
+.nrow:last-child{border-bottom:none}
+.nh{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.nh b{font-weight:700}
+.nh .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:800}
+.bar{position:relative;height:10px;background:var(--field);border-radius:99px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--brand)}
+.bar .fill.over{background:var(--warn)}
+.bar .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.bar .ul{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.bar .zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--brand) 22%,transparent)}
+.nsrc{font-size:12px;color:var(--mute)}
+.nsrc.w{color:var(--warn);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.alerts{display:grid;gap:6px;margin-bottom:10px}
+.al{font-size:13px;border-radius:8px;padding:7px 10px;background:var(--field)}
+.al.w{background:var(--warn-bg);color:var(--warn);font-weight:600}
+.fosfo{background:var(--field);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.fosfo .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.fosfo .scale{position:relative;height:30px;margin-top:6px}
+.fosfo .track{position:absolute;left:0;right:0;top:8px;height:8px;border-radius:99px;background:color-mix(in srgb,var(--brand) 16%,var(--bg))}
+.fosfo .mk{position:absolute;top:2px;height:20px;width:2px;background:var(--ink);opacity:.5}
+.fosfo .ml{position:absolute;top:20px;font-size:11px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.fosfo .dot{position:absolute;top:5px;width:14px;height:14px;border-radius:50%;background:var(--brand);border:2px solid var(--bg);transform:translateX(-50%)}
+dialog{border:none;border-radius:14px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100svh - 32px);background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(5,20,24,.45)}
+.dh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;background:var(--bg);z-index:1}
+.dh h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.db{padding:14px 18px 18px;display:grid;gap:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:7px 10px}
+.muted{color:var(--mute);font-size:13px}
+.edrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 34px;gap:6px;align-items:center}
+.foot{max-width:1480px;margin:0 auto;padding-bottom:40px;font-size:12px;color:var(--mute)}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) 340px}.cat{grid-column:1/-1;position:static;max-height:none}.cat .list{max-height:300px}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.bal{position:static}.sched{grid-template-columns:repeat(2,minmax(0,1fr))}.hctl select{max-width:100%;flex:1 1 100%}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="pad">
+  <div class="hrow">
+    <div>
+      <h1>Formulador AN</h1>
+      <p>Composição de cada produto e montagem de protocolos com a soma diária de nutrientes.</p>
+    </div>
+    <div class="hctl">
+      <select id="sel" aria-label="Fórmulas salvas e modelos"></select>
+      <button id="novo">Nova fórmula</button>
+      <button id="dup">Duplicar</button>
+      <button id="copiar">Copiar texto</button>
+      <button id="excluir" class="ghost" hidden>Excluir</button>
+      <button id="salvar" class="pri">Salvar</button>
+    </div>
+  </div>
+  <div class="hrow"><div class="status" id="status" aria-live="polite"></div></div>
+</header>
+
+<main class="app pad">
+  <aside class="box cat" aria-label="Produtos">
+    <div class="boxh"><h2>Produtos</h2><span class="muted" id="ncat"></span></div>
+    <div class="boxb" style="display:grid;gap:8px">
+      <input id="busca" type="search" placeholder="Buscar produto ou nutriente" aria-label="Buscar produto ou nutriente">
+      <div class="chips" id="linhas"></div>
+    </div>
+    <div class="list" id="lista"></div>
+  </aside>
+
+  <section class="col" aria-label="Fórmula">
+    <div class="box">
+      <div class="boxb" style="display:grid;gap:12px">
+        <input class="ftitle" id="fnome" aria-label="Nome da fórmula">
+        <div class="meta">
+          <label class="f">Objetivo / indicação<input id="fobj" placeholder="Ex.: manutenção imunológica"></label>
+          <label class="f">Público<select id="fpub"><option value="adulto">Adulto</option><option value="infantil">Infantil</option><option value="pet">Pet</option></select></label>
+          <label class="f">Autor(a)<input id="faut" placeholder="Nome da naturopata"></label>
+        </div>
+        <label class="f">Observações da fórmula<textarea id="fnotas" placeholder="Orientações gerais, interações, alimentação, exames de controle"></textarea></label>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="phase" id="fase"></div>
+    </div>
+    <div class="box">
+      <div class="boxh"><h2>Agenda do dia</h2><span class="muted" id="agnome"></span></div>
+      <div class="boxb"><div class="sched" id="agenda"></div></div>
+    </div>
+    <div class="box">
+      <div class="boxh"><h2>Frascos e custo</h2><span class="muted">preços da loja</span></div>
+      <div class="boxb" style="display:grid;gap:10px">
+        <div class="cost" id="custo"></div>
+        <div class="scroll"><table id="ctab"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="box bal" aria-label="Balanço de nutrientes">
+    <div class="boxh"><h2>Balanço diário</h2><span class="muted" id="balfase"></span></div>
+    <div class="boxb">
+      <div class="alerts" id="alertas"></div>
+      <div id="fosfo"></div>
+      <div id="nutri"></div>
+      <div class="legend"><span><i style="background:var(--brand)"></i>quantidade/dia</span><span><i style="background:var(--ink);opacity:.55;width:2px"></i>referência adulto</span><span><i style="background:var(--warn);width:2px"></i>limite máximo</span></div>
+      <p class="muted" style="margin:8px 0 0">Referências: ingestão recomendada e limite superior tolerável para adultos (NAM/IOM, EUA; EPA+DHA: EFSA). Barras vão até 2× a referência.</p>
+    </div>
+  </aside>
+</main>
+<p class="foot pad">Composições da base de conhecimento da Serena e das páginas da loja (dez/2026). Unidades corrigidas pelo %VD onde o rótulo estava trocado; cada caso está marcado no produto. Ajustes salvos aqui valem para todos que usam o formulador.</p>
+
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const CAT = /*CATALOGO*/[];
+const NUT = {
+  fosfo:{n:"Fosfoetanolamina",u:"mg"},
+  vitA:{n:"Vitamina A",u:"mcg",r:900,ul:3000},
+  vitD:{n:"Vitamina D",u:"mcg",r:15,ul:100,ui:40},
+  vitE:{n:"Vitamina E",u:"mg",r:15,ul:1000},
+  vitK:{n:"Vitamina K2",u:"mcg",r:120},
+  vitC:{n:"Vitamina C",u:"mg",r:90,ul:2000},
+  b1:{n:"B1 tiamina",u:"mg",r:1.2},
+  b2:{n:"B2 riboflavina",u:"mg",r:1.3},
+  b3:{n:"B3 niacina",u:"mg",r:16,ul:35},
+  b5:{n:"B5 ác. pantotênico",u:"mg",r:5},
+  b6:{n:"B6 piridoxina",u:"mg",r:1.3,ul:100},
+  b7:{n:"B7 biotina",u:"mcg",r:30},
+  b9:{n:"B9 ácido fólico",u:"mcg",r:400,ul:1000},
+  b12:{n:"B12 cobalamina",u:"mcg",r:2.4},
+  ca:{n:"Cálcio",u:"mg",r:1000,ul:2500},
+  fe:{n:"Ferro",u:"mg",r:18,ul:45},
+  i:{n:"Iodo",u:"mcg",r:150,ul:1100},
+  mg:{n:"Magnésio",u:"mg",r:420,ul:350,uln:"limite para magnésio de suplemento"},
+  zn:{n:"Zinco",u:"mg",r:11,ul:40},
+  se:{n:"Selênio",u:"mcg",r:55,ul:400},
+  cu:{n:"Cobre",u:"mcg",r:900,ul:10000},
+  mn:{n:"Manganês",u:"mg",r:2.3,ul:11},
+  cr:{n:"Crômio",u:"mcg",r:35},
+  mo:{n:"Molibdênio",u:"mcg",r:45,ul:2000},
+  si:{n:"Silício",u:"mg"},
+  oleo:{n:"Óleo de peixe",u:"mg"},
+  epa:{n:"EPA",u:"mg"},
+  dha:{n:"DHA",u:"mg"},
+  epadha:{n:"EPA + DHA",u:"mg",r:500,ul:5000},
+  propolis:{n:"Extrato de própolis",u:"mg"},
+  fenolicos:{n:"Compostos fenólicos",u:"mg"},
+  moringa:{n:"Moringa",u:"mg"},
+  creatina:{n:"Creatina",u:"mg",r:3000},
+  proteina:{n:"Proteína",u:"g"},
+  bcaa:{n:"BCAA",u:"mg"},
+  sodio:{n:"Sódio",u:"mg"},
+  kcal:{n:"Energia",u:"kcal"}
+};
+const ORDEM = Object.keys(NUT);
+const HOR = [["manha","Manhã"],["almoco","Almoço"],["tarde","Tarde"],["noite","Noite"]];
+const FOSFO_FAIXAS = [[1300,"Preventiva"],[1950,"Manutenção"],[3900,"Choque"]];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br = (v, d) => { const x = Number(v) || 0; const dd = d ?? (x >= 100 ? 0 : x >= 10 ? 1 : 2); return x.toLocaleString("pt-BR",{maximumFractionDigits:dd}); };
+const brl = v => (Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const uid = () => "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const $ = id => document.getElementById(id);
+
+let overrides = {};
+let formulas = [];
+let db = null, readOnly = false, saving = false, dirty = false, loaded = false;
+let filtro = "Todos", busca = "";
+let faseIx = 0;
+
+const item = (pid, qtd, tomadas, horarios, extra) => Object.assign({pid, qtd, tomadas, horarios, freq:"diaria", vezes:1, frasco:null, obs:""}, extra||{});
+const MODELOS = [
+  {id:"m-imf", modelo:true, nome:"Protocolo ImunoFosfo (base AN)", objetivo:"Choque, manutenção e prevenção", publico:"adulto", autor:"", notas:"Intervalo mínimo de 3 h entre cada cápsula. Protocolo oficial da base de atendimento.",
+   fases:[{nome:"Choque",dias:7,itens:[item("imunofosfo",1,6,["manha","almoco","tarde","noite"])]},{nome:"Manutenção",dias:60,itens:[item("imunofosfo",1,3,["manha","tarde","noite"]),item("omega-3",2,1,["almoco"])]},{nome:"Preventiva",dias:90,itens:[item("imunofosfo",1,2,["manha","noite"])]}]},
+  {id:"m-liq", modelo:true, nome:"ImunoFosfo Liquid manutenção (base AN)", objetivo:"Quem não engole cápsula", publico:"adulto", autor:"", notas:"20 gotas 3x ao dia após as refeições.",
+   fases:[{nome:"Manutenção",dias:30,itens:[item("imunofosfo-liquid",20,3,["manha","almoco","noite"])]}]},
+  {id:"m-d3", modelo:true, nome:"D3 50.000 UI semanal (base AN)", objetivo:"Reposição de vitamina D", publico:"adulto", autor:"", notas:"Exame abaixo de 90 ng/mL: 1 por dia até o próximo exame, com o médico que pediu o exame.",
+   fases:[{nome:"Semanal",dias:84,itens:[item("d3-50000",1,1,["almoco"],{freq:"semanal",vezes:1})]}]}
+];
+
+const prod = id => { const b = CAT.find(p => p.id === id); if (!b) return null; const o = overrides[id]; return o ? Object.assign({}, b, {porcao:o.porcao ?? b.porcao, nut:o.nut ?? b.nut, ing:o.ing ?? b.ing, uso:o.uso ?? b.uso, editado:o}) : b; };
+const clone = o => JSON.parse(JSON.stringify(o));
+let cur = clone(MODELOS[0]); cur.id = null; cur.base = "m-imf";
+
+function unDia(it){ const base = (Number(it.qtd)||0) * (Number(it.tomadas)||0); return it.freq === "semanal" ? base * (Number(it.vezes)||0) / 7 : base; }
+function unLabel(p, n){ const u = p.un; if (u === "g") return "g"; if (n === 1) return u; return {"cápsula":"cápsulas","gota":"gotas","goma":"gomas","aplicação":"aplicações"}[u] || u; }
+
+function totais(fase){
+  const t = {}, src = {};
+  for (const it of (fase?.itens || [])) {
+    const p = prod(it.pid); if (!p || p.topico) continue;
+    const ud = unDia(it);
+    for (const n of p.nut) {
+      const v = n.q / (p.porcao || 1) * ud;
+      t[n.k] = (t[n.k] || 0) + v;
+      (src[n.k] = src[n.k] || []).push([p.nome, v]);
+    }
+  }
+  if (t.epa || t.dha) { t.epadha = (t.epa||0) + (t.dha||0); src.epadha = [["EPA + DHA", t.epadha]]; }
+  return {t, src};
+}
+
+function renderSel(){
+  const s = $("sel");
+  const opts = [];
+  opts.push('<optgroup label="Fórmulas salvas">' + (formulas.length ? formulas.map(f => `<option value="${esc(f.id)}">${esc(f.nome || "Sem nome")}</option>`).join("") : '<option disabled value="">Nenhuma salva ainda</option>') + "</optgroup>");
+  opts.push('<optgroup label="Modelos da base AN">' + MODELOS.map(m => `<option value="${m.id}">${esc(m.nome)}</option>`).join("") + "</optgroup>");
+  if (!cur.id && !cur.base) opts.unshift('<option value="__novo">Nova fórmula (não salva)</option>');
+  s.innerHTML = opts.join("");
+  s.value = cur.id || cur.base || "__novo";
+}
+
+function renderCat(){
+  const linhas = ["Todos", ...new Set(CAT.map(p => p.linha))];
+  $("linhas").innerHTML = linhas.map(l => `<button class="chip" data-l="${esc(l)}" aria-pressed="${l===filtro}">${esc(l)}</button>`).join("");
+  const q = busca.trim().toLowerCase();
+  const lst = CAT.map(p => prod(p.id)).filter(p => (filtro === "Todos" || p.linha === filtro) && (!q || p.nome.toLowerCase().includes(q) || p.nut.some(n => (NUT[n.k]?.n || n.k).toLowerCase().includes(q)) || (p.ing||"").toLowerCase().includes(q)));
+  $("ncat").textContent = lst.length + " de " + CAT.length;
+  $("lista").innerHTML = lst.map(p => {
+    const tags = (p.publico !== "adulto" ? `<span class="tag">${p.publico}</span>` : "") + (p.topico ? '<span class="tag">tópico</span>' : "") + (p.rascunho ? '<span class="tag w">rascunho</span>' : "") + (p.editado ? '<span class="tag">ajustado</span>' : "");
+    const f = p.frascos[p.frasco||0];
+    return `<div class="pitem"><button class="name" data-ver="${p.id}"><b>${esc(p.nome)}</b>${tags}</button><small>${p.nut.length ? p.nut.length + " componentes" : "sem composição quantitativa"} · ${brl(f.preco)}</small><button class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)}">+</button></div>`;
+  }).join("") || '<p class="muted" style="padding:8px">Nada encontrado.</p>';
+}
+
+function renderHead(){
+  $("fnome").value = cur.nome || ""; $("fobj").value = cur.objetivo || ""; $("fpub").value = cur.publico || "adulto"; $("faut").value = cur.autor || ""; $("fnotas").value = cur.notas || "";
+}
+
+function renderTabs(){
+  if (faseIx >= cur.fases.length) faseIx = cur.fases.length - 1;
+  $("tabs").innerHTML = cur.fases.map((f,i) => `<button class="tab" role="tab" data-fase="${i}" aria-selected="${i===faseIx}">${esc(f.nome || "Fase " + (i+1))} · ${br(f.dias,0)} d</button>`).join("") + '<button class="ghost" id="addfase">+ fase</button>';
+}
+
+function itemHTML(it, i){
+  const p = prod(it.pid);
+  if (!p) return `<div class="it"><div class="top"><b>Produto removido do catálogo</b><button class="ghost" data-rm="${i}">Remover</button></div></div>`;
+  const fr = it.frasco ?? p.frasco ?? 0;
+  const ud = unDia(it);
+  const opts = p.frascos.map((f,k) => `<option value="${k}" ${k==fr?"selected":""}>${esc(f.nome)} · ${brl(f.preco)}</option>`).join("");
+  const hor = HOR.map(([k,l]) => `<button data-hor="${i}:${k}" aria-pressed="${(it.horarios||[]).includes(k)}">${l}</button>`).join("");
+  const warn = (p.publico === "pet" && cur.publico !== "pet") || (p.publico !== "pet" && cur.publico === "pet") ? `<div class="note">Produto ${p.publico === "pet" ? "para pets" : "para humanos"} numa fórmula ${cur.publico === "pet" ? "pet" : "para pessoas"}.</div>` : "";
+  return `<div class="it" data-i="${i}">
+    <div class="top"><div><b>${esc(p.nome)}</b>${p.topico?'<span class="tag">tópico</span>':""}<div class="muted">${esc(p.uso)}</div></div><div style="display:flex;gap:4px"><button class="ghost" data-ver="${p.id}">Composição</button><button class="ghost" data-rm="${i}" aria-label="Remover">✕</button></div></div>
+    <div class="row">
+      <label>Por tomada <input type="number" min="0" step="${p.un==='g'?'0.5':'1'}" value="${it.qtd}" data-k="qtd" data-i="${i}" aria-label="Quantidade por tomada"></label> ${unLabel(p, 2)}
+      <label>× <input type="number" min="0" step="1" value="${it.tomadas}" data-k="tomadas" data-i="${i}" aria-label="Tomadas"></label>
+      <select data-k="freq" data-i="${i}" aria-label="Frequência"><option value="diaria" ${it.freq!=="semanal"?"selected":""}>ao dia, todo dia</option><option value="semanal" ${it.freq==="semanal"?"selected":""}>ao dia, só em alguns dias</option></select>
+      ${it.freq==="semanal" ? `<label><input type="number" min="1" max="7" step="1" value="${it.vezes}" data-k="vezes" data-i="${i}" aria-label="Dias por semana"> dia(s)/semana</label>` : ""}
+    </div>
+    <div class="row"><div class="hor" aria-label="Horários">${hor}</div><select data-k="frasco" data-i="${i}" aria-label="Frasco">${opts}</select></div>
+    <div class="row"><input data-k="obs" data-i="${i}" value="${esc(it.obs||"")}" placeholder="Observação (ex.: em jejum, longe do café)" style="flex:1 1 240px" aria-label="Observação"></div>
+    <div class="calc">= <b>${br(ud)} ${unLabel(p, ud)}/dia</b>${it.freq==="semanal"?" em média":""}${p.porcao>1?` · porção do rótulo: ${br(p.porcao)} ${unLabel(p,p.porcao)}`:""}</div>
+    ${warn}
+  </div>`;
+}
+
+function renderFase(){
+  const f = cur.fases[faseIx];
+  $("fase").innerHTML = `<div class="prow">
+      <label class="f">Nome da fase<input id="pnome" value="${esc(f.nome)}"></label>
+      <label class="f">Duração (dias)<input id="pdias" type="number" min="1" step="1" value="${f.dias}" style="width:110px"></label>
+      ${cur.fases.length > 1 ? '<button class="ghost" id="rmfase">Excluir fase</button>' : ""}
+    </div>
+    <div class="items">${f.itens.length ? f.itens.map(itemHTML).join("") : '<div class="empty">Nenhum produto nesta fase. Use o + ao lado de um produto no catálogo.</div>'}</div>`;
+}
+
+function renderAgenda(){
+  const f = cur.fases[faseIx];
+  $("agnome").textContent = f.nome || "";
+  $("agenda").innerHTML = HOR.map(([k,l]) => {
+    const its = f.itens.filter(it => (it.horarios||[]).includes(k));
+    return `<div class="slot"><h4>${l}</h4>${its.map(it => { const p = prod(it.pid); if (!p) return ""; const q = Number(it.qtd)||0; return `<div>${br(q)} ${unLabel(p, q)} · ${esc(p.nome)}${it.freq==="semanal"?" (alguns dias)":""}</div>`; }).join("") || '<div class="muted">livre</div>'}</div>`;
+  }).join("");
+  const desc = f.itens.filter(it => (it.horarios||[]).length && (it.horarios||[]).length !== Number(it.tomadas)).map(it => { const p = prod(it.pid); return p ? `${esc(p.nome)}: ${it.tomadas} tomadas/dia em ${(it.horarios||[]).length} período(s) marcado(s)${p.nut.some(n => n.k === "fosfo") ? ", com 3 h de intervalo" : ""}` : ""; }).filter(Boolean);
+  if (desc.length) $("agenda").insertAdjacentHTML("beforeend", `<div class="muted" style="grid-column:1/-1">${desc.join("<br>")}</div>`);
+  const semHora = f.itens.filter(it => !(it.horarios||[]).length).map(it => prod(it.pid)?.nome).filter(Boolean);
+  if (semHora.length) $("agenda").insertAdjacentHTML("beforeend", `<div class="muted" style="grid-column:1/-1">Sem horário marcado: ${semHora.map(esc).join(", ")}</div>`);
+}
+
+function renderCusto(){
+  const linhas = {}; let total = 0, dias = 0;
+  cur.fases.forEach(f => { dias += Number(f.dias)||0; f.itens.forEach(it => { const p = prod(it.pid); if (!p) return; const fr = it.frasco ?? p.frasco ?? 0; const key = p.id + "|" + fr; const l = linhas[key] || (linhas[key] = {p, fr:p.frascos[fr], un:0}); l.un += unDia(it) * (Number(f.dias)||0); }); });
+  const rows = Object.values(linhas).map(l => { const n = l.p.topico ? 1 : Math.ceil(l.un / l.fr.un - 1e-9); const c = n * l.fr.preco; total += c; return {l, n, c}; });
+  const mensal = dias ? total / dias * 30 : 0;
+  $("custo").innerHTML = `<div class="fig"><span>Duração total</span><b>${br(dias,0)} dias</b></div><div class="fig"><span>Custo do protocolo</span><b>${brl(total)}</b></div><div class="fig"><span>Média por mês</span><b>${brl(mensal)}</b></div>`;
+  $("ctab").innerHTML = rows.length ? `<thead><tr><th>Produto</th><th>Frasco</th><th class="n" style="text-align:right">Uso total</th><th class="n" style="text-align:right">Frascos</th><th class="n" style="text-align:right">Valor</th></tr></thead><tbody>${rows.map(({l,n,c}) => `<tr><td>${esc(l.p.nome)}</td><td>${esc(l.fr.nome)}</td><td class="n">${l.p.topico?"conforme uso":br(l.un,0)+" "+unLabel(l.p,l.un)}</td><td class="n">${n}</td><td class="n">${brl(c)}</td></tr>`).join("")}</tbody>` : "";
+}
+
+function renderBal(){
+  const f = cur.fases[faseIx];
+  $("balfase").textContent = (f.nome || "") + " · por dia";
+  const {t, src} = totais(f);
+  const al = [];
+  const adulto = cur.publico === "adulto";
+  if (!adulto) al.push(`<div class="al">Referências e limites abaixo são de adultos. Para ${cur.publico === "pet" ? "pets, siga o peso e o veterinário" : "crianças, os limites são menores"}.</div>`);
+  const fos = f.itens.filter(it => prod(it.pid)?.nut.some(n => n.k === "fosfo"));
+  if (fos.some(it => (Number(it.tomadas)||0) > 1)) al.push('<div class="al">ImunoFosfo: manter intervalo mínimo de 3 h entre as tomadas.</div>');
+  if (f.itens.some(it => prod(it.pid)?.topico)) al.push('<div class="al">Produto tópico na fase: fica fora da soma de nutrientes.</div>');
+  if (f.itens.some(it => it.freq === "semanal")) al.push('<div class="al">Itens semanais entram como média diária (total da semana ÷ 7).</div>');
+  if (f.itens.some(it => it.pid === "carvao") && f.itens.length > 1) al.push('<div class="al w">Carvão ativado adsorve outros suplementos: separar de 2 h dos demais.</div>');
+  const acima = ORDEM.filter(k => NUT[k].ul && t[k] > NUT[k].ul);
+  acima.forEach(k => al.push(`<div class="al w">${NUT[k].n} acima do limite máximo: ${br(t[k])} ${NUT[k].u}/dia (limite ${br(NUT[k].ul)} ${NUT[k].u}${NUT[k].uln?", "+NUT[k].uln:""}).</div>`));
+  $("alertas").innerHTML = al.join("");
+  if (t.fosfo) {
+    const max = 4500, pos = v => Math.min(v / max * 100, 100);
+    const faixa = t.fosfo >= 3900 ? "na faixa de choque" : t.fosfo >= 1950 ? "na faixa de manutenção" : t.fosfo >= 1300 ? "na faixa preventiva" : "abaixo da faixa preventiva";
+    $("fosfo").innerHTML = `<div class="nh"><b>Fosfoetanolamina</b><span class="muted">${faixa}</span></div><div class="big">${br(t.fosfo,0)} mg<span class="muted" style="font-size:14px;font-weight:600"> /dia</span></div>
+      <div class="scale"><div class="track"></div>${FOSFO_FAIXAS.map(([v,l]) => `<div class="mk" style="left:${pos(v)}%"></div><div class="ml" style="left:${pos(v)}%">${l} ${br(v,0)}</div>`).join("")}<div class="dot" style="left:${pos(t.fosfo)}%"></div></div>
+      ${src.fosfo.length > 1 ? `<div class="nsrc" style="margin-top:14px">${src.fosfo.map(([n,v]) => esc(n) + " " + br(v,0)).join(" · ")}</div>` : '<div style="height:10px"></div>'}`;
+  } else $("fosfo").innerHTML = "";
+  const ks = ORDEM.filter(k => k !== "fosfo" && t[k] > 0 && !(k === "epa" || k === "dha") );
+  $("nutri").innerHTML = ks.length ? ks.map(k => {
+    const d = NUT[k], v = t[k];
+    const r = adulto ? d.r : null, ul = adulto ? d.ul : null;
+    const sc = r ? 2 * r : Math.max(v, 1);
+    const w = Math.min(v / sc * 100, 100);
+    const over = ul && v > ul;
+    const ui = d.ui ? ` <span class="muted">(${br(v*d.ui,0)} UI)</span>` : "";
+    const pct = r ? ` <span class="muted">${br(v/r*100,0)}%</span>` : "";
+    const s = src[k] || [];
+    const srcTxt = k === "epadha" ? `EPA ${br(t.epa||0,0)} + DHA ${br(t.dha||0,0)}` : s.length > 1 ? s.map(([n,x]) => esc(n) + " " + br(x)).join(" · ") : "";
+    return `<div class="nrow"><div class="nh"><b>${esc(d.n)}</b><span class="v">${br(v)} ${d.u}${ui}${pct}</span></div>
+      <div class="bar">${r ? `<div class="fill${over?" over":""}" style="width:${w}%"></div><div class="tick" style="left:50%"></div>${ul && ul <= sc ? `<div class="ul" style="left:${ul/sc*100}%"></div>` : ""}` : `<div class="fill" style="width:${w}%;opacity:.55"></div>`}</div>
+      ${srcTxt ? `<div class="nsrc${over?" w":""}">${srcTxt}</div>` : ""}${!r && adulto ? '<div class="nsrc">sem referência oficial</div>' : ""}</div>`;
+  }).join("") : (t.fosfo ? "" : '<div class="empty">Adicione produtos para ver a soma de nutrientes do dia.</div>');
+}
+
+function syncExcluir(){ const b = $("excluir"); b.hidden = !cur.id || !db || readOnly; b.textContent = "Excluir"; delete b.dataset.ok; b.style.color = ""; }
+function renderAll(){ syncExcluir(); renderSel(); renderHead(); renderTabs(); renderFase(); renderAgenda(); renderCusto(); renderBal(); renderCat(); renderStatus(); }
+function renderCalc(){ renderAgenda(); renderCusto(); renderBal(); renderStatus();
+  document.querySelectorAll(".it").forEach(el => { const i = +el.dataset.i; const it = cur.fases[faseIx].itens[i]; const p = prod(it?.pid); if (!p) return; const ud = unDia(it); const c = el.querySelector(".calc"); if (c) c.innerHTML = `= <b>${br(ud)} ${unLabel(p, ud)}/dia</b>${it.freq==="semanal"?" em média":""}${p.porcao>1?` · porção do rótulo: ${br(p.porcao)} ${unLabel(p,p.porcao)}`:""}`; }); }
+
+let statusMsg = "";
+function renderStatus(){
+  const parts = [];
+  if (!db && loaded) parts.push("Salvamento indisponível nesta visualização.");
+  else if (!loaded) parts.push("Carregando fórmulas salvas…");
+  if (readOnly) parts.push("Você pode consultar, mas não salvar.");
+  if (cur.modelo || cur.base && !cur.id) parts.push("Modelo da base: ao salvar vira uma fórmula sua.");
+  else if (dirty) parts.push("Alterações não salvas.");
+  if (statusMsg) parts.push(statusMsg);
+  $("status").textContent = parts.join(" ");
+  $("salvar").disabled = !db || readOnly || saving;
+}
+function mark(){ dirty = true; statusMsg = ""; }
+
+function abrir(id){
+  if (id === "__novo") return;
+  const m = MODELOS.find(x => x.id === id);
+  if (m) { cur = clone(m); delete cur.modelo; cur.id = null; cur.base = m.id; }
+  else { const f = formulas.find(x => x.id === id); if (!f) return; cur = clone(f); cur.base = null; }
+  faseIx = 0; dirty = false; statusMsg = ""; renderAll();
+}
+
+function novo(){ cur = {id:null, base:null, nome:"Nova fórmula", objetivo:"", publico:"adulto", autor:cur.autor||"", notas:"", fases:[{nome:"Fase 1", dias:30, itens:[]}]}; faseIx = 0; dirty = false; statusMsg = ""; renderAll(); $("fnome").select(); }
+
+async function salvar(){
+  if (!db || readOnly || saving) return;
+  saving = true; renderStatus();
+  const body = {nome:cur.nome||"Sem nome", objetivo:cur.objetivo||"", publico:cur.publico||"adulto", autor:cur.autor||"", notas:cur.notas||"", fases:cur.fases, atualizado_em:new Date().toISOString()};
+  try {
+    if (!cur.id) { cur.id = uid(); body.criado_em = body.atualizado_em; } else body.criado_em = cur.criado_em || body.atualizado_em;
+    cur.criado_em = body.criado_em; cur.base = null;
+    await db.collection("formulas").doc(cur.id).set(body);
+    dirty = false; statusMsg = "Salvo às " + new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + ".";
+  } catch (e) {
+    if (e && e.code === "invalid_argument") { readOnly = true; statusMsg = "Sem permissão para salvar."; }
+    else if (e && e.code === "quota_exceeded") statusMsg = "Limite de armazenamento atingido. Exclua fórmulas antigas.";
+    else statusMsg = "Não foi possível salvar agora. Tente de novo.";
+  }
+  saving = false; renderSel(); renderStatus();
+}
+
+async function excluir(){
+  if (!db || !cur.id || readOnly) return;
+  try { await db.collection("formulas").doc(cur.id).delete(); statusMsg = "Fórmula excluída."; abrir("m-imf"); }
+  catch (e) { statusMsg = "Não foi possível excluir."; renderStatus(); }
+}
+
+function texto(){
+  const L = [];
+  L.push(cur.nome || "Fórmula"); if (cur.objetivo) L.push("Objetivo: " + cur.objetivo);
+  if (cur.autor) L.push("Por: " + cur.autor);
+  cur.fases.forEach(f => {
+    L.push(""); L.push(`${f.nome} (${f.dias} dias)`);
+    f.itens.forEach(it => { const p = prod(it.pid); if (!p) return; const hs = (it.horarios||[]).map(h => HOR.find(x => x[0]===h)[1].toLowerCase()).join(", ");
+      L.push(`- ${p.nome}: ${br(it.qtd)} ${unLabel(p, +it.qtd)} ${it.tomadas}x ${it.freq==="semanal" ? "ao dia, " + it.vezes + " dia(s) por semana" : "ao dia"}${hs ? " (" + hs + ")" : ""}${it.obs ? ". " + it.obs : ""}`); });
+  });
+  if (cur.notas) { L.push(""); L.push(cur.notas); }
+  return L.join("\n");
+}
+
+function verProduto(id, editar){
+  const p = prod(id); if (!p) return;
+  const d = $("dlg");
+  const tbl = p.nut.length ? `<div class="scroll"><table><thead><tr><th>Componente</th><th class="n" style="text-align:right">Porção (${br(p.porcao)} ${unLabel(p,p.porcao)})</th><th class="n" style="text-align:right">Por ${p.un === "g" ? "g" : p.un}</th><th class="n" style="text-align:right">% ref. adulto</th></tr></thead><tbody>${p.nut.map(n => { const m = NUT[n.k] || {n:n.k,u:""}; return `<tr><td>${esc(m.n)}</td><td class="n">${br(n.q)} ${m.u}${m.ui?` <span class="muted">(${br(n.q*m.ui,0)} UI)</span>`:""}</td><td class="n">${br(n.q/p.porcao)} ${m.u}</td><td class="n">${m.r ? br(n.q/m.r*100,0)+"%" : "–"}</td></tr>`; }).join("")}</tbody></table></div>` : '<p class="muted">Sem composição quantitativa cadastrada.</p>';
+  const ed = editar ? `<div style="display:grid;gap:8px"><label class="f">Porção do rótulo (${esc(unLabel(p,2))})<input id="edpor" type="number" min="0.1" step="0.1" value="${p.porcao}" style="width:120px"></label>
+     <div class="muted">Quantidades por porção</div><div id="edn" style="display:grid;gap:6px">${p.nut.map(n => edRow(n.k, n.q)).join("")}</div>
+     <button class="ghost" id="ednadd" style="justify-self:start">+ componente</button>
+     <label class="f">Ingredientes<textarea id="eding">${esc(p.ing)}</textarea></label>
+     <label class="f">Modo de uso<textarea id="eduso">${esc(p.uso)}</textarea></label>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="edsalvar">Salvar composição</button><button id="edcancel">Cancelar</button>${p.editado ? '<button class="ghost" id="edreset">Voltar ao original</button>' : ""}</div></div>` : "";
+  d.innerHTML = `<div class="dh"><div><h3>${esc(p.nome)}</h3><div class="muted">${esc(p.linha)} · ${esc(p.publico)} · ${p.frascos.map(f => esc(f.nome) + " " + brl(f.preco)).join(" · ")}</div></div><button class="ghost" id="dlgx" aria-label="Fechar">✕</button></div>
+    <div class="db">${editar ? ed : `${tbl}
+      <div><b>Ingredientes</b><div>${esc(p.ing)}</div></div>
+      <div><b>Uso indicado</b><div>${esc(p.uso)}</div></div>
+      ${(p.notas||[]).map(n => `<div class="note">${esc(n)}</div>`).join("")}
+      ${p.editado ? `<div class="muted">Composição ajustada no formulador${p.editado.editado_por ? " por " + esc(p.editado.editado_por) : ""} em ${new Date(p.editado.editado_em).toLocaleDateString("pt-BR")}.</div>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" data-add="${p.id}" data-close="1">Adicionar à fase</button>${db && !readOnly ? '<button id="ededit">Editar composição</button>' : ""}</div>`}</div>`;
+  d.dataset.pid = id;
+  if (!d.open) d.showModal();
+}
+function edRow(k, q){ return `<div class="edrow"><select aria-label="Componente">${ORDEM.filter(x => x !== "epadha").map(x => `<option value="${x}" ${x===k?"selected":""}>${esc(NUT[x].n)} (${NUT[x].u})</option>`).join("")}</select><input type="number" step="any" min="0" value="${q}" aria-label="Quantidade"><button class="ghost" data-edrm="1" aria-label="Remover">✕</button></div>`; }
+
+async function salvarComp(){
+  const pid = $("dlg").dataset.pid;
+  const nut = [...document.querySelectorAll("#edn .edrow")].map(r => ({k:r.querySelector("select").value, q:Number(r.querySelector("input").value)})).filter(n => n.q > 0);
+  const body = {porcao:Number($("edpor").value)||1, nut, ing:$("eding").value, uso:$("eduso").value, editado_em:new Date().toISOString(), editado_por:cur.autor||""};
+  try { await db.collection("composicoes").doc(pid).set(body); overrides[pid] = body; verProduto(pid); renderAll(); }
+  catch (e) { if (e && e.code === "invalid_argument") readOnly = true; alertDlg("Não foi possível salvar a composição."); }
+}
+function alertDlg(m){ const d = $("dlg"); d.querySelector(".db")?.insertAdjacentHTML("afterbegin", `<div class="note">${esc(m)}</div>`); }
+
+function addItem(pid){
+  const p = prod(pid); if (!p) return;
+  const f = cur.fases[faseIx];
+  const def = {"imunofosfo":[1,3,["manha","tarde","noite"]],"imunofosfo-liquid":[20,3,["manha","almoco","noite"]],"imunofosfo-kids":[10,2,["manha","noite"]],"d3-50000":[1,1,["almoco"]]}[pid];
+  const it = def ? item(pid, def[0], def[1], def[2]) : item(pid, p.un === "g" ? p.porcao : p.porcao, 1, ["almoco"]);
+  if (pid === "d3-50000") { it.freq = "semanal"; it.vezes = 1; }
+  f.itens.push(it); mark(); renderFase(); renderCalc(); renderStatus();
+  statusMsg = p.nome + " adicionado à fase " + (f.nome || ""); renderStatus();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { filtro = b.dataset.l; renderCat(); return; }
+  if (b.dataset.add) { addItem(b.dataset.add); if (b.dataset.close) $("dlg").close(); return; }
+  if (b.dataset.ver) { verProduto(b.dataset.ver); return; }
+  if (b.dataset.rm) { cur.fases[faseIx].itens.splice(+b.dataset.rm, 1); mark(); renderFase(); renderCalc(); return; }
+  if (b.dataset.hor) { const [i,k] = b.dataset.hor.split(":"); const it = cur.fases[faseIx].itens[+i]; const s = new Set(it.horarios||[]); s.has(k) ? s.delete(k) : s.add(k); it.horarios = HOR.map(h => h[0]).filter(h => s.has(h)); b.setAttribute("aria-pressed", s.has(k)); mark(); renderCalc(); return; }
+  if (b.dataset.fase) { faseIx = +b.dataset.fase; renderTabs(); renderFase(); renderCalc(); return; }
+  if (b.dataset.edrm) { b.closest(".edrow").remove(); return; }
+  switch (b.id) {
+    case "addfase": cur.fases.push({nome:"Fase " + (cur.fases.length+1), dias:30, itens:clone(cur.fases[faseIx].itens)}); faseIx = cur.fases.length-1; mark(); renderTabs(); renderFase(); renderCalc(); break;
+    case "rmfase": if (b.dataset.ok) { cur.fases.splice(faseIx,1); faseIx = Math.max(0, faseIx-1); mark(); renderTabs(); renderFase(); renderCalc(); } else { b.dataset.ok = 1; b.textContent = "Confirmar exclusão da fase"; b.style.color = "var(--warn)"; } break;
+    case "novo": novo(); break;
+    case "dup": cur = clone(cur); cur.id = null; cur.base = null; cur.nome = (cur.nome || "Fórmula") + " (cópia)"; delete cur.criado_em; dirty = true; statusMsg = "Cópia criada, ainda não salva."; renderAll(); break;
+    case "salvar": salvar(); break;
+    case "copiar": { const t = texto(); try { navigator.clipboard.writeText(t).then(() => { statusMsg = "Texto copiado."; renderStatus(); }, () => mostrarTexto(t)); } catch (err) { mostrarTexto(t); } break; }
+    case "dlgx": case "edcancel": if (b.id === "edcancel") verProduto($("dlg").dataset.pid); else $("dlg").close(); break;
+    case "ededit": verProduto($("dlg").dataset.pid, true); break;
+    case "ednadd": $("edn").insertAdjacentHTML("beforeend", edRow("vitC", 0)); break;
+    case "edsalvar": salvarComp(); break;
+    case "edreset": { const pid = $("dlg").dataset.pid; db.collection("composicoes").doc(pid).delete().then(() => { delete overrides[pid]; verProduto(pid); renderAll(); }, () => alertDlg("Não foi possível restaurar.")); break; }
+    case "excluir": if (b.dataset.ok) excluir(); else { b.dataset.ok = 1; b.textContent = "Confirmar exclusão"; b.style.color = "var(--warn)"; } break;
+  }
+});
+function mostrarTexto(t){ const d = $("dlg"); d.innerHTML = `<div class="dh"><h3>Texto da fórmula</h3><button class="ghost" id="dlgx" aria-label="Fechar">✕</button></div><div class="db"><textarea style="min-height:260px" readonly>${esc(t)}</textarea><p class="muted">Selecione e copie.</p></div>`; if (!d.open) d.showModal(); d.querySelector("textarea").select(); }
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "busca") { busca = el.value; renderCat(); return; }
+  const map = {fnome:"nome", fobj:"objetivo", faut:"autor", fnotas:"notas"};
+  if (map[el.id]) { cur[map[el.id]] = el.value; mark(); renderStatus(); return; }
+  if (el.id === "pnome") { cur.fases[faseIx].nome = el.value; mark(); const t = document.querySelector(`.tab[data-fase="${faseIx}"]`); if (t) t.textContent = (el.value || "Fase") + " · " + br(cur.fases[faseIx].dias,0) + " d"; renderAgenda(); renderBal(); renderStatus(); return; }
+  if (el.id === "pdias") { cur.fases[faseIx].dias = Math.max(0, Number(el.value)||0); mark(); const t = document.querySelector(`.tab[data-fase="${faseIx}"]`); if (t) t.textContent = (cur.fases[faseIx].nome || "Fase") + " · " + br(cur.fases[faseIx].dias,0) + " d"; renderCusto(); renderStatus(); return; }
+  if (el.dataset.k && el.dataset.i != null && el.tagName === "INPUT") { const it = cur.fases[faseIx].itens[+el.dataset.i]; it[el.dataset.k] = el.type === "number" ? Number(el.value) : el.value; mark(); if (el.dataset.k !== "obs") renderCalc(); else renderStatus(); }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "sel") { abrir(el.value); return; }
+  if (el.id === "fpub") { cur.publico = el.value; mark(); renderFase(); renderCalc(); return; }
+  if (el.dataset.k && el.tagName === "SELECT") { const it = cur.fases[faseIx].itens[+el.dataset.i]; it[el.dataset.k] = el.dataset.k === "frasco" ? Number(el.value) : el.value; if (el.dataset.k === "freq" && el.value === "semanal" && !it.vezes) it.vezes = 1; mark(); renderFase(); renderCalc(); }
+});
+
+renderAll();
+
+(async () => {
+  const timer = setTimeout(() => { if (!loaded) { loaded = true; statusMsg = "As fórmulas salvas ainda não carregaram."; renderStatus(); } }, 10000);
+  try { db = window.claude?.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); loaded = true; renderStatus(); syncExcluir(); return; }
+  db.collection("composicoes").onSnapshot(s => { const o = {}; s.docs.forEach(d => o[d.id] = clone(d.data())); overrides = o; renderCat(); renderCalc(); }, () => {});
+  db.collection("formulas").onSnapshot(s => {
+    formulas = s.docs.map(d => Object.assign({id:d.id}, clone(d.data()))).sort((a,b) => String(b.atualizado_em||"").localeCompare(String(a.atualizado_em||"")));
+    if (!s.metadata.fromCache) { clearTimeout(timer); loaded = true; }
+    renderSel(); renderStatus(); syncExcluir();
+  }, e => { clearTimeout(timer); loaded = true; statusMsg = "Não foi possível ler as fórmulas salvas."; renderStatus(); });
+})();
+}
+</script>
