@@ -19,4 +19,12 @@ Novo nó **Preparar previa** (`nodes/preparar-previa.js`), entre o Webhook e o H
 
 Testado: produto (Life Hair), checkout ImunoFosfo 90 e checkout Vegano: WhatsApp recebe a prévia certa e a pessoa
 continua indo direto (302) para o destino. O link `4EJmkwW` foi corrigido à mão pela ação `og`.
-Links criados antes de 11/12 continuam sem prévia própria.
+Links criados antes de 11/12: ver abaixo.
+
+## Prévia nos links do último mês (11/12/2026)
+
+Pedido do Jaderson. Dos 947 links ativos (não arquivados) criados nos 30 dias anteriores sem `og_image`, 722 ganharam
+a prévia da página de destino, lida com a mesma lógica do nó (270 destinos diferentes; 268 com prévia). Os 13 que
+apontavam para `americanutrition.com` sem www passaram a apontar para o www. Checkout só com o Vegano recebeu a arte
+vegana. Ficaram sem prévia 223 links de PDF/boleto (webhook do n8n, sem página) e 2 do americanutrition.us, que não
+tem `og:image`. Conferido em amostra: WhatsApp recebe a prévia e a pessoa continua indo direto (302) para o destino.
