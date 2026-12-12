@@ -24,7 +24,9 @@ const ROTAS = {
   consultar_estrelas: 'serena-estrelas',
   resgatar_estrelas: 'serena-resgatar-estrelas',
   // 30/11/2026: pedido simples do cliente vira nota no pedido, sem passar para a equipe ([Serena Tool] Anotar Pedido)
-  anotar_pedido: 'serena-anotar-pedido'
+  anotar_pedido: 'serena-anotar-pedido',
+  // 12/12/2026: data combinada com o cliente vira retorno agendado ([Serena Tool] Agendar Retorno, XMRwzcay456cJS6Q)
+  agendar_retorno: 'serena-agendar-retorno'
 };
 
 const acao = (body.acao || '').toString().trim().toLowerCase();

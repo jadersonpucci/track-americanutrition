@@ -1,4 +1,26 @@
 // Workflow "[Serena] Claude Passthrough" (pFGLkmnCizme9s7u), no "Preparar Req". POST /webhook/claude-call.
+// 26/11/2026: este webhook nao tinha senha e qualquer um que soubesse o endereco podia gastar o credito da
+// Anthropic. Agora so aceita chamada do proprio servidor do n8n: pela Cloudflare (x-real-ip de um IP da Cloudflare
+// e cf-connecting-ip = IP do servidor) ou pela rede interna. Recusa avisa no Telegram (serena-alerta, 1x a cada 30 min).
+const SERVIDOR = ['31.97.99.177'];
+const h = $input.first().json.headers || {};
+const ip4 = s => { const m = String(s || '').match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/); return m ? ((+m[1] << 24) >>> 0) + (+m[2] << 16) + (+m[3] << 8) + (+m[4]) : null; };
+const naFaixa = (ip, cidr) => { const [base, bits] = cidr.split('/'); const a = ip4(ip), b = ip4(base); if (a === null) return false; const mask = bits === '0' ? 0 : (0xFFFFFFFF << (32 - +bits)) >>> 0; return ((a & mask) >>> 0) === ((b & mask) >>> 0); };
+const CF4 = ['173.245.48.0/20','103.21.244.0/22','103.22.200.0/22','103.31.4.0/22','141.101.64.0/18','108.162.192.0/18','190.93.240.0/20','188.114.96.0/20','197.234.240.0/22','198.41.128.0/17','162.158.0.0/15','104.16.0.0/13','104.24.0.0/14','172.64.0.0/13','131.0.72.0/22'];
+const CF6 = ['2400:cb00:','2606:4700:','2803:f800:','2405:b500:','2405:8100:','2a06:98c','2c0f:f248:'];
+const PRIV4 = ['127.0.0.0/8','10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'];
+const real = String(h['x-real-ip'] || '').trim();
+const ehCF = CF4.some(c => naFaixa(real, c)) || CF6.some(p => real.toLowerCase().indexOf(p) === 0);
+const ehInterno = PRIV4.some(c => naFaixa(real, c)) || real === '::1';
+const origem = String(h['cf-connecting-ip'] || '').trim();
+const liberado = (ehCF && SERVIDOR.indexOf(origem) >= 0) || (!h['cf-connecting-ip'] && ehInterno);
+if (!liberado) {
+  try {
+    await this.helpers.httpRequest({ method: 'POST', url: 'https://n8n.americanutrition.com/webhook/serena-alerta', json: true, timeout: 8000,
+      body: { chave: 'claude-call-recusado', minutos: 30, texto: '⚠️ claude-call recusou uma chamada de fora do servidor (origem ' + (origem || real || '?') + '). Se for um sistema nosso, liberar o IP no no Preparar Req do [Serena] Claude Passthrough.' } });
+  } catch (e) {}
+  throw new Error('origem nao autorizada');
+}
 const b = $input.first().json.body || $input.first().json;
 if (!b.model || !Array.isArray(b.messages)) { throw new Error('model e messages sao obrigatorios'); }
 // 26/11/2026: chamadas da Serena sem ferramentas (modo proativo do Core: carrinho, retomada, lembretes) chegavam sem
@@ -24,6 +46,12 @@ if (Array.isArray(b.tools)) {
     if (Array.isArray(en) && en.indexOf('anotar_pedido') < 0 && en.indexOf('escalar_humano') >= 0) {
       en.push('anotar_pedido');
       c.description = String(c.description || '') + ' Pedido simples do cliente sobre um pedido que ainda nao saiu (avisar por WhatsApp antes da entrega, ligar antes, deixar na portaria ou com vizinho, ponto de referencia, horario): use anotar_pedido com dados {"numero_pedido":"AN-xxxxx","observacao":"texto curto"}; fica na nota do pedido e a equipe e avisada, sem encaminhar.';
+    }
+    // 12/12/2026: acao nova agendar_retorno ([Serena Tool] Agendar Retorno, XMRwzcay456cJS6Q, via ROUTER). Data combinada
+    // com o cliente vira agendamento em serena_retornos e o "[Serena] Retornos agendados" manda a mensagem no dia.
+    if (Array.isArray(en) && en.indexOf('agendar_retorno') < 0 && en.indexOf('escalar_humano') >= 0) {
+      en.push('agendar_retorno');
+      c.description = String(c.description || '') + ' Quando combinar com o cliente de retomar a conversa numa data (ele compra quando receber, vai falar com o medico ou a familia, ou pediu para voce chamar depois), use agendar_retorno com dados {"telefone":"numero da linha Telefone do cliente","quando":"AAAA-MM-DD ou AAAA-MM-DD HH:MM","motivo":"o que foi combinado, em uma frase"}; no dia voce manda a mensagem. So diga que vai chamar depois que a ferramenta confirmar.';
     }
     return c;
   });
