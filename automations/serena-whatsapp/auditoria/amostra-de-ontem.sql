@@ -3,12 +3,15 @@
 -- prioriza conversa com handoff no dia, assunto sensivel (reembolso, cancelamento, Procon...) e resposta marcada pela
 -- regra "revisar:sem_consulta"; o resto e sorteado ate auditoria_pct % das conversas do dia (minimo auditoria_amostra,
 -- maximo auditoria_max).
+-- 12/12/2026: cfg.regras traz o system_prompt da Serena (com os adendos) para o auditor julgar pelas regras vigentes,
+-- nao so pela base_treinamento (que nao tem os adendos e gerava falso positivo).
 with cfg as (select coalesce((select valor from serena_config where chave = 'auditoria_ativa'), 'on') as ativa,
   coalesce((select valor from serena_config where chave = 'auditoria_amostra'), '15')::int as amostra,
   coalesce((select valor from serena_config where chave = 'auditoria_pct'), '10')::int as pct,
   coalesce((select valor from serena_config where chave = 'auditoria_max'), '40')::int as maximo,
   coalesce((select valor from serena_config where chave = 'auditoria_nota_alerta'), '6')::int as nota_alerta,
   coalesce((select valor from serena_config where chave = 'base_treinamento'), '') as base,
+  coalesce((select valor from serena_config where chave = 'system_prompt'), '') as regras,
   coalesce((select valor from serena_config where chave = 'modelo'), 'claude-sonnet-5') as modelo),
 dia as (select (now() at time zone 'America/Sao_Paulo')::date - 1 as d, ((now() at time zone 'America/Sao_Paulo')::date - 1)::timestamp at time zone 'America/Sao_Paulo' as ini, ((now() at time zone 'America/Sao_Paulo')::date)::timestamp at time zone 'America/Sao_Paulo' as fim),
 cand as (select m.contato_id,
