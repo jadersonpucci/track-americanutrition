@@ -225,3 +225,25 @@ Regra do Jaderson: previsão de entrega conta só dia útil; sábado, domingo e 
   `dias_uteis_para_previsao`.
 - Conferido depois de publicar: previsões no ar caindo só em dia útil; AP706147431BR com previsão 19/11 → "faltam 8
   dias úteis" em 09/11.
+
+## J&T emitida pela Frenet aparecia como Correios (12/12/2026)
+
+**O problema.** Caso Veronica, AN-16377: a etiqueta J&T (código `888…`) foi emitida pela Frenet, então não existe na
+conta do Envia. O motor do rastreio (`Pobps91zvSWe9wCA`) não achava nada no Envia, caía no Correios (PacoteVício) e
+mostrava "Correios / Em processamento", sem nenhum evento. O Rastreio Proativo avisava a cliente todo dia que o pedido
+estava parado, a Serena disse que ele "nunca teve movimentação" e o caso foi para a equipe como urgente. Na verdade,
+o pacote foi **entregue em 10/11 às 12h52 em Guarabira/PB**, assinado por terceiro (a Shopify já marcava entregue).
+
+**A correção.**
+- Novo `[Rastreio] Frenet tracking J&T` (`yoEQUXngmkUyUZ09`, `frenet-tracking-jt.workflow.js`):
+  `POST /webhook/rastreio/frenet-jt` `{ codigo }` com o header `x-an-interno` (valor só no n8n; no repositório aparece
+  como `<X_AN_INTERNO>`). Consulta `api.frenet.com.br/tracking/trackinginfo` com a credencial **Frenet API** do n8n.
+  Só aceita código `888` + 12 dígitos; sem o header responde 403.
+- No v3: nó `J&T da Frenet?` (código 888 e Envia sem eventos) → `Frenet - Tracking J&T` (chama o webhook acima) →
+  `Normalizar Resposta`. Os outros códigos seguem direto, como antes.
+- `Normalizar Resposta` ([`nodes/normalizar-resposta.js`](nodes/normalizar-resposta.js)): quando o Envia não traz
+  eventos e a Frenet traz, monta os eventos no formato da J&T (o texto da Frenet é o mesmo da J&T no Envia, com as
+  bases entre colchetes) e passa pelo normalizador J&T de sempre (origem mascarada, sem nome de entregador). Signatário
+  `[outros]` vira "Recebido por outra pessoa no endereço".
+- Testado: J&T da Frenet (agora "J&T Express / Pacote entregue", 11 eventos); Correios e J&T do Envia saem iguais ao
+  código antigo (comparação local dos 3 casos e execução no n8n).
