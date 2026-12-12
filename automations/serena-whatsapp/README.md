@@ -3523,3 +3523,34 @@ porque o `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) só aceitava CPF.
   (versão b0580b02) e conferido byte a byte com o repo.
 - Adendo aprovado pelo Jaderson (08/12, "Boleto com CNPJ pelo gerar_boleto"): cliente com CNPJ que quer boleto recebe o boleto
   pelo gerar_boleto com `cnpj` e `ie` (sem IE = isento, sem perguntar); cartão ou Pix no CNPJ continua pelo link do checkout.
+
+## Serena vendedora, fases 1 e 2 (12/12/2026)
+
+Pedido do Jaderson: fazer a Serena vender mais, sem perder a linha de compliance (sem promessa de cura, sem urgência ou
+desconto inventado, sem pressão em quem está doente). Estudo de set-nov/2026 (3 análises): R$ 108,6 mil/mês atribuídos à
+Serena; conversa com link de pagamento converte 53%, sem link 10,6%; só 2% das primeiras respostas de preço levavam o
+link; 22% das promessas de retorno foram cumpridas e 12% das datas ditas pelo cliente viraram contato; 66% dos
+encaminhamentos ficaram sem resposta humana. **Base para comparar:** esses números e o relatório semanal (segunda 8h41).
+
+| Fase | O que mudou | Onde |
+|---|---|---|
+| 1a | Adendo "Conduzir a venda até o fechamento": preço + 3x + link na mesma mensagem, fechar com "cartão pelo link ou PIX aqui?", dados do PIX numa mensagem só (cadastro mascarado), "tá caro" → custo por dia antes do cupom, "vou pensar" → diagnóstico e retorno agendado, recomendar 1 opção, sem estoque → equivalente, urgência só real, nunca dizer que registrou sem ferramenta | `system_prompt` (cópia em `nodes/serena-config-adendos-prompt.md`); backup do anterior em `serena_config.system_prompt_bak_20261212` |
+| 1b | Reposição religada (`reposicao_ativa = on`, 11/12 21h46) | `nWHsrcGNkuBDgYA2` |
+| 1c | Lembrete de pagamento cita o produto (e o valor exato no PIX) | `lembrete-pagamento.workflow.js` (`WRSLtOLFFYsxB3Vy`) |
+| 2a | Ação `agendar_retorno`: data combinada vira `serena_retornos`; o "[Serena] Retornos agendados" manda a mensagem no dia pelo Core proativo | `agendar-retorno.workflow.js` (`XMRwzcay456cJS6Q`), `retornos-agendados.workflow.js` (`yzUakru9R27DRxTC`), ROUTER e passthrough |
+| 2b | Aviso de prioridade "Venda parada esperando a equipe" (handoff aberto há 30+ min, sem resposta humana, com PIX ou link de R$ 300+) | `venda-parada-handoff.workflow.js` (`umhSisJ659vFrnIx`), tabela `serena_alerta_venda` |
+| 2c | Auditoria diária passa a julgar pelo `system_prompt` com os adendos (antes só pela base: falso positivo em protocolo, Compra Programada, link de depoimentos, sugerir o médico) | `auditoria/` (`1oB1bJlRNnuIR97Z`) |
+
+Kill switches (`serena_config`): `retorno_ativo`, `handoff_venda_alerta` (`handoff_venda_min` 300, `handoff_venda_espera_min` 30),
+`lembrete_pagamento`, `reposicao_ativa`. Para voltar o prompt: copiar `system_prompt_bak_20261212` para `system_prompt`.
+
+Testes (sandbox, números `+5500000000x`, apagados depois): preço do 90 → link + "cartão ou PIX"; "achei caro" → R$ 10,90/dia
+e 3x de R$ 109; "vou pensar" → pergunta o que falta; quimioterapia → recomenda avisar o médico e oferece rótulo e laudo;
+"me avisa quando o Healing chegar" → sem encaminhar (o "Avise-me" registra sozinho); "compro dia 20 quando cair o
+salário" → `agendar_retorno` para 20/12 e só então "vou te chamar no dia 20"; envio do retorno com todos os desvios
+(comprou, opt-out, equipe, cliente voltou, pausa). Auditor novo rodado em 15 conversas de 10/12: média 7,3, sem os falsos
+positivos, e pegou erros reais (dizer que avisou a equipe sem registrar, inventar conversa anterior, mostrar CPF e
+endereço completos para número novo, consultar status sem ferramenta).
+
+Achado para o Core (não mexido): a trava de link repetido tira **todas** as linhas com a URL quando ela aparece duas
+vezes na mesma resposta, e deixa "Acompanhe em tempo real:" sem o link (caso de 10/12 no rastreio).
