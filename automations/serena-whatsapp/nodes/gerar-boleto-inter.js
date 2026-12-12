@@ -61,7 +61,8 @@ const body = {
   payment_method: 'boleto',
   order_ref: orderRef,
   customer: { name: cli.nome, email: cli.email, document: cli.cpf, ddd: cli.ddd, phone: cli.numero_telefone },
-  shipping: { street: en.rua, number: en.numero, complement: en.complemento || '', neighborhood: en.bairro, city: en.cidade, state: en.estado, zip: en.cep },
+  // 08/12/2026: com CNPJ vai a IE (numero ou ISENTO), no mesmo campo do checkout do site; o pedido e a NF-e saem com ela.
+  shipping: Object.assign({ street: en.rua, number: en.numero, complement: en.complemento || '', neighborhood: en.bairro, city: en.cidade, state: en.estado, zip: en.cep }, en.ie ? { ie: en.ie } : {}),
   items: items,
   freight: { price_cents: Math.round(freteValor * 100), label: fr.titulo || (freteGratis ? 'Frete grátis' : 'Frete') },
   shopify_items: shopifyItems,

@@ -11,6 +11,12 @@ const RODAPE = '_Se preferir não receber mensagens por aqui, é só responder S
 const item = $input.first();
 const b = (item.json && item.json.body) || item.json || {};
 const number = String(b.number || b.telefone || '');
+// 11/12/2026: nota interna da Serena para a equipe (ex.: "[NAO ENVIAR AO CLIENTE: nota para a equipe]") nunca sai
+// para o cliente, venha de qual fluxo vier: responde { ok: false, erro: 'nota_interna' } sem enviar.
+const txt0 = typeof b.text === 'string' ? b.text : (typeof b.audio_texto === 'string' ? b.audio_texto : '');
+if (/^\s*\[[^\]]*(enviar|envio|equipe|intern)/i.test(txt0) || /n[aã]o\s+(enviar|mandar)\s+(ao|para o|pro)\s+cliente/i.test(txt0)) {
+  return [{ json: { _pular: true, ok: false, tipo: 'texto', modelo: null, message_id: null, erro: 'nota_interna' } }];
+}
 let r = null;
 try {
   const x = await this.helpers.httpRequest({ method: 'POST', url: 'https://n8n.americanutrition.com/webhook/wpp-vaga', json: true, timeout: 40000, body: { number } });

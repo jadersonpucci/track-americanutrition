@@ -107,7 +107,9 @@ A thread agora separa as mensagens por dia e mostra o canal de cada uma.
 ## Contexto e pedidos pelo telefone (Core)
 
 O `[Serena] Core` carrega as últimas 20 mensagens do contato (qualquer canal, qualquer data) mais os fatos de
-`serena_fatos`. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
+`serena_fatos`. **04/12/2026:** passa a carregar todas as mensagens das últimas 36 h, com mínimo de 20 e teto de 60, e
+sem os "Só um instante…" (`autor = 'ack'`). Caso real: a cliente mandou nome, endereço, bairro e e-mail às 11h31 e
+o CPF/CEP às 23h27; com só 20 mensagens os dados da manhã tinham saído do contexto e a Serena pediu tudo de novo. O prompt passou a incluir o telefone do canal e a regra: em pergunta sobre pedido, último pedido,
 entrega ou rastreio, chamar `buscar_pedido_telefone` com o número do WhatsApp sem pedir nada ao cliente e, se
 for o caso, `consultar_status_pedido` com o rastreio do pedido mais recente.
 
@@ -511,6 +513,10 @@ formata). Fonte: `meta-instagram-messenger.workflow.js`. O texto abaixo é o des
 ## 15. Rastreio proativo (`[Serena] Rastreio Proativo`, id OtzYsPkyTEIfPG4P, cron 6h)
 - Pedidos com aviso "enviado" e sem aviso "entregue" (45 dias) são consultados no motor de rastreio (`/webhook/rastreio/buscar`). Sem movimentação há `rastreio_parado_dias` (3) e não entregue, entre 8h e 20h BRT: o Core proativo (`tipo_proativo=rastreio_parado`) avisa o cliente antes dele perguntar (com o link track.americanutrition.com), grava nota "rastreio parado" e etiqueta `rastreio-parado` no contato e a equipe recebe a lista no tópico 289. Máximo 2 avisos por código, 4 dias entre eles.
 - Entregues, cancelados, devolvidos e extraviados são fechados (`serena_rastreio_alertas.entregue=true`). Teste a seco (config off): 25 códigos, datas lidas corretamente, 24 já entregues. Inbox: Mais > Rastreios parados.
+- 11/12/2026 (caso Angela, AN-16325): de 08/12 a 11/12 o "Gravar Estado" falhou em toda rodada (`ON CONFLICT DO UPDATE command cannot affect row a second time`) porque o mesmo código de rastreio estava em dois pedidos (AE103868623BR, AN-16404 e AN-16405). Sem estado salvo, o limite de 2 avisos nunca contou e 3 clientes receberam aviso a cada 6h (Angela 7, Dayane 6, Veronica 6). Pior: a Serena viu que o pedido da Angela já tinha sido entregue por outro código e respondeu com nota para a equipe ("[NÃO ENVIAR AO CLIENTE: nota para a equipe]…"), e o fluxo mandou a nota para a cliente 3 vezes. Correções:
+  - "Gravar Estado" deduplica por código (`distinct on`) e fecha o acompanhamento (`entregue=true`, status "Serena nao avisou (nota interna para a equipe)") quando a última resposta proativa de rastreio da Serena nas 3h anteriores foi uma nota interna.
+  - Trava central no envio (`nodes/envio-limite-proativo.js`, workflow EhmndFruX6hOIRDN): texto que começa com `[...]` contendo enviar/envio/equipe/interna, ou que diz "não enviar ao cliente", não sai por nenhum fluxo; o webhook responde `{ ok:false, erro:'nota_interna' }`.
+  - Pendente: o nó "Consultar Rastreio e Avisar" tem o token do bot do Telegram embutido; reescrevê-lo pelo MCP exigiria copiar o token, por isso a deduplicação e a trava ficaram nas camadas acima. Mover o token para uma credencial do n8n libera mexer nesse nó.
 
 ## 16. Troca e devolução guiada (`[Serena Tool] Troca e Devolucao`, id VujldCtkPDLPLxzL)
 - Nova ação `registrar_troca` na ferramenta do Core. O cabeçalho instrui a Serena a coletar, uma pergunta por vez: pedido (busca pelo telefone se não souber), produto e quantidade, motivo detalhado e foto se houver dano (a descrição da imagem que a Entrada já gera). Com tudo em mãos chama `POST /webhook/serena-troca`, que grava `serena_trocas`, abre atribuição `troca`, etiqueta `troca` e avisa Telegram (tópico 94) + push; devolve o protocolo `#id`. Caso igual nas últimas 48h é reaproveitado.
@@ -3218,3 +3224,333 @@ esperando.
 **Fica de fora:** a devolução automática do `[Serena] Fila Humana Parada` só cobre WhatsApp (envia pelo
 `serena-samuel-enviar`). No Telegram, o encaminhamento parado agora aparece no alerta do tópico 289, mas
 não volta sozinho para a Serena.
+
+### Mensagens automáticas da Serena passam a ler o cache (26/11/2026)
+
+Na noite de 25/11, às 22h52, o crédito da API acabou e a Serena parou de responder. O robô `Reprocessar sem
+resposta` voltou a atender sozinho quando o crédito foi recarregado. Olhando o consumo:
+
+- **Conversa normal:** cada chamada manda cerca de 178 mil tokens de base, entre a base de treinamento e os
+  adendos. Com o cache de 1 hora, esse trecho é lido do cache e a chamada sai por uns US$ 0,035.
+- **Mensagem automática:** o modo proativo do Core (carrinho, retomada, lembretes, follow-ups) chamava o modelo
+  **sem `tools`**. As ferramentas entram antes do `system` no prefixo do cache, então essas chamadas não
+  aproveitavam o cache da conversa e **regravavam os 177 mil tokens**, cerca de US$ 0,71 cada. Exemplo:
+  recuperação de carrinho das 22h50 de 25/11, com `cache_creation_input_tokens: 177290`.
+
+**Correção:** no passthrough (`nodes/passthrough-preparar-req.js`), uma chamada com a base da Serena e sem `tools`
+recebe as mesmas ferramentas da conversa, com `tool_choice: none`. Assim o modelo continua sem chamar
+ferramenta. Não mexi no Core, que tem a chave do Supabase no código.
+
+Teste com a base real: uma chamada no formato de conversa gravou o cache (estava frio depois da parada). A chamada
+seguinte, no formato proativo, leu tudo: `cache_read_input_tokens: 178036`, `cache_creation: 0`.
+
+Se o Core mudar a definição da ferramenta `consultar_sistema`, a cópia no passthrough precisa ser atualizada.
+Se não for, nada quebra: só volta o custo antigo. O modo `sugerir` do Inbox usa outra lista de ações e continua
+fora do cache.
+
+## Loop do "Reprocessar sem resposta" com número dos EUA (30/11/2026)
+
+O `[Serena WhatsApp] Reprocessar sem resposta` (`wXN30aD4YloMV2NN`, a cada 3 min) mandou 25 mensagens para um contato
+dos EUA (+1 407…) entre 16h48 e 17h57. A conversa era do Jaderson com ele (mensagens `humano`), a pausa de humano venceu
+às 16h46 e a última mensagem era do contato. O Core grava a resposta da Serena em OUTRO contato (o número de 11 dígitos
+começando com 1 vira `+55 14…`), então o contato original continuava "sem resposta" e era reprocessado a cada rodada.
+
+Correção na consulta `Quem ficou sem resposta`:
+- não reprocessa contato com mensagem `humano` nas últimas 12 h (a equipe está cuidando);
+- não reprocessa se já existe resposta (qualquer papel que não `cliente`) depois da última mensagem do cliente em
+  qualquer contato com os mesmos 10 últimos dígitos do telefone.
+Testado em simulação (0 alvos) e republicado.
+
+Pendente: o Core normaliza número dos EUA de 11 dígitos (1 + DDD americano) como brasileiro (`+55` + DDD 14…), e o
+histórico da conversa fica dividido em dois contatos.
+
+## Repasse para a equipe: 15 min e anotar no pedido (30/11/2026)
+
+Caso que originou: cliente pediu "avisar no WhatsApp antes da entrega". A Serena não tinha como anotar no pedido,
+encaminhou para a equipe às 17h31 e se calou por 12h (`wpp_pausa_handoff_min = 720`). Ninguém respondeu; ele mandou
+"será que caí no golpe" e "vou no Procon". A devolução da fila (`fila_devolver_horas = 2`) ainda não tinha chegado.
+
+Decisão do Jaderson (três pontos):
+
+| | O que ficou |
+| --- | --- |
+| 1. Avisar a equipe na hora com o resumo | Já existia: todo `escalar_humano` (e o repasse automático de cliente irritado) posta o card com resumo no tópico 94 (Escalonamento) no mesmo segundo. Nada mudou. |
+| 2. Ninguém respondeu em 15 min → a Serena volta | `serena_config.wpp_pausa_handoff_min = 15`. Depois da pausa, o `Reprocessar sem resposta` (3 min) responde o que ficou pendente, pedindo desculpa. Ele pulava todo contato com atribuição aberta; agora só pula se o repasse tiver menos de `wpp_pausa_handoff_min`, qualquer que seja o motivo (`handoff`, `irritado`, `troca`). Se alguém da equipe respondeu (mensagem `humano`), vale a pausa de humano (120 min) e o reprocessar não entra. As 5 pausas de 12h ativas foram encurtadas no mesmo momento. A devolução da fila (2h) continua como rede de segurança e fecha a atribuição. |
+| 3. Pedido simples ela mesma anota | Ação nova `anotar_pedido`. |
+
+### `anotar_pedido`
+
+- Workflow `[Serena Tool] Anotar Pedido` (`hjPWAwK7zSLUvvKn`, fonte `anotar-pedido.workflow.js`), `POST /webhook/serena-anotar-pedido`.
+  Acha o pedido pelo número (`AN-xxxxx`), recusa cancelado ou já enviado (a nota não chega mais na expedição),
+  acrescenta uma linha na nota do pedido (não apaga o que existe), põe a tag `OBS CLIENTE` e avisa no Telegram.
+- ROUTER (`vj60gYHM8PsEztEG`, nó `Preparar rota`): rota `anotar_pedido → serena-anotar-pedido`.
+- A ação entra no enum da ferramenta pelo passthrough (`pFGLkmnCizme9s7u`, `nodes/passthrough-preparar-req.js`), em toda chamada que
+  tem `consultar_sistema` com `escalar_humano`, sempre igual, para o cache continuar compartilhado entre conversa e proativo.
+  O Core não foi mexido (o laço dele manda qualquer ação desconhecida para o ROUTER).
+- Adendo *Pedido simples vira nota no pedido* no `system_prompt` (cópia em `nodes/serena-config-adendos-prompt.md`).
+
+Testes: webhook com pedido inexistente (recusa), sem observação (recusa), pedido antigo já entregue (recusa sem gravar);
+ROUTER com `anotar_pedido`; sandbox com "meu pedido é o AN-15000, pode pedir pra me avisarem no WhatsApp antes de
+entregar?" → ferramentas `anotar_pedido`, `buscar_pedido_numero`, `consultar_status_pedido`, **sem handoff**, e ela
+explicou que o pedido já foi entregue.
+
+**Ajuste do mesmo dia (19h).** Na primeira versão o repasse automático por cliente irritado ficou de fora (pausa de 60 min
+e reprocessar pulando a atribuição `irritado`). O mesmo cliente parou de novo: às 18h42 a resposta da Serena fez o
+detector de humor marcar "irritado" pelas mensagens antigas (golpe, Procon), embora ele já estivesse calmo, e a pergunta
+das 18h44 ficou sem resposta. Agora a regra vale para todo repasse: `wpp_pausa_irritado_min = 15` e o reprocessar só
+olha a idade do repasse, não o motivo. Ele foi respondido às 19h08.
+
+## Avisos do Telegram desligados (01/12/2026)
+
+A pedido do Jaderson, estes avisos de rotina pararam de ir para o grupo Alertas. Os fluxos continuam fazendo o trabalho:
+
+| Aviso | Workflow | O que mudou |
+| --- | --- | --- |
+| 💊 Pílula do Dia agendada | `AN - Pílula do Dia (Grupos WhatsApp)` (`uiYe1soekUUaSki6`) | Só avisa se o áudio falhar, a fila estiver baixa, faltar grupo ou a imagem não baixar |
+| 🥗 Receita do Dia enviada | `AN - Receita do Dia (Grupos WhatsApp)` (`5ZJByEsg1RWkk9gr`) | Só avisa com estoque baixo de receitas, sem grupo ou falha na imagem |
+| 🚨 SENTINELA DE BOLHAS | `Grupos \| Sentinela de Bolhas` (`uHQeTcoIJ7DMyQDq`) | Continua reiniciando o Samuel sozinha; só avisa (tópico 289) se o restart falhar |
+| 🚀 Nova conversa no Telegram | `Serena \| Telegram` (`GwreSR7VN3bfSqaO`), node `Tratar Mensagem` | `avisarNova` virou no-op; "cliente pediu atendente" continua avisando |
+| 💠 PIX GERADO | `[Serena Tool] Gerar PIX` (`SkETGTmcqtlTR0Lp`) | Node `Avisar Telegram` desativado |
+| 🧾 BOLETO GERADO | `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) | Node `Avisar Telegram` desativado |
+| ⚠️ ATENCAO - PRECISA DE HUMANO (02/12) | `Grupos \| Radar de Oportunidade e Risco` (`8ejWMM4ENM5PPjeH`), node `Decidir e Alertar` | Risco não avisa mais ninguém (nem Telegram nem WhatsApp da Cris); fica só gravado em `grupo_radar` com `alertado = false`. Compra quente e depoimento seguem iguais |
+
+Para religar PIX/boleto basta reativar o node `Avisar Telegram`; os outros precisam de ajuste no código.
+
+## Assinatura nao localizada: fallback por e-mail (04/12/2026)
+
+Caso de um assinante: o WhatsApp da assinatura estava gravado truncado e o contato nao tinha e-mail salvo. Ele
+pediu para cancelar e passou o e-mail na conversa, mas o Core so repassa a `gerenciar_assinatura` o e-mail do
+cadastro. A ferramenta respondeu "NAO tem Compra Programada" e a Serena garantiu que nada ia se repetir.
+
+- Novo no **Fallback e-mail** no workflow `[Serena Tool] Assinatura` (WfxlFkDA9U9yYeR7), entre "Fidelidade 30%"
+  e "Resposta" (`nodes/assinatura-fallback-email.js`). Quando o "Gerenciar" nao acha a assinatura, tenta de novo com
+  os e-mails que o cliente escreveu na conversa (120 dias) e com o e-mail da Shopify achado pelo telefone, chamando
+  a propria ferramenta (`_fallback: true`). Sem achar, mas com pedido tag `ASSINATURA`, manda a Serena escalar em
+  vez de negar. Sem nada, a nota deixa de dizer "NAO tem" e proibe garantir que nada se repete.
+- Ao publicar, entrou junto o rascunho de 09/11 do "Gerenciar", que le as chaves do no desligado
+  "Chaves (nao apagar)". Esse no precisa estar preenchido para a ferramenta consultar o banco.
+
+## Inbox: assinatura do atendente e aviso falso (04/12/2026)
+
+- **Assinatura**: o "Saida Painel -> Samuel" (BTJBa03LiBillfHy) manda toda mensagem como
+  `*Samuel - America Nutrition:*` + quebra de linha + texto. Autor `equipe*` vira "Equipe"; `celular`, `agente`, `painel` e vazio saem sem assinatura. O texto gravado
+  no banco nao muda.
+- **Aviso falso**: a API do Inbox avisava "ainda nao existe adaptador de saida para o canal whatsapp" em todo envio,
+  porque a mensagem nasce `entregue=false` e quem entrega e o cron de 1 min. Novo no "Limpar Aviso" no Painel API
+  (`nodes/painel-api-limpar-aviso.js`) tira o aviso para WhatsApp e Telegram.
+- **Envio na hora**: o "Limpar Aviso" dispara `POST /webhook/serena-inbox-enviar-agora` (no "Enviar Agora" do mesmo
+  workflow) a cada mensagem de WhatsApp enviada pelo Inbox; antes so o cron de 1 min entregava. A fila trava cada
+  mensagem com `entrega_erro = 'enviando@<epoch>'` (FOR UPDATE SKIP LOCKED), entao webhook e cron juntos nao duplicam;
+  falha volta para a fila em 2 min.
+
+## Reembolso com comprovante (05/12/2026)
+
+- **[Serena Tool] Detalhes do Reembolso** (`x1J4oO0d7bQcMbkv`): `POST /webhook/serena-reembolso {numero_pedido}` junta Shopify
+  (valor, data), Pagar.me (cartão, parcelas, autorização, NSU, código do estorno `rf_…`) e `estornos_log` (Pix pelo Inter) e
+  devolve o texto, a `nota_serena` e o link do comprovante. Código em [`nodes/reembolso-montar.js`](nodes/reembolso-montar.js).
+- **Comprovante**: `GET /webhook/comprovante-estorno?p=AN-XXXXX&k=TOKEN`, página que pode ser salva em PDF. O token é
+  `md5(numero || serena_config.comprovante_segredo)`; com token errado a página não mostra nada. Mostra só o primeiro nome
+  e não mostra CPF. Código em [`nodes/reembolso-pagina.js`](nodes/reembolso-pagina.js).
+- **Consultar Status Pedido** (`84YAdtnfbX1Iscxa`), nó Consolidar ([`nodes/tool-status-consolidar.js`](nodes/tool-status-consolidar.js)):
+  pedido reembolsado responde com os dados do estorno e o comprovante (não vai mais para o rastreio, que dizia "entregue");
+  pedido cancelado sem reembolso responde o status e manda escalar se o cliente perguntar pelo dinheiro.
+
+## Busca de cliente por CPF (05/12/2026)
+
+- **[Serena Tool] Buscar Pedidos por Email** (`r37h1fbdsBAwH7fA`) aceita `{"cpf": "..."}` (ou `documento`, ou o CPF digitado no
+  campo `email`). O nó Postgres "Email por CPF" acha o email da compra mais recente com esse documento em `pagarme_orders`,
+  `checkout_pix_inter`, `checkout_boleto_inter`, `pix_inter_cobrancas`, `appmax_pedidos` e `vendas_manuais`, e a busca segue
+  pela Shopify como antes. Código em [`nodes/tool-email-validar.js`](nodes/tool-email-validar.js).
+- Quando a busca vem por CPF, a resposta traz `busca_por_cpf: true`, email e telefone mascarados (`l***@dominio`, `***1234`) e
+  uma `nota_serena` para confirmar o primeiro nome antes de dar detalhes, porque quem digitou o CPF pode não ser o dono.
+- CPF sem compra: "Nao encontrei compra com esse CPF. Pode me passar o email usado na compra ou o numero do pedido?".
+- **Nome e CEP** (05/12/2026): a mesma ferramenta aceita `{"nome": "...", "cep": "..."}`. O nó "Email por nome e CEP"
+  ([`nodes/tool-email-nome-cep.js`](nodes/tool-email-nome-cep.js)) busca o nome na Shopify (via `/webhook/shopify-admin`;
+  a busca da Shopify não filtra CEP) e fica só com quem tem o CEP em algum endereço e todas as partes do nome. Tenta o nome
+  completo, depois primeiro + último nome, depois só o sobrenome. Mais de um cadastro: pede e-mail ou CPF. Sem CEP: pede o CEP.
+  Sai mascarado como na busca por CPF. A regra 5 do adendo de 05/12 foi atualizada para a Serena usar nome + CEP.
+
+## Ligação de números (05/12/2026)
+
+Cliente que escreve de um número diferente do cadastro e se identifica fica ligado ao cadastro da Shopify, e nas próximas
+vezes a busca por telefone já acha os pedidos.
+- **Gravar** ([`nodes/core-ligar-numero.js`](nodes/core-ligar-numero.js) + [`nodes/core-gravar-ligacao.sql`](nodes/core-gravar-ligacao.sql)):
+  nós "Ligar numero" e "Gravar ligacao" do Core, depois do "Responder Core" (não atrasam a resposta). Leem o que o próprio
+  cliente escreveu (e-mail, CPF ou nome com CEP; número de pedido não, porque é sequencial), refazem a busca e só ligam com
+  cadastro único **e depois que o cliente escreveu o primeiro nome do titular** (a Serena pede essa confirmação). Grava
+  `serena_contatos.shopify_customer_id` e `custom_fields.ligacao {via, em, origem: serena}`, só se o contato não tinha
+  cadastro ligado nem e-mail. O e-mail do contato não é mexido, então assinatura e Estrelas não mudam.
+- **Usar** ([`nodes/tool-telefone-ligado.sql`](nodes/tool-telefone-ligado.sql) + [`nodes/tool-telefone-avaliar.js`](nodes/tool-telefone-avaliar.js)):
+  na ferramenta de pedidos por telefone, se a Shopify não acha o número, o nó "Cadastro ligado" pega o cadastro ligado pela
+  Serena e o "Avaliar resposta cliente" busca o cliente por ele. A resposta sai com e-mail e telefone mascarados. Vale a
+  ligação feita pela Serena (preferida) e, desde 05/12, também os 6.284 `shopify_customer_id` antigos de importação (até
+  03/09/2026); amostra de 12 conferida contra a Shopify, 12 com o mesmo e-mail.
+- **Oferta depois de reembolso** (05/12/2026, achado no teste da ligação): o "Aplicar Regras" também tira oferta de compra
+  quando a própria resposta afirma que algo foi reembolsado, estornado ou cancelado, mesmo que a última mensagem do cliente
+  não tenha palavra de suporte (ex.: ele só respondeu o nome). Falar de política numa venda ("tem devolução", "pode ser
+  cancelada") não conta. Frases novas de oferta: "quer receber/comprar os N frascos", "quer refazer o pedido".
+
+## Regras das auditorias: equipe, despedida e insistência (05/12/2026)
+
+Saiu da leitura das auditorias de novembro (processo 23, tom 11, fato errado 5, invenção 5). Tudo nas camadas em volta do
+Cérebro, no "Regras de Atendimento" ([`nodes/core-regras-atendimento.js`](nodes/core-regras-atendimento.js)), que decide, e no
+"Aplicar Regras" ([`nodes/core-aplicar-regras.js`](nodes/core-aplicar-regras.js)), que muda a resposta.
+- **"Passei para a equipe" sem passar**: se a resposta diz que passou/encaminhou para a equipe ou registrou a
+  devolução/reclamação e nenhuma ferramenta (`escalar_humano`, `registrar_troca`) foi chamada, a regra chama
+  `serena-escalar` e abre o handoff de verdade (pausa `wpp_pausa_handoff_min`, etiqueta `humano`). Só na primeira vez da conversa.
+- **Prazo inventado para a equipe** ("responde em até 1 dia útil", "ainda hoje"): sai da frase que fala da equipe, do
+  financeiro ou da logística. Fica quando a ferramenta de troca foi usada, porque ali o prazo é oficial.
+- **"Olhei aqui" sem consultar**: se nenhuma ferramenta de consulta rodou no turno, o "olhei/consultei/verifiquei" sai da
+  frase e a mensagem é gravada com autor `revisar:sem_consulta`, que a auditoria do dia seguinte confere primeiro.
+- **Despedida em loop**: se a última fala da Serena já foi uma despedida (sem pergunta no fim) e o cliente só agradece ou
+  confirma ("obrigada", "amém, igualmente", "ok 👍"), a Serena não responde. Fica gravado como silêncio (texto vazio,
+  autor `silencio`) para a rotina de sem-resposta não reprocessar. "Bom dia" sozinho no dia seguinte e "ok, cancela" respondem.
+- **Insistência** (só quando o cliente não pediu para comprar): forma de pagamento já escolhida tira a oferta das outras;
+  link já enviado sem problema relatado tira "posso gerar outro link"; compra adiada ("fim do mês", "vou pensar") tira pedido
+  de CEP e oferta de link (fica a frase com "quando quiser"); bordão "é só me chamar" não repete. Frase com link nunca sai.
+- **Auditoria** ([`auditoria/amostra-de-ontem.sql`](auditoria/amostra-de-ontem.sql) + [`auditoria/auditar-com-claude.js`](auditoria/auditar-com-claude.js),
+  workflow `1oB1bJlRNnuIR97Z`): o `max_tokens` 600 cortava o JSON e só 1 a 5 das 15 conversas gravavam por dia. Agora 2500,
+  5 em paralelo, e a saída do nó conta `falhas`. A amostra passou a ser `auditoria_pct`% das conversas do dia (padrão 10,
+  mínimo `auditoria_amostra`, máximo `auditoria_max` = 40), começando pelas que tiveram handoff, assunto sensível
+  (reembolso, cancelamento, Procon, atraso...) ou fala marcada `revisar:`. As chaves novas ficam em `serena_config`
+  (sem elas, valem os padrões).
+
+## Serena mais inteligente: aprendizado semanal, base organizada e ficha do cliente (05/12/2026)
+
+**1. Aprendizado semanal** (`[Serena] Proposta Semanal da Base v2`, `LBHZpr2vCgrWMzpk`, segunda 7h45 BRT; código em
+[`proposta-base-v2/`](proposta-base-v2/)). Substitui a v1 (`uAMAhYyFsr1fMQPx`, despublicada), que travava: com uma proposta
+pendente ela só mandava lembrete, e a proposta 10 (16/11) ficou parada, além de sair cortada no limite de tokens.
+- Lê as lacunas abertas, as correções da equipe, **os problemas que a auditoria diária achou** (nota ≤ 7 ou fato errado,
+  invenção, pergunta ignorada) e os itens não aprovados da proposta anterior. Pede até 8 adendos (Opus, `base_proposta_modelo`).
+- Proposta pendente há 6+ dias vira `substituida` e os itens dela entram de novo para reavaliação; antes disso, só lembrete.
+- Sem chave no código: banco pelo nó Postgres, aviso pelo `/webhook/serena-alerta` (Telegram 289) com o link da página de
+  aprovação de sempre (`/webhook/serena-base-proposta`). Texto de saúde fora da base vira item `pergunta` (equipe define).
+- O repasse `claude-call` corta em 120 s; por isso effort `low` e textos curtos.
+- Primeira rodada (05/12): proposta 11, 8 itens; a 10 ficou `substituida`; 66 lacunas fechadas como ruído/já cobertas.
+
+**2. Base organizada** (scripts em [`base-revisao/`](base-revisao/)).
+- `serena_config.system_prompt` (adendos) agrupado por tema, sem mudar o texto de nenhum adendo (60 mantidos, conferido),
+  e uma seção "ADENDOS NOVOS" no fim, onde a página de aprovação continua anexando. Cópia antiga em `system_prompt_backup_20261205`.
+- Saíram os 4 adendos de promoção vencida (Esquenta e Black Friday 2026); entrou um aviso curto de promoção encerrada.
+- Análise da base inteira + adendos (Opus, duas chamadas em paralelo; resultado em `serena_config.base_revisao_20261205`):
+  15 contradições, 15 trechos desatualizados, 10 repetições. Os que um adendo aprovado já resolvia entraram como um bloco
+  "ONDE A BASE DIVERGE DOS ADENDOS" no topo dos adendos (Cris, médico, "sem contraindicações", rins, estudos, comparar com
+  concorrente, PIX 24 h, desconto só IMUNOFOSFO, revenda, compra para terceiros, link dos depoimentos, promoção do Plus 180).
+  O texto da base em si não foi mexido. Os que dependem de decisão ficaram para a equipe.
+
+**3. Ficha do cliente** (`[Serena] Ficha do Cliente`, `9omOG1tk1Qn9dq6i`, a cada 15 min; código em [`ficha-cliente/`](ficha-cliente/)).
+- Tabela `serena_fichas(contato_id, ficha, fonte_ate, atualizado_em, modelo)`. Contato com mensagem nova (parado há 30+ min)
+  ganha uma ficha curta feita pelo Haiku 5.5 a partir de `serena_fatos`, dos pedidos e das últimas 40 mensagens: quem é,
+  saúde relatada, uso, compras, preferências, combinados e pendências, atenção. Até 40 por rodada (`ficha_lote`);
+  desligar com `ficha_ativa = off`.
+- Core, "Carregar Contexto" ([`nodes/core-carregar-contexto.sql`](nodes/core-carregar-contexto.sql)): a ficha entra em
+  primeiro lugar no bloco de fatos; os fatos automáticos (`whatsapp_auto`) que a ficha já cobre saem, e notas vencidas
+  também (Esquenta, "atendimento devolvido" com 3+ dias, "retirada correios" com 20+ dias). Notas da equipe e do sistema ficam.
+  Antes, o contato acumulava fatos soltos e repetidos ("compra 7", "saude 5") e notas de promoção vencida.
+- **Inbox** (05/12/2026): a ficha aparece no topo da aba Resumo da ficha 360 ("Ficha do cliente", com a data da última
+  atualização). A ação `ficha360` do `[Serena] Painel API` devolve `ficha_ia` (`serena_fichas`); `inbox.html` publicado no asset
+  `assets/serena_inbox.html` do tema 153190498476.
+- **Decisões da equipe (05/12/2026)**, gravadas no mesmo bloco do topo dos adendos: parcelamento até 12x, sendo até 3x sem
+  juros; pode contar a história do Dr. Gilberto Chierice (o químico atual continua em sigilo); "empresa de brasileiros,
+  fundada nos Estados Unidos"; wa.me/13472225493 é o WhatsApp da Serena; order bump do Ômega 3 sem cupom (nada de
+  OMEGA_UP_F, OMEGA_UP_10 ou IMUNOFOSFO). Os dois cupons OMEGA_UP existem na Shopify desde 29/03/2026 (10% no Ômega, usado
+  5 vezes; frete grátis para um grupo de clientes, usado 3 vezes) e continuam ativos.
+
+## Histórico de pedidos no contexto da Serena (05/12/2026)
+
+Pedido do Jaderson: a Serena precisa saber o status e o histórico completo dos pedidos (onde está, quando foi enviado, quando foi recebido, data do último pedido).
+
+Antes ela via só os 3 últimos pedidos do `serena_pedidos_cache` com status "Enviado" (mesmo para pedido entregue) e sem datas de postagem ou entrega.
+
+Agora:
+
+- **Workflow `[Serena] Historico de Pedidos`** (`dqpJd6C536xil5K6`, a cada 5 min, publicado). Código em `historico-pedidos/`.
+  - Escolhe contatos que falaram nas últimas 6 h e cujo histórico é mais velho que a última mensagem (e tem 10+ min) ou que 3 h; depois faz a carga inicial de quem falou nos últimos 45 dias. Lote de 15 (`historico_pedidos_lote`; era 30, baixado para não disputar o executor de Code com a Serena), liga/desliga em `historico_pedidos_ativo`.
+  - Fontes: `/webhook/buscar-pedidos-telefone` (acha o cliente), Shopify `customers/{id}/orders.json` (pagamento, cancelamento, estorno, envio, todos os pedidos) e o motor do track `/webhook/rastreio/buscar` (postagem, último evento e local, previsão, entrega e quem recebeu).
+  - Rastreio já entregue fica guardado em `serena_pedidos_status.pedidos` e não é consultado de novo. Consulta até 8 rastreios por contato, só de pedidos do último ano.
+  - Pedido antigo com rastreio parado há mais de 30 dias não vira "em trânsito / prazo vencido": sai como "rastreio sem atualização desde dd/mm", com a ordem de não afirmar entrega nem atraso sem `consultar_status_pedido`.
+- **Tabela `serena_pedidos_status`** (`contato_id` pk, `telefone`, `texto`, `pedidos` jsonb, `total`, `ultimo_pedido_em`, `atualizado_em`).
+- **Core / Carregar Contexto** lê o texto como o fato "historico de pedidos (dados do sistema...)", logo depois da ficha, se tiver menos de 2 dias. O Cérebro não foi alterado.
+
+Exemplo de linha:
+`- AN-17038 · pedido 01/12/2026 · 1x ImunoFosfo (Tradicionais / 60 Caps) · R$ 261,49 · pago (Banco Inter) · postado em 01/12 via Correios ENCOMENDA PAC, codigo AP... · EM TRANSITO: ultimo evento 04/12 "Objeto em transferência" CURITIBA/PR -> GUARAPUAVA/PR; previsao 14/12 (no prazo)`
+
+**Incidente (05/12/2026, 20:04–20:56 BRT):** ao colar a consulta nova do Carregar Contexto eu redigitei o texto e entrou um `)` a mais no trecho da assinatura (`cemail.v))`). O Core quebrou com "Syntax error near )" e 2 clientes que escreveram entre 20:08 e 20:10 ficaram sem resposta (equipe avisada no Telegram). Corrigido publicando o conteúdo exato de `nodes/core-carregar-contexto.sql`, conferido byte a byte com o rascunho antes de publicar e testado num nó Postgres do n8n com uma mensagem real. Regra daqui pra frente: nunca redigitar consulta grande; gerar o valor a partir do arquivo e comparar o rascunho com o arquivo antes de publicar.
+
+## Indicação da Marilin: mais indicações e aviso automático para ela (06/12/2026)
+
+Pedido do Jaderson: indicar mais a Marilin quando a pessoa precisa de algo mais profundo e avisar a Marilin de cada indicação, com nome, telefone e motivo.
+
+- **Adendo da Serena ampliado** (`serena_config.system_prompt`, texto em `indicacao-parceira/adendo-marilin.md`): indica também sem a pessoa pedir, em quadro complexo (câncer em tratamento, várias condições, muitos remédios, criança, idoso fragilizado, gestante), combinação com outros suplementos/fitoterápicos/alimentação, dúvida de saúde que a base não cobre, ou quando o médico não orienta. Junto com o link, a Serena avisa que vai passar nome e telefone para a Marilin e que basta dizer se não quiser. Uma indicação por conversa, sem insistir.
+- **Workflow `[Serena] Aviso de Indicacao a Parceira`** (`PvdYPh86RfXbbl98`, a cada 5 min, publicado; código em `indicacao-parceira/`): 15 min depois de a Serena (ou a equipe) mandar `seguro.americanutrition.com/DrMarilin`, o Haiku lê a conversa e diz se o cliente recusou e o motivo em uma frase. Se não recusou, manda pelo WhatsApp da Serena (`/webhook/serena-samuel-enviar`) para a Marilin:
+  `*Mensagem automática de indicação* · America Nutrition` / Nome / Telefone / Por que indicamos / "A pessoa recebeu o link do seu WhatsApp pela Serena...".
+  Um aviso por contato a cada 60 dias. Registro em `serena_indicacoes_parceira` (enviado, recusou, erro; erro tenta de novo por até 3 dias).
+- Config: `indicacao_marilin_aviso` (on/off), `indicacao_marilin_tel`, `indicacao_marilin_desde` (só links mandados depois de 05/12 21:45; as 4 indicações antigas não geram aviso, porque esses clientes não foram avisados que o contato seria passado).
+- O número da Marilin entrou em `serena_wpp_bloqueados` (motivo `parceira`): se ela responder no WhatsApp da Serena, a Serena não responde sozinha; a conversa aparece no Inbox para a equipe.
+
+## Comentário ou depoimento negativo (06/12/2026)
+
+Pedido do Jaderson depois de um atendimento real: um cliente mandou print de um comentário negativo na página do Facebook "ImunoFosfo - Phospho Brasil", a Serena disse que a página não era nossa e mandou ele para os depoimentos do site, onde ele achou o mesmo anúncio e o mesmo depoimento. Ele concluiu que "só vale quando o comentário é favorável".
+
+- **Adendo em `serena_config.system_prompt`** (texto em `nodes/serena-config-adendos-prompt.md`, "06/12/2026 · Comentario ou depoimento negativo"): a página "ImunoFosfo - Phospho Brasil" é nossa (confirmado pelo Jaderson) e nunca deve ser negada; página ou perfil fora da lista de canais vira "vou confirmar com a equipe", nunca "não é nosso". Diante de relato negativo: acolher, nunca desqualificar o relato nem a fonte (mesmo peso do positivo), resposta honesta sem prometer resultado, trazer para o caso do cliente (tempo de uso, dose, rotina), piora ou reação do próprio cliente vai para o médico e `escalar_humano`, fatos conferíveis uma vez só, admitir erro uma vez e não repetir a mesma orientação em mensagens seguidas.
+- Aplicado em 06/12 às 17h41 (BRT). O encerramento do Dia do Presente (check-in de 07/12) apaga só o parágrafo do adendo temporário, então não mexe neste.
+- **Convite da comunidade não sai mais para quem foi passado para a equipe** (aprovado pelo Jaderson em 06/12; `comunidade-pular-atendimento.sql`). No caso real, o convite saiu 33 min depois de o cliente ser encaminhado para a Cris: o filtro da IA no robô de convites deixou passar. Agora dois gatilhos no banco (`serena_protocolos` ao abrir protocolo, `serena_atribuicoes` ao abrir atribuição para a equipe) gravam uma linha `recusado_ia` com motivo `pulado: ...` em `serena_comunidade_convites`, que o robô já respeita por 14 dias. O código do nó não mudou (tem chaves embutidas). Na aplicação, 24 contatos passados para a equipe nos últimos 7 dias entraram na lista de pulo. Testado com um protocolo falso desfeito no fim (gerou 1 linha).
+
+## Nota fiscal no CNPJ: a Serena responde (08/12/2026)
+
+Caso real: o cliente perguntou "Faz nota com o meu CNPJ?" no meio da escolha da versão e a Serena abriu protocolo para a
+equipe (AN-20261208-005), por causa da linha "Nota com CNPJ, outro nome ou dados diferentes do pedido: chame
+escalar_humano" do bloco NOTA FISCAL de 02/11. Todo pedido sai com NF-e, para CPF ou CNPJ (confirmado pelo Jaderson).
+
+Adendo novo em `serena_config.system_prompt` (aprovado pelo Jaderson; texto em `nodes/serena-config-adendos-prompt.md`,
+"08/12/2026 · Nota fiscal no CNPJ"): antes da compra a Serena responde que sim, explica que no checkout vai o CNPJ no campo
+CPF/CNPJ e a IE (ou Isento), prefere mandar o link do checkout para compra com CNPJ e segue o atendimento. Só escala
+quando o pedido já foi pago e a nota precisa sair em outro CNPJ, nome ou dados. Aplicado às 11h00 (BRT).
+
+## Gerar Boleto da Serena aceita CNPJ (08/12/2026)
+
+Pedido do Jaderson depois do boleto da Viviane (Província Elisabeth de Robiano), que teve de ser gerado pelo checkout
+porque o `[Serena Tool] Gerar Boleto` (`gBgvM4y3bYzbnrE5`) só aceitava CPF.
+
+- **Validar dados** (`nodes/gerar-boleto-validar-dados.js`): documento em `cnpj`, `cpf` ou `documento`; 11 dígitos = CPF,
+  14 = CNPJ (dígitos verificadores conferidos; CNPJ inválido devolve `motivo: cnpj_invalido` com a mensagem para a Serena
+  pedir de novo). Com CNPJ, a IE vem em `ie` / `inscricao_estadual`; sem IE, com "isento" ou com tamanho fora de 2 a 14
+  dígitos, vai **ISENTO** (regra do Jaderson). Saída ganha `cliente.tipo_documento` e `endereco.ie`.
+- **Boleto Inter** (`nodes/gerar-boleto-inter.js`): manda `shipping.ie` (mesmo campo do checkout do site), então o pedido e
+  a NF-e saem com a IE ou ISENTO.
+- O caminho reserva (Pagar.me, rascunho na Shopify) aceita o CNPJ formatado no `TAX_CREDENTIAL_BR`, mas não leva a IE.
+- Testado fora do n8n (validador com 6 casos; Boleto Inter em modo teste com CNPJ sem IE, com IE e CPF), publicado em 08/12
+  (versão b0580b02) e conferido byte a byte com o repo.
+- Adendo aprovado pelo Jaderson (08/12, "Boleto com CNPJ pelo gerar_boleto"): cliente com CNPJ que quer boleto recebe o boleto
+  pelo gerar_boleto com `cnpj` e `ie` (sem IE = isento, sem perguntar); cartão ou Pix no CNPJ continua pelo link do checkout.
+
+## Serena vendedora, fases 1 e 2 (12/12/2026)
+
+Pedido do Jaderson: fazer a Serena vender mais, sem perder a linha de compliance (sem promessa de cura, sem urgência ou
+desconto inventado, sem pressão em quem está doente). Estudo de set-nov/2026 (3 análises): R$ 108,6 mil/mês atribuídos à
+Serena; conversa com link de pagamento converte 53%, sem link 10,6%; só 2% das primeiras respostas de preço levavam o
+link; 22% das promessas de retorno foram cumpridas e 12% das datas ditas pelo cliente viraram contato; 66% dos
+encaminhamentos ficaram sem resposta humana. **Base para comparar:** esses números e o relatório semanal (segunda 8h41).
+
+| Fase | O que mudou | Onde |
+|---|---|---|
+| 1a | Adendo "Conduzir a venda até o fechamento": preço + 3x + link na mesma mensagem, fechar com "cartão pelo link ou PIX aqui?", dados do PIX numa mensagem só (cadastro mascarado), "tá caro" → custo por dia antes do cupom, "vou pensar" → diagnóstico e retorno agendado, recomendar 1 opção, sem estoque → equivalente, urgência só real, nunca dizer que registrou sem ferramenta | `system_prompt` (cópia em `nodes/serena-config-adendos-prompt.md`); backup do anterior em `serena_config.system_prompt_bak_20261212` |
+| 1b | Reposição religada (`reposicao_ativa = on`, 11/12 21h46) | `nWHsrcGNkuBDgYA2` |
+| 1c | Lembrete de pagamento cita o produto (e o valor exato no PIX) | `lembrete-pagamento.workflow.js` (`WRSLtOLFFYsxB3Vy`) |
+| 2a | Ação `agendar_retorno`: data combinada vira `serena_retornos`; o "[Serena] Retornos agendados" manda a mensagem no dia pelo Core proativo | `agendar-retorno.workflow.js` (`XMRwzcay456cJS6Q`), `retornos-agendados.workflow.js` (`yzUakru9R27DRxTC`), ROUTER e passthrough |
+| 2b | Aviso de prioridade "Venda parada esperando a equipe" (handoff aberto há 30+ min, sem resposta humana, com PIX ou link de R$ 300+) | `venda-parada-handoff.workflow.js` (`umhSisJ659vFrnIx`), tabela `serena_alerta_venda` |
+| 2c | Auditoria diária passa a julgar pelo `system_prompt` com os adendos (antes só pela base: falso positivo em protocolo, Compra Programada, link de depoimentos, sugerir o médico) | `auditoria/` (`1oB1bJlRNnuIR97Z`) |
+
+Kill switches (`serena_config`): `retorno_ativo`, `handoff_venda_alerta` (`handoff_venda_min` 300, `handoff_venda_espera_min` 30),
+`lembrete_pagamento`, `reposicao_ativa`. Para voltar o prompt: copiar `system_prompt_bak_20261212` para `system_prompt`.
+
+Testes (sandbox, números `+5500000000x`, apagados depois): preço do 90 → link + "cartão ou PIX"; "achei caro" → R$ 10,90/dia
+e 3x de R$ 109; "vou pensar" → pergunta o que falta; quimioterapia → recomenda avisar o médico e oferece rótulo e laudo;
+"me avisa quando o Healing chegar" → sem encaminhar (o "Avise-me" registra sozinho); "compro dia 20 quando cair o
+salário" → `agendar_retorno` para 20/12 e só então "vou te chamar no dia 20"; envio do retorno com todos os desvios
+(comprou, opt-out, equipe, cliente voltou, pausa). Auditor novo rodado em 15 conversas de 10/12: média 7,3, sem os falsos
+positivos, e pegou erros reais (dizer que avisou a equipe sem registrar, inventar conversa anterior, mostrar CPF e
+endereço completos para número novo, consultar status sem ferramenta).
+
+Achado para o Core (não mexido): a trava de link repetido tira **todas** as linhas com a URL quando ela aparece duas
+vezes na mesma resposta, e deixa "Acompanhe em tempo real:" sem o link (caso de 10/12 no rastreio).

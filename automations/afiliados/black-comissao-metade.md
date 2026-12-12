@@ -40,3 +40,25 @@ select up.id, up.order_value, up.comissao_valor, recalc_saldos(up.afiliado_id)::
 ```
 
 Teste (22/11, com rollback): conversão 2690 (Vix, R$ 310,65): 93,20 → 46,60.
+
+## Correção de 30/11/2026: juros do parcelamento
+
+Pedido no cartão parcelado leva a linha "Juros de parcelamento (Nx)" como item. A regra dividia o desconto pelo
+`total_line_items_price` (com os juros), a conta não batia com 20/30/35/40% e caía no corte por promoção (comissão 0).
+Agora o valor dos produtos é a soma dos itens sem a linha de juros. Corrigidos à mão: AN-16970 (0 → 117,72) e
+AN-16955 (0 → 73,22), ambos da Vivian.
+
+Pedidos com o código `TblIGzsGbX` (`bg_ref`, app de indicação) chegam com o preço da Black já no item e
+`total_discounts` = 0; a regra não os reconhecia e pagou 30% cheio. Corrigidos para 15% (Jaderson, 30/11): AN-16890
+(143,28 → 71,64) e AN-16948 (137,34 → 68,67) da Vivian; AN-16905 (137,34 → 68,67) e AN-16906 (191,30 → 95,65) da
+Lilian. A regra passou a tratar como Black, dentro da janela, o pedido sem desconto que tem esse código ou o `bg_ref`.
+
+## Depois da Black (30/11/2026, 23h40)
+
+A janela até 04/12 existe para boleto/PIX da Black pago depois, mas a regra do `bg_ref` sem desconto valeria também para
+pedido normal de indicação a preço cheio entre 01 e 04/12 (pagaria 15% em vez de 30%). Agora:
+- até 30/11 23h59: faixa 20/30/35/40% **ou** preço embutido (`TblIGzsGbX` / `bg_ref`), como antes;
+- de 01/12 a 04/12: só faixa **e** desconto com nome da Black (o nó `Nome do Desconto` grava "Black Friday N% OFF") ou o
+  nome genérico "DESCONTO". Cupom de representante com 20/30% nesse período segue a regra normal.
+Testado com 7 pedidos de exemplo (Black, indicação na Black, indicação cheia em 01/12, boleto pago 02/12, cupom 20% em
+02/12, pedido 06/12).
