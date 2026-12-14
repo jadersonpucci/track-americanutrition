@@ -5,9 +5,12 @@ Pedido do Jaderson, na sequência da página inicial (`../home/`). Tema publicad
 (o `main-product` está desligado nos templates). Cada snippet tem um dicionário EN→PT que só traduz texto que esteja em
 inglês no HTML; as trocas foram feitas em todas as ocorrências da frase (HTML e dicionário).
 
-**Fora desta rodada, por decisão pendente do Jaderson:** ImunoFosfo Diabetes (`lp-diabetes`) e ImunoFosfo Healing
-(`imunofosfo-healing-lp`): o produto inteiro foi posicionado como tratamento (diabetes; curativo para lesões) e precisa
-reposicionar ou sair da venda.
+**ImunoFosfo Healing saiu da venda (14/12, pedido do Jaderson):** produto 8010080518316 em rascunho (some do site, das
+coleções e da busca; estoque e histórico ficam; para voltar, status ativo). A Serena ganhou um adendo no prompt para
+não oferecer nem gerar link (`../../serena-whatsapp/nodes/serena-config-adendos-prompt.md`). Sandbox: "não está
+disponível no momento… procure um profissional de saúde".
+
+**Pendente:** ImunoFosfo Diabetes (`lp-diabetes`), posicionado para diabetes; reposicionar ou tirar da venda.
 
 ## O que mudou
 
