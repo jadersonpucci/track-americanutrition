@@ -28,3 +28,13 @@ a prévia da página de destino, lida com a mesma lógica do nó (270 destinos d
 apontavam para `americanutrition.com` sem www passaram a apontar para o www. Checkout só com o Vegano recebeu a arte
 vegana. Ficaram sem prévia 223 links de PDF/boleto (webhook do n8n, sem página) e 2 do americanutrition.us, que não
 tem `og:image`. Conferido em amostra: WhatsApp recebe a prévia e a pessoa continua indo direto (302) para o destino.
+
+## Prévia do link da área do Clube (14/12/2026)
+
+Pedido do Jaderson: a mensagem "Clube America - Minha area" chegava sem imagem. O link curto já entregava `og:image`
+(`og-clube.jpg`) ao robô do WhatsApp, mas quem monta a prévia da mensagem é o remetente (Evolution/Samuel), que abre o
+link como navegador e recebe a própria página da área (`Clube — Área do Membro`, `iR2HWGlU6U4wDPcd`,
+`/webhook/clube-area`), sem tag de prévia. O nó "Responder HTML" passou a trocar o `<title>` por título novo
+("Clube America ⭐ Minha área de recompensas") + `og:title`, `og:description`, `og:image`
+(`https://cdn.americanutrition.com/imagens/og/og-clube.jpg`, 1200×630) e `twitter:card`. O código da área ("Servir
+Area") não mudou. Conferido: navegador, axios e o webhook direto devolvem as tags (inclusive na tela de link inválido).
