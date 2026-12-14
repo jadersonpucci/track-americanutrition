@@ -1,0 +1,30 @@
+{
+ "metafields": [
+  {
+   "id": 24483739533484,
+   "namespace": "global",
+   "key": "description_tag",
+   "value": "Fosfoetanolamina sintética bioidêntica que fortalece o equilíbrio da imunidade, apoia saúde celular e bem-estar, sem contraindicações Phospho",
+   "description": null,
+   "owner_id": 7783594754220,
+   "created_at": "2024-02-20T11:05:18-03:00",
+   "updated_at": "2025-09-12T15:47:10-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/24483739533484"
+  },
+  {
+   "id": 30763427102892,
+   "namespace": "global",
+   "key": "title_tag",
+   "value": "ImunoFosfo Phosphoethanolamine Bioidentical",
+   "description": null,
+   "owner_id": 7783594754220,
+   "created_at": "2025-09-12T15:47:10-03:00",
+   "updated_at": "2025-09-12T15:47:10-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/30763427102892"
+  }
+ ]
+}

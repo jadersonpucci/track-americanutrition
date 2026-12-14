@@ -1,0 +1,110 @@
+import sys
+COMUM=[
+('Laboratório credenciado FDA','Certificação GMP'),
+('Somos a única marca do mercado com um canal direto no WhatsApp,','Temos um canal direto no WhatsApp,'),
+('<b>Turbine sua imunidade &middot; +R$ 67</b>','<b>Complete sua rotina &middot; +R$ 67</b>'),
+('a dupla perfeita da defesa natural junto do seu Ômega 3.','a dupla perfeita junto do seu Ômega 3.'),
+('a dupla perfeita da defesa natural junto da propolis verde.','a dupla perfeita junto da própolis verde.'),
+('a dupla da defesa natural junto do extrato de própolis.','a dupla perfeita junto do extrato de própolis.'),
+('— apoia a recuperação, o coração e o equilíbrio inflamatório. Ótimo parceiro de treino.','— o óleo de peixe ultra puro que completa a sua suplementação. Ótimo parceiro de treino.'),
+('se potencializam','se complementam'),
+]
+POR={
+'s_lp-omega3.liquid':[
+ ('Sem efeitos colaterais','Selo MEG-3'),
+ ('Apoia a saúde cardiovascular, ajuda a reduzir o colesterol ruim (LDL) e melhora a circulação.','EPA e DHA auxiliam na manutenção de níveis saudáveis de triglicerídeos, com uma alimentação equilibrada.'),
+ ('O Ômega 3 potencializa a ação do ImunoFosfo.','Combina com o ImunoFosfo na sua rotina.'),
+ ('<h3>Coração</h3><p>O <strong>EPA</strong> apoia a saúde cardiovascular e ajuda a equilibrar o colesterol.</p>','<h3>Triglicerídeos</h3><p>O <strong>EPA</strong> e o DHA auxiliam na manutenção de níveis saudáveis de triglicerídeos, com alimentação equilibrada.</p>'),
+ ('<h3>Defesas</h3><p>Reforça a <strong>imunidade</strong> e a saúde das articulações, dia após dia.</p>','<h3>Rotina</h3><p>Uma cápsula de <strong>alta pureza</strong> para completar a sua alimentação, dia após dia.</p>'),
+ ('Nosso suplemento auxilia na redução do colesterol ruim (LDL), melhora a memória e concentração, fortalece o sistema imunológico e contribui para a saúde das articulações.','O consumo de ômega 3 auxilia na manutenção de níveis saudáveis de triglicerídeos, desde que associado a uma alimentação equilibrada e a hábitos de vida saudáveis.'),
+ ('E que ainda potencializam a ação do seu ImunoFosfo.','O par ideal para a sua rotina com o ImunoFosfo.'),
+],
+'s_life-hair-lp.liquid':[
+ ('os nutrientes que fortalecem os fios, as unhas e dão viço à pele.','os nutrientes que participam da nutrição dos fios, das unhas e da pele.'),
+ ('<h3>Fortalece</h3><p>Sustenta a formação de queratina e colágeno, deixando fios e unhas mais resistentes.</p>','<h3>Nutre</h3><p>Biotina, zinco e vitaminas que participam da nutrição de fios e unhas.</p>'),
+ ('A Biotina e o complexo B fortalecem fios e unhas, enquanto vitaminas A, C e E ajudam na saúde e no viço da pele.','A Biotina e o complexo B participam da nutrição de fios e unhas, enquanto as vitaminas A, C e E contribuem para a manutenção da pele.'),
+ ('Ajuda contra a queda de cabelo?','É para quem quer cuidar dos cabelos por dentro?'),
+ ('O Life Hair fornece nutrientes que sustentam a saúde do fio e do folículo capilar. Quando a queda está ligada à carência desses nutrientes, a suplementação contínua ajuda a fortalecer e reduzir a quebra.','Sim. O Life Hair reúne biotina, vitaminas e minerais que participam da nutrição de cabelos, unhas e pele. Com uso diário e contínuo, ele completa a sua rotina de beleza. Se a queda de fios for intensa, procure um dermatologista.'),
+ ('O Ômega 3 é o par perfeito: hidrata a pele e o couro cabeludo por dentro, potencializando o cuidado com a beleza junto do Life Hair.','O Ômega 3 é o par perfeito para completar a sua rotina de beleza junto do Life Hair.'),
+],
+'s_green-propolis-lp.liquid':[
+ ('O escudo verde que seu<br/>corpo <span class="em">reconhece</span>','O ouro verde<br/>do <span class="em">Brasil</span>'),
+ ('— o antioxidante que apoia o equilíbrio da sua imunidade e a defesa natural do organismo, todos os dias.','— somados às vitaminas C e E, zinco e selênio, para a sua rotina de todos os dias.'),
+ ('O antioxidante apoia a defesa natural e o equilíbrio da imunidade — sem picos, equilíbrio.','Compostos fenólicos naturais da própolis verde, em cápsula fácil de tomar.'),
+ ('acompanha voce por um mes inteiro de defesa natural.','acompanha voce por um mes inteiro.'),
+ ('Compostos fenólicos que combatem os radicais livres.','Rica em compostos fenólicos naturais.'),
+ ('<h2>Defesa natural em <span class="em">3 frentes</span></h2>','<h2>Própolis verde em <span class="em">3 frentes</span></h2>'),
+ ('A própolis verde age como um escudo antioxidante para o seu organismo.','O melhor da própolis verde brasileira, concentrado em cápsulas.'),
+ ('Combate radicais livres','Compostos fenólicos'),
+ ('Apoia a imunidade','Vitaminas e minerais'),
+ ('Ajuda a manter o equilíbrio da imunidade ao longo do ano.','Vitamina C, zinco e selênio, que auxiliam no funcionamento do sistema imune.'),
+ ('Um reforço natural para a defesa do corpo, todos os dias.','Um hábito natural, todos os dias.'),
+ ('E um suplemento alimentar que apoia o equilibrio da imunidade e a defesa natural do organismo, gracas a acao antioxidante dos compostos fenolicos. Ajuda a combater os radicais livres do dia a dia e a manter o corpo em equilibrio ao longo do ano.','É um suplemento alimentar de própolis verde brasileira, rica em compostos fenólicos, com vitaminas C, E e B2, zinco e selênio. Feito para fazer parte da sua rotina, todos os dias.'),
+ ('A constancia e o que traz o melhor resultado, mantendo o equilibrio da imunidade ao longo do tempo.','A constância é o que faz a diferença na rotina.'),
+ ('o uso diario por periodos prolongados e o que favorece o equilibrio da imunidade.','o uso diário e contínuo.'),
+ ('O escudo verde da natureza','O ouro verde da natureza'),
+ ('Equilíbrio da imunidade','Com vitaminas C e E'),
+ ('Defesa natural','Origem natural'),
+],
+'s_propolis-extract-lp.liquid':[
+ ('A defesa natural<br/>que vem da <span class="em">colmeia</span>','O tesouro natural<br/>que vem da <span class="em">colmeia</span>'),
+ ('A defesa natural da colmeia','O tesouro natural da colmeia'),
+ ('— rico em compostos bioativos e antioxidantes que apoiam o equilíbrio da imunidade e a defesa natural do organismo, todos os dias.','— rico em compostos bioativos e flavonoides naturais, para a sua rotina de todos os dias.'),
+ (', é usada há séculos como aliada natural da imunidade. O Propolis Extract entrega esse poder concentrado em cápsula.',', é usada há séculos em rotinas de bem-estar. O Propolis Extract entrega esse extrato concentrado em cápsula.'),
+ ('Os antioxidantes apoiam a defesa natural e o equilíbrio da imunidade, todos os dias.','Flavonoides e compostos fenólicos naturais, todos os dias.'),
+ ('Rica em flavonoides e compostos fenólicos que ajudam a combater os radicais livres.','Rica em flavonoides e compostos fenólicos naturais.'),
+ ('Utilizada há séculos como aliada natural da imunidade e do bem-estar.','Utilizada há séculos em rotinas de bem-estar.'),
+ ('Praticidade pra manter a defesa natural em dia.','Praticidade pra manter a rotina em dia.'),
+ ('Apoia a defesa natural do organismo, no dia a dia.','Um ingrediente natural, no dia a dia.'),
+ ('Compostos que combatem os radicais livres do dia a dia.','Compostos naturais da própolis, concentrados.'),
+ ('<h2>Defesa natural em <span class="em">3 frentes</span></h2>','<h2>Própolis em <span class="em">3 frentes</span></h2>'),
+ ('O extrato de própolis age como um escudo antioxidante para o seu organismo.','O melhor da própolis, concentrado em cápsulas.'),
+ ('Combate radicais livres','Compostos fenólicos'),
+ ('Apoia a imunidade','Uso diário'),
+ ('Ajuda a manter o equilíbrio da imunidade ao longo do ano.','Uma a duas cápsulas por dia, com as refeições.'),
+ ('Um reforço natural para a defesa do corpo, todos os dias.','Um hábito natural, todos os dias.'),
+ ('E um suplemento alimentar que apoia o equilibrio da imunidade e a defesa natural do organismo, gracas a acao antioxidante dos compostos da propolis. Ajuda a combater os radicais livres do dia a dia e a manter o corpo em equilibrio ao longo do ano.','É um suplemento alimentar de extrato de própolis concentrado, rico em flavonoides e compostos fenólicos naturais, para fazer parte da sua rotina todos os dias.'),
+ ('A constancia no uso diario e o que ajuda a manter o equilibrio da imunidade.','A constância no uso diário é o que faz a diferença na rotina.'),
+ ('A constancia e o que traz o melhor resultado, mantendo o equilibrio da imunidade ao longo do tempo.','A constância é o que faz a diferença na rotina.'),
+ ('o uso diario por periodos prolongados e o que favorece o equilibrio da imunidade.','o uso diário e contínuo.'),
+ ('Pronto para reforçar sua defesa natural?','Pronto para começar a sua rotina?'),
+ ('Equilíbrio da imunidade','Uso diário'),
+ ('Defesa natural','Origem natural'),
+],
+'s_vitamins-minerals-lp.liquid':[
+ ('com antioxidantes que combatem os radicais livres.','com nutrientes antioxidantes.'),
+ ('O complexo B alimenta a produção de energia e combate o cansaço do dia a dia.','O complexo B auxilia no metabolismo energético e na redução do cansaço.'),
+ ('e na proteção celular contra os radicais livres do dia a dia.','e na proteção contra os danos dos radicais livres.'),
+ ('além de antioxidantes que ajudam a combater os radicais livres.','além de nutrientes antioxidantes.'),
+],
+'s_d3-50000-lp.liquid':[
+ ('— a gordura boa que potencializa a absorção da D3 e cuida do coração. Combina perfeitamente.','— a gordura boa que acompanha bem as vitaminas lipossolúveis. Combina perfeitamente.'),
+ ('O Ômega 3 traz gordura boa que potencializa a absorção das vitaminas lipossolúveis e ainda cuida do coração.','O Ômega 3 traz a gordura boa que acompanha bem as vitaminas lipossolúveis.'),
+],
+'s_d3-k2a-lp.liquid':[
+ ('— a gordura boa que potencializa a absorção da D3 e cuida do coração. Combina perfeitamente.','— a gordura boa que acompanha bem as vitaminas lipossolúveis. Combina perfeitamente.'),
+ ('O Ômega 3 traz gordura boa que potencializa a absorção das vitaminas lipossolúveis e ainda cuida do coração.','O Ômega 3 traz a gordura boa que acompanha bem as vitaminas lipossolúveis.'),
+],
+'s_imunopet-lp.liquid':[
+ ('<span>Imunidade equilibrada</span>','<span>Cuidado diário</span>'),
+ ('apoiando o equilíbrio da imunidade, a vitalidade e o bem-estar de cães e gatos','para a vitalidade e o bem-estar de cães e gatos'),
+ ('— apoiando a saúde celular e o equilíbrio da imunidade dele, todos os dias.','— para a vitalidade e o bem-estar dele, todos os dias.'),
+ ('Ação antioxidante que ajuda a combater os radicais livres do dia a dia.','Fosfoetanolamina pura, em dose pensada para pets.'),
+ ('Mais disposição, mais vitalidade e o equilíbrio da imunidade de quem merece todo o seu cuidado.','Mais vitalidade e bem-estar para quem merece todo o seu cuidado.'),
+ ('Apoia as defesas naturais do organismo do seu pet.','Um cuidado simples para o dia a dia do seu pet.'),
+ ('Ajuda a combater os radicais livres do dia a dia.','Fórmula pura, sem misturas.'),
+ ('<h3>Apoia as defesas</h3><p>Ajuda a manter o equilíbrio da imunidade do seu pet.</p>','<h3>Cuidado diário</h3><p>Um hábito simples na rotina do seu pet.</p>'),
+ ('Tem efeitos colaterais?','Como usar com segurança?'),
+ ('O ImunoPet e bem tolerado e pensado para uso diario.','O ImunoPet foi pensado para uso diário. Antes de começar, converse com o veterinário do seu pet.'),
+ ('Apoia o equilibrio da imunidade, a saude celular e o bem-estar','Pensado para a vitalidade e o bem-estar'),
+ ('Equilíbrio da imunidade','Vitalidade'),
+],
+}
+files=['s_lp-omega3.liquid','s_creatina-lp.liquid','s_life-gummy-lp.liquid','s_life-hair-lp.liquid','s_green-propolis-lp.liquid','s_propolis-extract-lp.liquid','s_vitamins-minerals-lp.liquid','s_d3-50000-lp.liquid','s_d3-k2a-lp.liquid','s_imunopet-lp.liquid','s_life-protein-lp.liquid']
+for f in files:
+    s=open(f).read(); hits=0; miss=[]
+    for a,b in COMUM+POR.get(f,[]):
+        c=s.count(a)
+        if c: s=s.replace(a,b); hits+=c
+        elif (a,b) in POR.get(f,[]): miss.append(a[:60])
+    open(f,'w').write(s); print(f,'trocas',hits,'| nao achou:',miss)
