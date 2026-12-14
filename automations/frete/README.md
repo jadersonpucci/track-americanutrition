@@ -90,3 +90,21 @@ São Paulo, Manaus e Curitiba: só SEDEX e PAC. A Serena usa a mesma cotação, 
 `JT_OFF = true` no "Formatar resposta" do `D1l2l3IUrk4Lf9O1`
 (`automations/serena-whatsapp/nodes/calcular-frete-formatar-resposta.js`). Testado: Curitiba devolveu só PAC e SEDEX.
 Religar: `JT_OFF = false` nos dois nós.
+
+## J&T fora também do "Consultar Frete Região" (14/12/2026)
+
+Pedido do Jaderson ("Serena está cotando JT, por enquanto ainda não é pra cotar"). A trava de 23/11 não tinha pegado a
+segunda ferramenta de frete da Serena, **[Serena Tool] Consultar Frete Regiao** (`T7bwQw2NJXQTqpoC`,
+`/webhook/consultar-frete-regiao`), que cotava Correios e J&T direto na Envia (preço da Envia, sem margem, diferente do
+checkout). O "Formatar resposta" ([`consultar-frete-regiao-formatar.js`](../serena-whatsapp/nodes/consultar-frete-regiao-formatar.js))
+agora usa a mesma cotação do checkout (`/webhook/frete-cotacao`, pacote de 1 frasco) e só cai na Envia (Correios, +2%) se
+ela não responder; `JT_OFF = true` ignora a J&T nos dois caminhos. Testado no ar: Toledo/PR, São Paulo e Manaus só com
+SEDEX e PAC.
+
+O prompt também falava em J&T ("os pedidos saem pelos Correios ou J&T Express") e a base tem a tabela de prazos da J&T
+por estado. Entrou um adendo no `system_prompt` dizendo que a J&T está suspensa (não cotar, não oferecer, não tirar prazo
+da base; rastreio de pedidos antigos da J&T continua), registrado em
+`automations/serena-whatsapp/nodes/serena-config-adendos-prompt.md`. Sandbox: "Tem J&T?" → "Hoje os envios saem pelos
+Correios (SEDEX e PAC)... A J&T não está disponível no momento".
+
+Religar: `JT_OFF = false` nos três nós (cotação, Calcular Frete, Consultar Frete Região) e tirar o adendo de 14/12.
