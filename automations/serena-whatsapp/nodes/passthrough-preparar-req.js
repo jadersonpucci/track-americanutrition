@@ -53,6 +53,12 @@ if (Array.isArray(b.tools)) {
       en.push('agendar_retorno');
       c.description = String(c.description || '') + ' Quando combinar com o cliente de retomar a conversa numa data (ele compra quando receber, vai falar com o medico ou a familia, ou pediu para voce chamar depois), use agendar_retorno com dados {"telefone":"numero da linha Telefone do cliente","quando":"AAAA-MM-DD ou AAAA-MM-DD HH:MM","motivo":"o que foi combinado, em uma frase"}; no dia voce manda a mensagem. So diga que vai chamar depois que a ferramenta confirmar.';
     }
+    // 14/12/2026 (caso AN-17284, Vivian/PROMO5): o link do checkout passa a creditar o representante que trouxe o cliente
+    // ao WhatsApp, achado pelo telefone ([Serena Tool] Gerar Checkout, no "Afiliado do cliente"). Para isso a Serena
+    // manda o telefone na chamada. Sem telefone o link sai como antes (ref=serena).
+    if (Array.isArray(en) && en.indexOf('gerar_checkout') >= 0 && String(c.description || '').indexOf('representante que indicou') < 0) {
+      c.description = String(c.description || '') + ' Em gerar_checkout inclua sempre em dados tambem "telefone" com o numero da linha Telefone do cliente (o link sai com o representante que indicou o cliente).';
+    }
     return c;
   });
 }

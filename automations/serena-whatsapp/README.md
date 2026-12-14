@@ -3554,3 +3554,33 @@ endereço completos para número novo, consultar status sem ferramenta).
 
 Achado para o Core (não mexido): a trava de link repetido tira **todas** as linhas com a URL quando ela aparece duas
 vezes na mesma resposta, e deixa "Acompanhe em tempo real:" sem o link (caso de 10/12 no rastreio).
+
+## Venda da Serena com cliente trazido por afiliado (14/12/2026)
+
+Caso AN-17284 (Vivian, PROMO5): a cliente abriu o site pelo link da Vivian (`?d=PROMO5`), tocou no botão do WhatsApp
+(clique `NFCMUN` em `wpp_cliques`, a 1ª mensagem leva `[AN-NFCMUN]`) e fechou com a Serena. O link de checkout da Serena
+abre no navegador do WhatsApp, sem o cookie `an_aff`, e desde 09/11 o `ref=serena` não credita ninguém: a venda ficou sem
+representante e a cliente pagou sem o cupom do link. Creditado à mão (conversão 2955, R$ 98,10, sem aviso à Vivian).
+
+**Levantamento** (cliques de afiliado no botão do WhatsApp desde 28/07, cruzados com os pedidos citados pela Serena nos
+30 dias seguintes): 96 conversas; a maioria comprou com o cupom do afiliado e foi creditada. Ficaram sem o afiliado:
+AN-15359 (Karin, creditada à Serena R$ 0), AN-15637 (Vivian, Serena R$ 0), AN-16200 (Vivian, sem conversão, 29 dias
+depois do clique), AN-16467 (Karin, Serena R$ 0) e AN-17284. Só pega pedido cujo número a Serena citou na conversa.
+
+**Correção, em duas camadas:**
+- `af_afiliado_por_telefone(tel, ate)` ([`../afiliados/af_afiliado_por_telefone.sql`](../afiliados/af_afiliado_por_telefone.sql)):
+  telefone → conversas da Serena → código `[AN-…]` → clique em `wpp_cliques` com ref/cupom de afiliado ativo, dentro da
+  janela de atribuição (30 dias), último clique.
+- **No link:** o passthrough pede o `telefone` em `gerar_checkout`; o Gerar Checkout (`GkMR4X0cFIs8u694`) ganhou o nó
+  "Afiliado do cliente" e o "Montar URL checkout" ([`nodes/gerar-checkout-montar-url.js`](nodes/gerar-checkout-montar-url.js))
+  monta `ref=<afiliado>&origem=serena` (o checkout credita o afiliado e mantém a tag WPP) e, se o link de origem dava
+  o cupom, `&discount=<cupom>`. Sem telefone ou sem clique, sai `ref=serena` como antes. Testado: telefone do caso →
+  `ref=PROMO5&origem=serena&discount=PROMO5`; no navegador o checkout grava `an_aff=PROMO5` e aplica "PROMO5 (-5%)";
+  no sandbox a Serena passou o telefone.
+- **Rede de segurança:** `[Afiliados] Venda da Serena com afiliado do WhatsApp` (`k3OcHW1zbXAOwT2w`,
+  [`../afiliados/venda-serena-afiliado-wpp.workflow.js`](../afiliados/venda-serena-afiliado-wpp.workflow.js)), a cada
+  15 min: pedido pago com tag SERENA (3 dias, feito há 10+ min), sem conversão de afiliado de verdade (a antiga da
+  Serena R$ 0 não conta) → se o telefone do cliente ou da entrega tem clique de afiliado → `registrar_conversao_manual`.
+  Cobre também PIX e boleto da Serena. Avisa só a equipe (serena-alerta); o afiliado não recebe aviso automático.
+  Teste a seco com as 11 vendas da Serena de 11 a 14/12: nenhuma a creditar (a AN-17284 já estava). Kill switch:
+  `serena_config afiliado_wpp_auto = off`.
