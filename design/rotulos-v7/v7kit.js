@@ -236,7 +236,7 @@ function textosVivos() {
   const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
   s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${esc(L[0])}</text>`;
   if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${esc(L[1])}</text>`;
-  if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
+  if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="${P.pilula_fonte || "MyriadPro-Black, 'Myriad Pro'"}" font-weight="${P.pilula_peso || 800}" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   const FM = `font-family="MyriadPro-Black, 'Myriad Pro Black', 'Myriad Pro', Arial" font-weight="900"`;
   s += `<text id="exp" x="3332" y="1528" ${FM} font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}</text>`;
   s += `<text id="lote" x="${P.lote_x || 3560}" y="1528" ${FM} font-size="31.3" fill="#000000">LOT#: ${esc(P.lote)}</text>`;

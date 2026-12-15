@@ -118,3 +118,8 @@ agora viram vetor chapado / perdem a máscara — o SVG final sai com 0 máscara
 - Máscaras da V7 (15/12/2026, revisão): todas são de alfa constante (<mask><rect fill-opacity=X>) → o kit troca por opacity=X
   no próprio elemento (idêntico ao original e o Illustrator entende). Opacidade de traço/preenchimento definida em grupo
   é empurrada para cada elemento. Resultado: 0 máscaras no SVG final.
+
+## ImunoFosfo 90 cápsulas (15/12/2026) — `produtos/imunofosfo90.json`
+Refeito do V7 oficial (cores originais), com as correções do kit (rede pontilhada vetorial, 0 máscaras, selo na cor do frasco).
+90 cápsulas, 3/dia, 30 porções, 650 mg/cápsula, 1.950 mg/porção; faixa "NANO MICRONIZED" em Myriad Pro Regular
+(`pilula_fonte`/`pilula_peso`, novas opções do kit). UPC 00199284665736. Lote 10327US (portal: slug imunofosfo, ficha já existente).
