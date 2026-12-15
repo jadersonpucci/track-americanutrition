@@ -213,6 +213,7 @@ function textosVivos() {
 }
 
 (async () => {
+  if (/^00\d{12}$/.test(P.codigo_barras)) P.codigo_barras = P.codigo_barras.slice(2);   // GTIN-14 da GS1 US ('00' + UPC-A)
   if (!checkDigitOk(P.codigo_barras)) throw new Error('dígito verificador inválido: ' + P.codigo_barras);
   const qrSvg = await QR.toString(P.qr_lote_url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#000000', light: '#0000' } });
   const bc = barcode(P.codigo_barras);

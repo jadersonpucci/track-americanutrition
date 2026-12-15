@@ -1,0 +1,19 @@
+{
+  "_fonte": "GS1 US (prints do Jaderson, 15/12/2026). GTIN-14 com '00' na frente = UPC-A de 12 dígitos impresso no rótulo. Todos com dígito verificador conferido.",
+  "_regra": "ImunoFosfo — TODAS as variantes em cápsulas usam 00199284665736 (UPC 1 99284 66573 6), inclusive o V7 oficial.",
+  "imunofosfo_capsulas": "00199284665736",
+  "imunofosfo_vegan_90": "00199284295551",
+  "imunofosfo_kids": "00199874024929",
+  "imunofosfo_liquid": "00199874735573",
+  "imunofosfo_diabetes": "00199874336534",
+  "imunopet": "00199874444666",
+  "d3_k2_a_e_50000ui": "00199874843476",
+  "d3_k2_a": "00199284991248",
+  "life_hair": "00199874825939",
+  "life_protein": "00199284381841",
+  "vitaminas_minerais_premium": "00199284974982",
+  "_sem_gtin_na_lista": {
+    "omega3": "rótulo usa 7898670102512 (prefixo 789 = Brasil) — confirmar",
+    "propolis": "rótulo usa 7891234567901 (informado em 15/12) — confirmar"
+  }
+}
