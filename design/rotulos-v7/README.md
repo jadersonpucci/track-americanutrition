@@ -89,3 +89,4 @@ O Jaderson descartou o formato 17 × 5,5 (não fica bom nessa proporção). Volt
 `rotulo55.js` e `redistribui55.js` ficam só como histórico — não usar.
 
 - Selo Made in USA: o texto PREMIUM QUALITY / MADE IN USA sai sempre na cor do frasco; só a bandeira mantém as cores (15/12/2026).
+- Nada de opacity/rgba no HTML do produto: vira máscara no SVG e o Illustrator não mostra (o kit avisa). Use cor chapada.

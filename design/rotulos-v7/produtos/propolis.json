@@ -137,7 +137,7 @@
     "cy": 1765,
     "opacidade": 0.6
   },
-  "html_extra": "<div style=\"position:absolute;left:3501px;top:1690px;width:480px;text-align:center;color:#FFFFFF\"><div style=\"font-weight:800;font-size:40px;letter-spacing:7px;line-height:1\">GREEN PROPOLIS</div><div style=\"margin:10px auto 0;width:300px;height:2px;background:rgba(255,255,255,.55)\"></div><div style=\"font-weight:600;font-size:21px;letter-spacing:8px;margin-top:10px;opacity:.9\">EXTRACT</div><div style=\"font-style:italic;font-weight:400;font-size:22px;margin-top:8px;opacity:.75\">from Baccharis dracunculifolia</div></div>",
+  "html_extra": "<div style=\"position:absolute;left:3501px;top:1690px;width:480px;text-align:center;color:#FFFFFF\"><div style=\"font-weight:800;font-size:40px;letter-spacing:7px;line-height:1\">GREEN PROPOLIS</div><div style=\"margin:10px auto 0;width:300px;height:2px;background:#9FB3A6\"></div><div style=\"font-weight:600;font-size:21px;letter-spacing:8px;margin-top:10px;color:#E6EDE8\">EXTRACT</div><div style=\"font-style:italic;font-weight:400;font-size:22px;margin-top:8px;color:#C9D6CD\">from Baccharis dracunculifolia</div></div>",
   "gap_esq": 12,
   "tarja_rep": 11,
   "pilula_largura": 690,

@@ -242,7 +242,8 @@ function textosVivos() {
   const altura = await pc.evaluate(() => { const c = document.querySelector('.col'); const r = c.getBoundingClientRect(); return r.bottom; });
   console.log('coluna esquerda termina em', Math.round(altura), 'pt (limite 1528)');
   const pdfC = path.join(OUT, '_conteudo.pdf'); await pc.pdf({ path: pdfC, width: '4252px', height: '1985px', printBackground: true, pageRanges: '1' });
-  const CONTEUDO = `<g id="conteudo_produto" transform="scale(${(4 / 3).toFixed(6)})">${outline(pdfC)}</g>`; fs.unlinkSync(pdfC);
+  const CONTEUDO = `<g id="conteudo_produto" transform="scale(${(4 / 3).toFixed(6)})">${outline(pdfC)}</g>`;
+  { const n = (CONTEUDO.match(/mask=/g) || []).length; if (n) console.warn('ATENÇÃO: ' + n + ' máscaras no conteúdo (transparência no HTML) — o Illustrator não mostra; use cor chapada'); } // mascaras no conteúdo fs.unlinkSync(pdfC);
 
   // base V7 -> apaga produto -> recolore -> encaixa faixas, conteúdo, selo e textos
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
