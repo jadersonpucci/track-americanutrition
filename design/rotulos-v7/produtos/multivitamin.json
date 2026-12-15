@@ -52,7 +52,7 @@
       ],
       [
         "Vitamin D",
-        "3.3 mcg (132 IU)",
+        "3.3 mcg",
         "17 %"
       ],
       [
@@ -61,17 +61,17 @@
         "45 %"
       ],
       [
-        "Thiamin (vitamin B1)",
+        "Thiamin",
         "0.93 mg",
         "78 %"
       ],
       [
-        "Riboflavin (vitamin B2)",
+        "Riboflavin",
         "1.1 mg",
         "85 %"
       ],
       [
-        "Niacin (vitamin B3)",
+        "Niacin",
         "12 mg",
         "75 %"
       ],
@@ -81,9 +81,14 @@
         "76 %"
       ],
       [
-        "Folate (132 mcg folic acid)",
+        "Folate",
         "224 mcg DFE",
         "56 %"
+      ],
+      [
+        "  (132 mcg folic acid)",
+        "",
+        ""
       ],
       [
         "Vitamin B12",
@@ -153,7 +158,7 @@
     ],
     "notas": []
   },
-  "facts_col_qtd": 118,
+  "facts_col_qtd": 90,
   "blocos": [
     {
       "titulo": "Other ingredients",
@@ -219,9 +224,9 @@
   },
   "html_extra": "<svg style=\"position:absolute;left:0;top:0;width:4252px;height:1985px;overflow:visible\" viewBox=\"0 0 4252 1985\"><line x1=\"2512\" y1=\"1750\" x2=\"2590\" y2=\"1736\" stroke=\"#A9A3D6\" stroke-width=\"2.2\" stroke-dasharray=\"2 8\" stroke-linecap=\"round\"/><line x1=\"2698\" y1=\"1736\" x2=\"2776\" y2=\"1750\" stroke=\"#A9A3D6\" stroke-width=\"2.2\" stroke-dasharray=\"2 8\" stroke-linecap=\"round\"/><line x1=\"2884\" y1=\"1750\" x2=\"2962\" y2=\"1736\" stroke=\"#A9A3D6\" stroke-width=\"2.2\" stroke-dasharray=\"2 8\" stroke-linecap=\"round\"/><line x1=\"3070\" y1=\"1736\" x2=\"3148\" y2=\"1750\" stroke=\"#A9A3D6\" stroke-width=\"2.2\" stroke-dasharray=\"2 8\" stroke-linecap=\"round\"/></svg><div style=\"position:absolute;left:2410px;top:1702px;width:96px;height:96px;box-sizing:border-box;border:2.6px solid #CFCBEC;border-radius:12px;color:#FFFFFF;font-family:Inter\"><div style=\"position:absolute;left:8px;top:5px;font-size:14px;font-weight:600;color:#DCD9F2\">20</div><div style=\"position:absolute;left:0;right:0;top:22px;text-align:center;font-size:42px;font-weight:700;line-height:1\">Ca</div><div style=\"position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:1.2px;color:#DCD9F2\">CALCIUM</div></div><div style=\"position:absolute;left:2596px;top:1688px;width:96px;height:96px;box-sizing:border-box;border:2.6px solid #CFCBEC;border-radius:12px;color:#FFFFFF;font-family:Inter\"><div style=\"position:absolute;left:8px;top:5px;font-size:14px;font-weight:600;color:#DCD9F2\">12</div><div style=\"position:absolute;left:0;right:0;top:22px;text-align:center;font-size:42px;font-weight:700;line-height:1\">Mg</div><div style=\"position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:1.2px;color:#DCD9F2\">MAGNESIUM</div></div><div style=\"position:absolute;left:2782px;top:1702px;width:96px;height:96px;box-sizing:border-box;border:2.6px solid #CFCBEC;border-radius:12px;color:#FFFFFF;font-family:Inter\"><div style=\"position:absolute;left:8px;top:5px;font-size:14px;font-weight:600;color:#DCD9F2\">26</div><div style=\"position:absolute;left:0;right:0;top:22px;text-align:center;font-size:42px;font-weight:700;line-height:1\">Fe</div><div style=\"position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:1.2px;color:#DCD9F2\">IRON</div></div><div style=\"position:absolute;left:2968px;top:1688px;width:96px;height:96px;box-sizing:border-box;border:2.6px solid #FF4D63;border-radius:12px;color:#FFFFFF;font-family:Inter\"><div style=\"position:absolute;left:8px;top:5px;font-size:14px;font-weight:600;color:#DCD9F2\">30</div><div style=\"position:absolute;left:0;right:0;top:22px;text-align:center;font-size:42px;font-weight:700;line-height:1\">Zn</div><div style=\"position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:1.2px;color:#DCD9F2\">ZINC</div></div><div style=\"position:absolute;left:3154px;top:1702px;width:96px;height:96px;box-sizing:border-box;border:2.6px solid #CFCBEC;border-radius:12px;color:#FFFFFF;font-family:Inter\"><div style=\"position:absolute;left:8px;top:5px;font-size:14px;font-weight:600;color:#DCD9F2\">34</div><div style=\"position:absolute;left:0;right:0;top:22px;text-align:center;font-size:42px;font-weight:700;line-height:1\">Se</div><div style=\"position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:1.2px;color:#DCD9F2\">SELENIUM</div></div><div style=\"position:absolute;left:3400px;top:1702px;width:760px;display:flex;gap:22px;align-items:center;color:#FFFFFF\"><svg viewBox=\"0 0 48 48\" style=\"width:62px;height:62px;flex:none;fill:none;stroke:#FFFFFF;stroke-width:2.4;stroke-linecap:round\"><circle cx=\"24\" cy=\"24\" r=\"8\"/><path d=\"M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4\"/></svg><div style=\"font-weight:600;font-size:25px;line-height:1.3;letter-spacing:0.5px;color:#ECEBF8\">STORE AWAY FROM LIGHT, HEAT AND MOISTURE.<br>ONCE OPENED, CONSUME WITHIN 60 DAYS.</div></div>",
   "gap_esq": 8,
-  "facts_fonte": 12,
-  "facts_pad": 2,
-  "escala_esq": 1.72,
+  "facts_fonte": 14,
+  "facts_pad": 3,
+  "escala_esq": 2.0,
   "pilula_largura": 760,
   "pilula_html": "<div style=\"position:absolute;left:1767px;top:1094px;width:760px;height:86px;border-radius:43px;background:#2E2A6B;display:flex;align-items:center;overflow:hidden;box-shadow:inset 0 0 0 3px #B9B4E2\">\n<div style=\"height:100%;padding:0 30px 0 38px;display:flex;align-items:center;background:linear-gradient(180deg,#F4F3FC 0%,#D3CFEE 45%,#A29CD3 100%);border-radius:43px 0 0 43px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)\"><span style=\"font-weight:900;font-size:30px;letter-spacing:7px;color:#2E2A6B;padding-right:22px\">PREMIUM</span></div>\n<div style=\"flex:1;text-align:center;font-weight:800;font-size:28px;letter-spacing:2px;color:#FFFFFF;padding-right:10px\">WITH NANOTECHNOLOGY</div></div>",
   "armazenamento_faixa": true,
@@ -234,5 +239,8 @@
       1118,
       1530
     ]
-  ]
+  ],
+  "facts_dividir": 13,
+  "facts_col_dv": 46,
+  "largura_esq": 1300
 }

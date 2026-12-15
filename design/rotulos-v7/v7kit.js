@@ -156,7 +156,13 @@ function conteudoHTML(qrSvg, bc) {
   const check = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M6 10.5l2.6 2.6L14 7.5"/></svg>`;
   const sun = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg>`;
   const f = P.facts;
-  const rows = f.linhas.map(r => { const ind = /^\s{2}/.test(r[0]); return `<div class="g row${ind ? ' ind' : ''}"><span>${r[0].trim()}</span><span>${r[1]}</span><span>${r[2]}</span></div>`; }).join('');
+  const linha = r => { const ind = /^\s{2}/.test(r[0]); return `<div class="g row${ind ? ' ind' : ''}"><span>${r[0].trim()}</span><span>${r[1]}</span><span>${r[2]}</span></div>`; };
+  const rows = f.linhas.map(linha).join('');
+  const hdrHtml = `<div class="g hdr"><span class="pb">${f.cabecalho_esq}</span><span class="c">${P.facts_col_titulo || 'Amount<br>Per Serving'}</span><span class="c">% Daily<br>Value</span></div>`;
+  // facts_dividir = N: tabela em duas colunas lado a lado (linhas 0..N-1 | N..fim), cada uma com o seu cabeçalho (formato "split" para muitos nutrientes)
+  const corpoFacts = P.facts_dividir
+    ? `<div class="split"><div>${hdrHtml}<div class="gap"></div>${f.linhas.slice(0, P.facts_dividir).map(linha).join('')}</div><div>${hdrHtml}<div class="gap"></div>${f.linhas.slice(P.facts_dividir).map(linha).join('')}</div></div>`
+    : `${hdrHtml}<div class="gap"></div>${rows}`;
   // código de barras
   const m = (bc.ean ? 446 : 413) / 95, x0 = 3339, y0 = 1263.6, hb = 176, hg = 189;   // UPC-A na largura do V7 oficial (dígito final cabe antes do QR)
   const guard = new Set([0,1,2,45,46,47,48,49,92,93,94]);
@@ -174,7 +180,9 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .sf h3{font-weight:900;font-size:42px;letter-spacing:-1px;line-height:1}
 .sf .srv{font-size:14.5px;font-weight:700;margin-top:6px;line-height:1.3}
 .sf .bar{height:8px;background:${T.NAVY};margin-top:7px}
-.sf .g{display:grid;grid-template-columns:1fr ${P.facts_col_qtd || 86}px 66px;align-items:center}
+.sf .g{display:grid;grid-template-columns:1fr ${P.facts_col_qtd || 86}px ${P.facts_col_dv || 66}px;align-items:center}
+.sf .split{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.sf .split>div+div{border-left:1.5px solid ${T.NAVY};padding-left:14px}
 .sf .hdr{padding:6px 0;border-bottom:1.5px solid ${T.NAVY}}
 .sf .hdr .pb{font-size:13.5px}
 .sf .hdr .c{font-size:11px;font-weight:700;text-align:right;line-height:1.15}
@@ -206,10 +214,9 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .codebox{position:absolute;left:3294px;top:1243px;width:753px;height:317px;border:3px solid ${T.LINE};border-radius:30px;background:#fff}
 .svgabs{position:absolute;left:0;top:0;width:4252px;height:1985px}
 </style></head><body>
-<div class="abs" id="col_esq" style="left:78px;top:89px;width:${(490 * 2.29 / (P.escala_esq || 2.29)).toFixed(1)}px;transform:scale(${P.escala_esq || 2.29})"><div class="col">
+<div class="abs" id="col_esq" style="left:78px;top:89px;width:${((P.largura_esq || 490 * 2.29) / (P.escala_esq || 2.29)).toFixed(1)}px;transform:scale(${P.escala_esq || 2.29})"><div class="col">
   <div class="sf"><h3>Supplement Facts</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
-    <div class="g hdr"><span class="pb">${f.cabecalho_esq}</span><span class="c">${P.facts_col_titulo || 'Amount<br>Per Serving'}</span><span class="c">% Daily<br>Value</span></div>
-    <div class="gap"></div>${rows}<div class="end"></div>${f.notas.map(n => `<div class="nota">${n}</div>`).join('')}</div>
+    ${corpoFacts}<div class="end"></div>${f.notas.map(n => `<div class="nota">${n}</div>`).join('')}</div>
   ${P.blocos.map(b => `<div class="blk"><h4>${b.titulo}</h4><p>${b.texto}</p></div>`).join('')}
   ${P.armazenamento_faixa ? '' : `<div class="store">${sun}<p>${P.armazenamento}</p></div>`}
 </div></div>

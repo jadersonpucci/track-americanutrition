@@ -146,3 +146,6 @@ Agora %VD da FDA: A 155 mcg 17 %, C 40 mg 44 %, D 3.3 mcg (132 IU) 17 %, E 6.7 m
 cálcio 43 %, ferro 51 %, iodo 67 %, magnésio 48 %, zinco 64 %, selênio 62 %; folato antes da B12 (ordem FDA); aviso de ferro
 (21 CFR 101.17(e)); sem logo da FDA, sem "higher absorption", "ultra concentrated" e "chelated minerals"; "nanotechnology" com grafia certa.
 Selo Nano da faixa removido (lugar do armazenamento) — a nanotecnologia está na pílula. UPC 00199284974982. Lote 65814VMUS (slug multivitamin).
+- 15/12 (Jaderson: tabela "praticamente ilegível"): Supplement Facts em **duas colunas** (`facts_dividir: 13` → vitaminas | minerais,
+  cada lado com seu cabeçalho Amount/%DV, separados por fio) e coluna esquerda mais larga (`largura_esq: 1300`). Fonte da tabela
+  28 pt na arte (antes 20,6). Nomes curtos permitidos pela FDA (Thiamin, Riboflavin, Niacin) e Vitamin D sem o "(132 IU)" opcional.
