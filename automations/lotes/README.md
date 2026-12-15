@@ -1,6 +1,7 @@
 # Consulta de lote (QR Code do rótulo) — 15/12/2026
 
-Cada lote impresso tem um QR que abre **https://americanutrition.com/pages/lote?l=CODIGO**.
+Cada lote impresso tem um QR que abre **https://americanutrition.com/pages/batch?l=CODIGO**
+(no site o termo é "batch" desde 15/12/2026; `/pages/lote?l=` continua funcionando, mesmo template).
 A página também tem campo para digitar o código (LOT# do rótulo).
 
 ## Peças
@@ -9,7 +10,7 @@ A página também tem campo para digitar o código (LOT# do rótulo).
 |---|---|
 | Tabelas `lotes`, `lote_consultas` + função `lote_consulta()` | `lotes.sql` (Supabase, RLS ligado: só o n8n acessa) |
 | Webhook `GET /webhook/lote?l=CODIGO&o=qr\|digitado` | n8n `FYDR4YGuAow1zTp2` — `consulta-lote.workflow.js` |
-| Página | Shopify page `lote` (id 144791699628), template `page.lote.json` → snippet `an-lote.liquid` |
+| Página | Shopify page `batch` (id 144813654188) e `lote` (id 144791699628, antiga), ambas com template `page.lote.json` → snippet `an-lote.liquid` |
 | QR do lote | `design/rotulo-imunofosfo/qr_lote.js CODIGO` (gera o SVG e troca o `qr.svg` usado pelo rótulo) |
 
 ## O que a página mostra
@@ -35,3 +36,7 @@ Recolher: `update lotes set status = 'recolhido', observacao = '...' where codig
 
 Consultas por lote: `select codigo, encontrado, count(*) from lote_consultas group by 1,2 order by 3 desc;`
 Muitas consultas de um código inexistente podem indicar rótulo falsificado circulando.
+
+## Lotes cadastrados
+- 9821US — ImunoFosfo 90 cápsulas, validade 11/2028
+- 10326US — ImunoFosfo 90 cápsulas, validade 12/2028 (QR em `design/rotulo-imunofosfo/qr_lote_10326US_*.svg`)

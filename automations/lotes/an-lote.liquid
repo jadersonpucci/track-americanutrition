@@ -1,18 +1,18 @@
 {%- comment -%}
-  Consulta de lote — americanutrition.com/pages/lote?l=<codigo>  (15/12/2026)
-  O QR Code de cada lote abre esta página. Os dados vêm do webhook n8n /webhook/lote
+  Consulta de batch (lote) — americanutrition.com/pages/batch?l=<codigo>  (15/12/2026; /pages/lote continua ativo)
+  O QR Code de cada batch abre esta página. Os dados vêm do webhook n8n /webhook/lote
   (workflow FYDR4YGuAow1zTp2 → função lote_consulta no Supabase; ver automations/lotes/).
 {%- endcomment -%}
 <div class="an-lote" id="anLote">
   <div class="anl-wrap">
     <p class="anl-eyebrow">America Nutrition · Qualidade</p>
-    <h1 class="anl-h1">Verifique seu lote</h1>
-    <p class="anl-sub">Confira a validade, a situação e o laudo de pureza do lote do seu frasco.</p>
+    <h1 class="anl-h1">Verifique seu batch</h1>
+    <p class="anl-sub">Confira a validade, a situação e o laudo de pureza do batch do seu frasco.</p>
 
     <form class="anl-form" id="anlForm" autocomplete="off">
-      <label for="anlCod">Código do lote</label>
+      <label for="anlCod">Código do batch</label>
       <div class="anl-row">
-        <input id="anlCod" name="l" inputmode="text" maxlength="30" placeholder="Ex.: 9821US" aria-describedby="anlHelp">
+        <input id="anlCod" name="l" inputmode="text" maxlength="30" placeholder="Ex.: 10326US" aria-describedby="anlHelp">
         <button type="submit">Verificar</button>
       </div>
       <small id="anlHelp">Está impresso no rótulo, ao lado da validade (LOT#).</small>
@@ -23,7 +23,7 @@
     <div class="anl-tips">
       <h2>Como conferir seu frasco</h2>
       <ul>
-        <li>O código do lote e a validade impressos no frasco devem ser os mesmos mostrados aqui.</li>
+        <li>O código do batch e a validade impressos no frasco devem ser os mesmos mostrados aqui.</li>
         <li>Compre só no site oficial ou com representantes autorizados da America Nutrition.</li>
         <li>Na dúvida, fale com a gente antes de consumir.</li>
       </ul>
@@ -107,25 +107,25 @@
     if (!r || r.ok === false) {
       var cod = esc((r && r.codigo) || inp.value);
       if (r && r.motivo === 'nao_encontrado') {
-        out.innerHTML = card('bad', 'Não encontramos o lote ' + cod,
+        out.innerHTML = card('bad', 'Não encontramos o batch ' + cod,
           'Confira se digitou igual ao rótulo, com as mesmas letras e números. Se o código estiver certo e não aparecer aqui, fale com a gente antes de consumir.',
-          '<div class="anl-sec">' + wa('Olá! Consultei o lote ' + ((r && r.codigo) || '') + ' no site e ele não foi encontrado.', '', 'Falar no WhatsApp') + '</div>');
+          '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + ((r && r.codigo) || '') + ' no site e ele não foi encontrado.', '', 'Falar no WhatsApp') + '</div>');
       } else if (r && r.motivo === 'codigo_invalido') {
-        out.innerHTML = card('warn', 'Digite o código do lote', 'Ele está no rótulo, ao lado da validade (LOT#).');
+        out.innerHTML = card('warn', 'Digite o código do batch', 'Ele está no rótulo, ao lado da validade (LOT#).');
       } else {
         out.innerHTML = card('warn', 'Não foi possível consultar agora', 'Tente de novo em instantes.');
       }
       return;
     }
     var st = r.status || 'liberado';
-    var kind = 'ok', title = 'Lote encontrado', text = 'Este lote consta no registro de produção da America Nutrition.';
-    if (st === 'recolhido' || st === 'bloqueado') { kind = 'bad'; title = 'Lote ' + (st === 'recolhido' ? 'recolhido' : 'bloqueado'); text = 'Não consuma o produto. Fale com a gente pelo WhatsApp para a troca.'; }
-    else if (st === 'em_analise') { kind = 'warn'; title = 'Lote em análise'; text = 'Este lote está passando por análise de qualidade. Fale com a gente antes de consumir.'; }
-    else if (r.vencido) { kind = 'warn'; title = 'Validade encerrada'; text = 'A validade deste lote terminou em ' + esc(mesAno(r.validade)) + '. Não consuma o produto.'; }
+    var kind = 'ok', title = 'Batch encontrado', text = 'Este batch consta no registro de produção da America Nutrition.';
+    if (st === 'recolhido' || st === 'bloqueado') { kind = 'bad'; title = 'Batch ' + (st === 'recolhido' ? 'recolhido' : 'bloqueado'); text = 'Não consuma o produto. Fale com a gente pelo WhatsApp para a troca.'; }
+    else if (st === 'em_analise') { kind = 'warn'; title = 'Batch em análise'; text = 'Este batch está passando por análise de qualidade. Fale com a gente antes de consumir.'; }
+    else if (r.vencido) { kind = 'warn'; title = 'Validade encerrada'; text = 'A validade deste batch terminou em ' + esc(mesAno(r.validade)) + '. Não consuma o produto.'; }
 
     var g = '<div class="anl-grid">'
       + '<div><span>Produto</span><b>' + esc(r.produto) + '</b></div>'
-      + '<div><span>Lote</span><b>' + esc(r.codigo) + '</b></div>'
+      + '<div><span>Batch</span><b>' + esc(r.codigo) + '</b></div>'
       + (r.fabricado_em ? '<div><span>Fabricação</span><b>' + esc(dataBr(r.fabricado_em)) + '</b></div>' : '')
       + '<div><span>Validade</span><b>' + esc(mesAno(r.validade) || '—') + '</b></div>'
       + '<div><span>Situação</span><b>' + esc(SIT[st] || st) + '</b></div>'
@@ -139,10 +139,10 @@
         + '</tbody></table>';
     }
     if (r.laudo_url) laudo += '<a class="anl-btn" href="' + esc(r.laudo_url) + '" target="_blank" rel="noopener">Ver laudo completo (PDF)</a>';
-    if (!an.length && !r.laudo_url) laudo += '<p>O laudo deste lote é enviado sob solicitação.</p>' + wa('Olá! Quero o laudo de pureza do lote ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo pelo WhatsApp');
+    if (!an.length && !r.laudo_url) laudo += '<p>O laudo deste batch é enviado sob solicitação.</p>' + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo pelo WhatsApp');
     laudo += '</div>';
     var nota = r.observacao ? '<div class="anl-note">' + esc(r.observacao) + '</div>' : '';
-    var acao = kind === 'ok' ? '' : '<div class="anl-sec">' + wa('Olá! Consultei o lote ' + r.codigo + ' e apareceu: ' + title + '.', '', 'Falar no WhatsApp') + '</div>';
+    var acao = kind === 'ok' ? '' : '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + r.codigo + ' e apareceu: ' + title + '.', '', 'Falar no WhatsApp') + '</div>';
     out.innerHTML = card(kind, title, text, g + nota + (kind === 'bad' ? acao : laudo + acao));
   }
 
@@ -151,7 +151,7 @@
     inp.value = cod;
     if (!cod) { render({ ok: false, motivo: 'codigo_invalido' }); return; }
     btn.disabled = true;
-    out.innerHTML = '<div class="anl-load"><i></i>Consultando o lote ' + esc(cod) + '…</div>';
+    out.innerHTML = '<div class="anl-load"><i></i>Consultando o batch ' + esc(cod) + '…</div>';
     var u = new URL(location.href); u.searchParams.set('l', cod); history.replaceState(null, '', u.toString());
     fetch(API + '?l=' + encodeURIComponent(cod) + '&o=' + origem, { cache: 'no-store' })
       .then(function (r) { return r.json(); })
@@ -161,7 +161,7 @@
   }
 
   form.addEventListener('submit', function (e) { e.preventDefault(); consultar(inp.value, 'digitado'); });
-  var q = new URLSearchParams(location.search).get('l');
+  var sp = new URLSearchParams(location.search), q = sp.get('l') || sp.get('b');
   if (q) consultar(q, 'qr');
 })();
 </script>

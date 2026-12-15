@@ -1,5 +1,5 @@
 const QR=require('qrcode'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
-const lote='10326US', url='https://americanutrition.com/pages/lote?l='+lote, out=path.join(__dirname,'qr_'+lote);
+const lote='10326US', url='https://americanutrition.com/pages/batch?l='+lote, out=path.join(__dirname,'qr_'+lote);
 (async()=>{const b=await chromium.launch();
 for (const [nome,cor] of [['preto','#000000'],['azul','#0A1A3F']]) {
   const svg=await QR.toString(url,{type:'svg',margin:1,errorCorrectionLevel:'M',color:{dark:cor,light:'#0000'}});
