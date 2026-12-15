@@ -36,3 +36,12 @@ Como gerar (precisa de `npm i playwright qrcode three@0.160.0` na pasta):
   silicon dioxide (anti-caking agent). Água removida.
 - `facts.js`, `why.js`, `ing.js`: blocos avulsos (tabela, Why ImunoFosfo, ingredientes).
 - Fontes Inter (OFL) em `fonts/`.
+
+## v4 — versão clara em SVG parte por parte (15/12/2026)
+
+`build4.js` exporta 27 partes, todas em contorno (sem fonte, sem imagem):
+- `partes_recortadas/NN_nome.svg` — cada parte com a prancheta justa em volta.
+- `partes_alinhadas/NN_nome.svg` — prancheta do rótulo inteiro, na posição certa (colar no lugar).
+- `rotulo_claro_partes.svg` — rótulo inteiro com grupos nomeados: fundo, frente, lateral_esquerda,
+  lateral_direita, codigos, tarja, e dentro de cada um as partes (01_fundo_degrade … 50_tarja_imunofosfo).
+- `sheet.js` monta a folha de conferência (`partes_folha.png`).
