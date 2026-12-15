@@ -271,7 +271,7 @@ function textosVivos() {
       for (const z of ['left', 'why', 'disc', 'code', 'pill', 'cards']) if (inside(bb, Z[z])) k = true;
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
-      if (inside(bb, Z.selo)) { el.setAttribute('data-manter-cor', '1'); continue; }   // selo Made in USA mantém as cores da bandeira
+      if (inside(bb, Z.selo) && !/^rgb\(38, 70, 14[47]\)$/.test(cs.fill)) { el.setAttribute('data-manter-cor', '1'); continue; }   // selo: bandeira mantém as cores; o texto PREMIUM QUALITY / MADE IN USA vai na cor do frasco
       for (const prop of ['fill', 'stroke']) { const v = cs[prop]; if (v && v.startsWith('rgb')) { const nv = window.__rc(v); if (nv.toUpperCase() !== v.toUpperCase()) { el.setAttribute(prop, nv); rec++; } } }
     }
     kill.forEach(el => el.remove());

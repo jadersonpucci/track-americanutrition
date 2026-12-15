@@ -87,3 +87,5 @@ Fluxo: `node v7kit.js produtos/X.json` (arte V7 150×70) → `node redistribui55
 ## 15/12/2026 — 17 × 5,5 cm DESCARTADO
 O Jaderson descartou o formato 17 × 5,5 (não fica bom nessa proporção). Volta o padrão V7 150 × 70 (v7kit.js).
 `rotulo55.js` e `redistribui55.js` ficam só como histórico — não usar.
+
+- Selo Made in USA: o texto PREMIUM QUALITY / MADE IN USA sai sempre na cor do frasco; só a bandeira mantém as cores (15/12/2026).
