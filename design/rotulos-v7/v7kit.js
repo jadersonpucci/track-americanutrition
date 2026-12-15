@@ -164,7 +164,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .card .v{font-weight:800;font-size:53px;line-height:1;letter-spacing:-.7px;color:${T.NAVY}}
 .card .v small{font-size:26px;font-weight:600;margin-left:4px;color:${T.BLUE}}
 .card .k{margin-top:8px;font-size:16.5px;font-weight:700;letter-spacing:3.4px;text-transform:uppercase;color:${T.MUTE}}
-.pill{position:absolute;left:1877px;top:1098px;width:540px;height:78px;border-radius:39px;background:${T.BRAND}}
+.pill{position:absolute;left:${2147 - (P.pilula_largura || 540) / 2}px;top:1098px;width:${P.pilula_largura || 540}px;height:78px;border-radius:39px;background:${T.BRAND}}
 .codebox{position:absolute;left:3294px;top:1243px;width:753px;height:317px;border:3px solid ${T.LINE};border-radius:30px;background:#fff}
 .svgabs{position:absolute;left:0;top:0;width:4252px;height:1985px}
 </style></head><body>

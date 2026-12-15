@@ -32,7 +32,7 @@ só para conferência.
   + ramos de alecrim-do-campo (Baccharis dracunculifolia), abelhas em voo e gotas de resina. Marca-d'água central `marca_dagua: "favo"`
   (favo escorrendo, um único path), ícone da abelha/favo na faixa (`icone_faixa`, vetorizado do .ai em `assets/abelha_favo.svg`),
   selo de texto à direita via `html_extra`. Fenólicos: 120 mg por cápsula (informado pelo Jaderson) = 240 mg por porção. Alvéolos destacados da faixa encaixados na grade de hexágonos do fundo (favoGrade).
-  Opções novas do kit: `pilula_tamanho`, `tarja_rep`, `icone_faixa`, `marca_dagua`, `html_extra`.
+  Opções novas do kit: `pilula_tamanho`, `pilula_largura`, `tarja_rep`, `icone_faixa`, `marca_dagua`, `html_extra`.
 
 ## Moléculas da faixa de baixo
 Cada produto mostra a fórmula estrutural dos seus ativos (`"moleculas"` no JSON; desenhos em `moleculas.js`,
