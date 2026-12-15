@@ -23,7 +23,8 @@ const C = P.cor; // { hue, escurece, satMax }
 function recolor(r, g, b) {
   const [h, s, l] = rgb2hsl(r, g, b);
   if (h < 190 || h > 255 || s < .12) return [r, g, b];
-  const l2 = l < .6 ? l * C.escurece : l, s2 = Math.min(s, C.satMax);
+  const lmin = recolor.faixa ? (C.lmin_faixa || 0) : recolor.base ? (C.lmin_base || 0) : 0;   // faixas: clareia os tons escuros (ex.: laranja não vira marrom)
+  const l2 = l < .6 ? lmin + (1 - lmin) * l * C.escurece : l, s2 = Math.min(s, C.satMax);
   return hsl2rgb(C.hue, s2, l2);
 }
 const toHex = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -37,8 +38,10 @@ const PAL = { NAVY: rc('#0A1A3F'), BRAND: rc('#07388E'), BLUE: rc('#1E4FC2'), MU
 
 // ---------- faixas (as da V7, recoloridas) ----------
 const strip = s => s.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+recolor.faixa = true;
 const faixaTopo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa_topo_dupla_reta.svg'), 'utf8')));
 const faixaBaixo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa_ondulada_dupla_molecula_2d.svg'), 'utf8')));
+recolor.faixa = false;
 // moléculas do produto na faixa de baixo (no lugar das genéricas da V7)
 let faixaBaixoProd = faixaBaixo;
 if (P.faixa_desenho === 'cardume') {
@@ -49,6 +52,11 @@ if (P.faixa_desenho === 'cardume') {
     const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
     faixaBaixoProd = faixaBaixoProd.replace(re, grupo.replace(`id="molecula_${i + 1}"`, `id="cardume_${i + 1}"`));
   });
+} else if (P.faixa_desenho === 'd3') {
+  const { faixaD3 } = require('./d3_faixa.js');
+  const gs = faixaD3(P.vagas_faixa || [[335, 900], [1118, 1640]]);
+  faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="colecalciferol">${gs[0]}</g>`)
+    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="sol">${gs[1]}</g>`);
 } else if (P.faixa_desenho === 'lifehair') {
   const { faixaLifeHair } = require('./lifehair_faixa.js');
   const gs = faixaLifeHair(P.vagas_faixa || [[335, 900], [1118, 1640]]);
@@ -97,7 +105,8 @@ if (P.icone_faixa) {   // ícone do produto na faixa, no lugar da chama da V7
   const h = P.icone_faixa.altura || 210, k = h / vb[3], w = vb[2] * k, cx = P.icone_faixa.cx || 554, cy = P.icone_faixa.cy || 1780;
   ICONE = `<g id="icone_faixa" transform="translate(${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)}) scale(${k.toFixed(4)})" fill="#FFFFFF" fill-opacity="${P.icone_faixa.opacidade || .55}">${strip(s).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '')}</g>`;
 }
-if (P.marca_dagua && typeof P.marca_dagua === 'object') {   // marca-d'água a partir de um SVG (potrace), em cor chapada clara
+if (P.marca_dagua === 'sol') { const { marcaSol } = require('./d3_faixa.js'); MARCA = marcaSol(2159, P.marca_cy || 760, P.marca_r || 300, P.cor_marca || '#FBEBDD'); }
+else if (P.marca_dagua && typeof P.marca_dagua === 'object') {   // marca-d'água a partir de um SVG (potrace), em cor chapada clara
   const m = P.marca_dagua, sv = fs.readFileSync(path.join(dir, m.svg), 'utf8'); const vb = sv.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
   const w = m.largura || 900, kk = w / vb[2];
   MARCA = `<g id="marca_dagua" transform="translate(${(m.cx || 2159) - w / 2} ${m.top || 300}) scale(${kk.toFixed(5)})" fill="${m.cor || '#EEE6F1'}">${strip(sv).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '')}</g>`;
@@ -128,6 +137,7 @@ function checkDigitOk(code) { const d = code.split('').map(Number), n = d.length
 
 const RC_SRC = `(() => { const C = ${JSON.stringify(C)};
   ${hex2rgb.toString()} ${rgb2hsl.toString()} ${hsl2rgb.toString()} ${recolor.toString()}
+  recolor.base = true;
   const toHex = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
   window.__rc = c => { const m = String(c).match(/rgba?\\(([\\d.]+)(%?),\\s*([\\d.]+)%?,\\s*([\\d.]+)%?/); if (m) { const k = m[2] ? 2.55 : 1; return toHex(recolor(Math.round(+m[1] * k), Math.round(+m[3] * k), Math.round(+m[4] * k))); }
     if (/^#[0-9a-f]{6}$/i.test(c)) return toHex(recolor(...hex2rgb(c))); return c; }; })()`;
@@ -158,7 +168,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .sf h3{font-weight:900;font-size:42px;letter-spacing:-1px;line-height:1}
 .sf .srv{font-size:14.5px;font-weight:700;margin-top:6px;line-height:1.3}
 .sf .bar{height:8px;background:${T.NAVY};margin-top:7px}
-.sf .g{display:grid;grid-template-columns:1fr 86px 66px;align-items:center}
+.sf .g{display:grid;grid-template-columns:1fr ${P.facts_col_qtd || 86}px 66px;align-items:center}
 .sf .hdr{padding:6px 0;border-bottom:1.5px solid ${T.NAVY}}
 .sf .hdr .pb{font-size:13.5px}
 .sf .hdr .c{font-size:11px;font-weight:700;text-align:right;line-height:1.15}
