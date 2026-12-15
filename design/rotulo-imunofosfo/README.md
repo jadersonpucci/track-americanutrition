@@ -18,3 +18,21 @@ sem "all natural"/"no side effects", aviso DSHEA completo.
 Como gerar (precisa de `npm i playwright qrcode three@0.160.0` na pasta):
 
     node build2.js && node shot3d.js
+
+## v3 — versão clara, 100% vetor, em camadas (15/12/2026)
+
+- `build3.js` gera `rotulo_claro.png` (prévia), `rotulo_claro_vetorizado.pdf`,
+  `rotulo_claro_camadas.svg` (grupos nomeados) e `camadas/NN_nome.pdf|svg`.
+  As camadas têm a mesma prancheta: no Illustrator, colar no lugar (Cmd+Shift+V).
+  Camadas: 01_fundo, 02_textura, 03_ondas, 04_frente, 05_lateral_esquerda,
+  06_lateral_direita, 07_codigos, 08_tarja.
+- Texto em contorno (sem fontes no PDF): PDF do Chromium → `pdftocairo -svg` →
+  glifos achatados em `<path>` → PDF de novo. Degradês das camadas 01/03 vão direto
+  do SVG (o pdftocairo rasterizaria a transparência).
+- Logo e chama vetorizados com potrace (`vec/`), cores da marca #07388E / #AD0404.
+- Supplement Facts por cápsula, % DV pela tabela atual da FDA (Ca 1300, P 1250,
+  Mg 420, Zn 11 mg). Sem a linha/molécula da fosfoetanolamina.
+- Other ingredients: microcrystalline cellulose (stabilizer), gelatin (capsule),
+  silicon dioxide (anti-caking agent). Água removida.
+- `facts.js`, `why.js`, `ing.js`: blocos avulsos (tabela, Why ImunoFosfo, ingredientes).
+- Fontes Inter (OFL) em `fonts/`.
