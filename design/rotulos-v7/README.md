@@ -115,3 +115,6 @@ faixa "PHASE ONE | 7-DAY PROTOCOL" (vermelho + azul, escudo), selo Nano Technolo
 coluna "Amount Per Capsule" (`facts_col_titulo`). UPC = o mesmo do ImunoFosfo (00199284665736). Lote 10254US (portal: imunofosfo_phase1).
 Kit: elementos da V7 com máscara (chama-marca-d'água, chama da faixa, selo Nano, filete do topo, filetes do DIETARY SUPPLEMENT)
 agora viram vetor chapado / perdem a máscara — o SVG final sai com 0 máscaras (o Illustrator não mostra máscara).
+- Máscaras da V7 (15/12/2026, revisão): todas são de alfa constante (<mask><rect fill-opacity=X>) → o kit troca por opacity=X
+  no próprio elemento (idêntico ao original e o Illustrator entende). Opacidade de traço/preenchimento definida em grupo
+  é empurrada para cada elemento. Resultado: 0 máscaras no SVG final.

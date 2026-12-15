@@ -283,11 +283,17 @@ function textosVivos() {
         if (Math.abs(r.width - 619) < 6 && Math.abs(r.height - 1060) < 6 && Math.abs(r.left - 1844) < 6) { const alvo = u.parentNode.getAttribute('mask') ? u.parentNode : u;
           [...fr.childNodes].forEach(n => alvo.parentNode.insertBefore(document.importNode(n, true), alvo)); alvo.remove(); break; } } }
     // elementos da V7 com máscara (o Illustrator não mostra máscara): chama-marca-d'água vira vetor chapado, selo Nano perde a máscara, filete do topo sai
+    // máscara de alfa constante (pdftocairo: <mask><g filter><rect fill-opacity=X/></g></mask>) -> opacity=X, idêntico ao original
+    const alfaMascara = el => { const id = (el.getAttribute('mask') || '').match(/url\(#([^)]+)\)/); const mk = id && document.getElementById(id[1]); if (!mk) return null;
+      const rs = mk.querySelectorAll('rect'); if (rs.length !== 1 || mk.querySelectorAll('path, use, image, circle, polygon').length) return null;
+      return +(rs[0].getAttribute('fill-opacity') || 1); };
     root.querySelectorAll('[mask]').forEach(el => { if (el.closest('defs, mask')) return; const r = el.getBoundingClientRect();
+      if (r.width > 4000 && r.height < 40 && r.top < 60) { el.remove(); return; }
+      if (!(MARCA && Math.abs(r.width - 619) < 8 && Math.abs(r.left - 1844) < 8)) { const a = alfaMascara(el); if (a != null) { el.removeAttribute('mask'); el.setAttribute('opacity', String(+a.toFixed(4))); return; } }
       if (!MARCA && Math.abs(r.width - 619) < 8 && Math.abs(r.left - 1844) < 8 && Math.abs(r.height - 1060) < 8) {
         const fr = new DOMParser().parseFromString(`<svg xmlns="${NS}">${CHAMA_MARCA.replace(/__COR__/g, window.__rc('#E0E6F3'))}</svg>`, 'image/svg+xml').documentElement;
         [...fr.childNodes].forEach(n => el.parentNode.insertBefore(document.importNode(n, true), el)); el.remove(); return; }
-      if (r.left >= 3540 && r.right <= 3980 && r.top >= 1620 && r.bottom <= 1910) { el.removeAttribute('mask'); return; }
+      if (r.left >= 3540 && r.right <= 3980 && r.top >= 1620 && r.bottom <= 1910) { el.removeAttribute('mask'); el.setAttribute('opacity', '0.7'); return; }   // máscara-1024 = alfa constante 0,7
       if (r.width > 4000 && r.height < 40 && r.top < 60) { el.remove(); return; }
       if (Math.abs(r.left - 487) < 8 && Math.abs(r.top - 1671) < 8 && Math.abs(r.height - 216) < 8) { if (!ICONE) { const fr = new DOMParser().parseFromString(`<svg xmlns="${NS}">${CHAMA_B}</svg>`, 'image/svg+xml').documentElement;
         [...fr.childNodes].forEach(n => el.parentNode.insertBefore(document.importNode(n, true), el)); } el.remove(); return; }
@@ -354,6 +360,10 @@ function textosVivos() {
       root.querySelectorAll('image').forEach(im => { if (!refs.has(im.id)) { im.remove(); imgs++; } });
       root.querySelectorAll('defs > g[id^="source-"]').forEach(g => { if (!refs.has(g.id)) g.remove(); });
     }
+    // opacidade de traço/preenchimento definida no GRUPO: o Illustrator não herda -> empurra para cada elemento (multiplicando)
+    root.querySelectorAll('g[stroke-opacity], g[fill-opacity]').forEach(g => { for (const a of ['stroke-opacity', 'fill-opacity']) { const v = g.getAttribute(a); if (v == null) continue;
+      g.querySelectorAll('path, polygon, polyline, line, circle, ellipse, rect, use').forEach(el => { const own = el.getAttribute(a); el.setAttribute(a, String(+((own == null ? 1 : +own) * +v).toFixed(4))); });
+      g.removeAttribute(a); } });
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
   }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA });
   console.log('base:', res);
