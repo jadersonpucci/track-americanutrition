@@ -38,7 +38,22 @@ const PAL = { NAVY: rc('#0A1A3F'), BRAND: rc('#07388E'), BLUE: rc('#1E4FC2'), MU
 const strip = s => s.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const faixaTopo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa_topo_dupla_reta.svg'), 'utf8')));
 const faixaBaixo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa_ondulada_dupla_molecula_2d.svg'), 'utf8')));
-const BANDS = `<g id="faixa_topo" transform="matrix(2.126 0 0 3 0 0.5)">${faixaTopo}</g><g id="faixa_baixo" transform="matrix(2.126 0 0 2.126 0 1538.5)">${faixaBaixo}</g>`;
+// moléculas do produto na faixa de baixo (no lugar das genéricas da V7)
+let faixaBaixoProd = faixaBaixo;
+if (P.moleculas && P.moleculas.length) {
+  const { desenha } = require('./moleculas.js');
+  const vagas = [[335, 900], [1118, 1640]];               // espaços livres (unidades da faixa): entre a chama e o QR, e entre o QR e o selo
+  P.moleculas.slice(0, 2).forEach((nome, i) => {
+    const { g, box } = desenha(nome, '#FFFFFF', '#FF4D63');
+    const [x0, x1] = vagas[i], k = (x1 - x0) / (box[2] - box[0]), cy = 56;   // cy em coordenadas do conteúdo da faixa (já deslocado 28 para baixo)
+    const tx = x0 - box[0] * k, ty = cy - ((box[1] + box[3]) / 2) * k;
+    const grupo = `<g id="molecula_${i + 1}" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(4)})" opacity=".55">${g}</g>`;
+    const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
+    if (!re.test(faixaBaixoProd)) throw new Error('marcador da molécula não encontrado');
+    faixaBaixoProd = faixaBaixoProd.replace(re, grupo);
+  });
+}
+const BANDS = `<g id="faixa_topo" transform="matrix(2.126 0 0 3 0 0.5)">${faixaTopo}</g><g id="faixa_baixo" transform="matrix(2.126 0 0 2.126 0 1538.5)">${faixaBaixoProd}</g>`;
 
 // ---------- selo/logo do produto na faixa (lugar do Nano Technology) ----------
 const CHAMA = fs.readFileSync(path.join(dir, 'assets/flame_vec.svg'), 'utf8');

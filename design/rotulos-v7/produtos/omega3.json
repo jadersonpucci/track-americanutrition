@@ -121,5 +121,9 @@
     "cx": 3741,
     "cy": 1772
   },
-  "gap_esq": 10
+  "gap_esq": 10,
+  "moleculas": [
+    "EPA",
+    "DHA"
+  ]
 }

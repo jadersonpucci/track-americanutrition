@@ -27,3 +27,9 @@ só para conferência.
 
 ## Produtos
 - `produtos/omega3.json` — Ômega 3 (verde), lote 5687US, EAN 7898670102512.
+
+## Moléculas da faixa de baixo
+Cada produto mostra a fórmula estrutural dos seus ativos (`"moleculas"` no JSON; desenhos em `moleculas.js`,
+estilo 2D da V7: carbono = vértice, oxigênio = nó vermelho, ligação dupla = traço interno).
+- Ômega 3: EPA (20 carbonos, 5 duplas: Δ5, 8, 11, 14, 17) e DHA (22 carbonos, 6 duplas: Δ4, 7, 10, 13, 16, 19).
+Sem `"moleculas"`, ficam as moléculas genéricas da V7.
