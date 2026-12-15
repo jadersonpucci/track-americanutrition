@@ -1,0 +1,29 @@
+# Padrão V7 — gerador dos rótulos da linha (15/12/2026)
+
+Base oficial: `base/rotulo_imunofosfo_V7.pdf` (Illustrator, 1500 × 700 mm = escala 10× do rótulo).
+
+## Como gerar um rótulo
+```
+pdftocairo -svg base/rotulo_imunofosfo_V7.pdf v7.svg     # uma vez
+npm i playwright qrcode pngjs                            # uma vez
+node v7kit.js produtos/omega3.json                        # -> saida/omega3/rotulo_omega3_v7.svg + previa_omega3.png
+```
+
+## O que o script faz
+1. Abre a V7 e apaga o que é do produto: coluna esquerda (tabela, ingredientes, uso, advertência, armazenamento),
+   alegações "Why", aviso FDA, nome, pílula, cards, cartão do código de barras, tarja, selo da faixa e as faixas.
+2. Gira a cor da marca (azul) para a cor do produto (`cor.hue`), mantendo o selo Made in USA com a bandeira.
+3. Encaixa as faixas vetoriais (as mesmas da V7) nas posições medidas:
+   faixa de cima = `assets/faixa_topo_dupla_reta.svg` × (2,126; 3) em y 0,5;
+   faixa de baixo = `assets/faixa_ondulada_dupla_molecula_2d.svg` × 2,126 em y 1538,5 (erro do ajuste 0,4 pt).
+4. Gera os blocos do produto em Inter (contorno) nas mesmas posições/escala da V7 (2,29×).
+5. Código de barras EAN-13/UPC-A em vetor (confere o dígito verificador), QR do lote em vetor.
+6. Textos que na V7 são fonte viva continuam vivos no SVG: nome e tarja (Condor-Medium),
+   pílula (MyriadPro-Regular), EXP/LOT e "Scan to verify" (MyriadPro-Black). Abrir no Illustrator com as fontes instaladas.
+7. Resultado sem nenhuma imagem raster (só vetor).
+
+A prévia PNG usa fontes substitutas (Barlow Condensed no lugar da Condor, Source Sans 3 no lugar da Myriad),
+só para conferência.
+
+## Produtos
+- `produtos/omega3.json` — Ômega 3 (verde), lote 5687US, EAN 7898670102512.
