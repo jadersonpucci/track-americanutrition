@@ -62,6 +62,12 @@ function favo(cx, cy, r, celulas, cor, sw) {
     return `<polygon points="${hex(x, y, r * 0.9)}" fill="${cheio ? cor : 'none'}" fill-opacity="${cheio ? (op * 0.35).toFixed(2) : 0}" stroke="${cor}" stroke-width="${sw}" stroke-opacity="${op}" stroke-linejoin="round"/>`; }).join('');
 }
 
+function favoGrade(celulas, cor) {
+  const r = 40 / Math.sqrt(3);
+  return celulas.map(([c, l, op, cheio]) => { const x = 40 * c + (l % 2 ? 20 : 0), y = 34.641 * l;
+    return `<polygon points="${hex(x, y, r)}" fill="${cheio ? cor : 'none'}" fill-opacity="${cheio ? (op * 0.35).toFixed(2) : 0}" stroke="${cor}" stroke-width="1.3" stroke-opacity="${op}" stroke-linejoin="round"/>`; }).join('');
+}
+
 // ---------- abelha ----------
 function abelha(x, y, s, ang, cor, sw, op = 1) {
   const w = (sw / s).toFixed(3);
@@ -106,10 +112,10 @@ function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63') {
     const alt = 112, k = alt / (by1 - by0), larg = (bx1 - bx0) * k;
     const tx = cx - larg / 2 - bx0 * k + 20, ty = 56 - ((by0 + by1) / 2) * k;
     let g = `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(4)})" opacity=".62">${m.g}</g>`;
-    const esq = [[0, 0, .55], [1, 0, .35, 1], [0, 1, .4], [-1, 1, .25], [1, -1, .3], [0, -1, .22], [-1, 0, .18]];
-    g += `<g opacity=".8">${favo(x0 + 50, 56, 15, esq, cor, 1.3)}</g>`;
-    const dir = [[0, 0, .3], [-1, 1, .22], [0, -1, .2, 1], [1, -1, .14]];
-    g += `<g opacity=".8">${favo(x1 - 28, 50, 13, dir, cor, 1.2)}</g>`;
+    // alvéolos destacados encaixados EXATAMENTE na grade de hexágonos do fundo da faixa (r 23.094, passo 40 × 34.641)
+    const esq = [[9, 1, .55], [10, 1, .4, 1], [9, 2, .45], [10, 2, .3], [8, 2, .22], [11, 1, .2]];
+    const dir = [[21, 1, .35], [21, 2, .25, 1], [22, 2, .18]];
+    g += favoGrade(esq, cor) + favoGrade(dir, cor);
     out.push(g);
   }
   // ---- vaga 2: ramos + abelhas em voo + gotas de resina

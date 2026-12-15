@@ -31,7 +31,7 @@ só para conferência.
   Faixa de baixo `faixa_desenho: "propolis"` (`propolis_faixa.js`): artepillin C (ácido 3,5-diprenil-4-hidroxicinâmico) entre alvéolos de favo
   + ramos de alecrim-do-campo (Baccharis dracunculifolia), abelhas em voo e gotas de resina. Marca-d'água central `marca_dagua: "favo"`
   (favo escorrendo, um único path), ícone da abelha/favo na faixa (`icone_faixa`, vetorizado do .ai em `assets/abelha_favo.svg`),
-  selo de texto à direita via `html_extra`. Fenólicos: 40% do extrato (cápsula de 700 mg = 280 mg) → 450 mg de extrato/porção = 180 mg.
+  selo de texto à direita via `html_extra`. Fenólicos: 120 mg por cápsula (informado pelo Jaderson) = 240 mg por porção. Alvéolos destacados da faixa encaixados na grade de hexágonos do fundo (favoGrade).
   Opções novas do kit: `pilula_tamanho`, `tarja_rep`, `icone_faixa`, `marca_dagua`, `html_extra`.
 
 ## Moléculas da faixa de baixo
