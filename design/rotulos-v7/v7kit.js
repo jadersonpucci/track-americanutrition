@@ -78,7 +78,12 @@ let ICONE = '', MARCA = '', FUNDO = '';
   const f = path.join(dir, P.fundo_central || 'assets/fundo_pontilhado_central.svg');
   if (P.fundo_central !== false && fs.existsSync(f)) {
     let a = fs.readFileSync(f, 'utf8'); const css = {}; (a.match(/<style>([\s\S]*?)<\/style>/) || ['', ''])[1].replace(/([^{}]+)\{([^}]*)\}/g, (m, sel, body) => { sel.split(',').forEach(c => { c = c.trim().replace(/^\./, ''); css[c] = (css[c] || '') + body; }); return m; });
-    a = a.replace(/<\?xml[^>]*>/, '').replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/class="([^"]+)"/g, (m, cl) => { const st = cl.split(/\s+/).map(c => css[c] || '').join(';').replace(/\s+/g, ' ').replace(/mix-blend-mode:\s*multiply;?/, ''); return st.trim() ? `style="${st.trim()}"` : ''; });
+    // cor chapada (sem transparência): cinza #878787 a 20% × opacidade de cada classe, sobre branco
+    const base = P.cor_rede ? [0, 2, 4].map(i => parseInt(P.cor_rede.replace('#', '').substr(i, 2), 16)) : [135, 135, 135], A = P.opacidade_rede || .2;
+    const chapa = op => '#' + base.map(v => Math.round(255 - (255 - v) * A * op).toString(16).padStart(2, '0')).join('').toUpperCase();
+    a = a.replace(/<\?xml[^>]*>/, '').replace(/<defs>[\s\S]*?<\/defs>/, '').replace(/class="([^"]+)"/g, (m, cl) => { let op = 1, temFill = false;
+      cl.split(/\s+/).forEach(c => { const css_ = css[c] || ''; const o = css_.match(/(?:^|[;\s])opacity:\s*([\d.]+)/); if (o && c !== 'cls-9') op *= +o[1]; if (/fill:/.test(css_)) temFill = true; });
+      return temFill ? `fill="${chapa(op)}"` : ''; });
     FUNDO = `<g id="fundo_pontilhado_central" transform="translate(${P.fundo_central_x ?? 1202} ${P.fundo_central_y ?? 52})">${strip(a).replace(/data-name="[^"]*"/g, '')}</g>`;
   }
 }
@@ -279,8 +284,9 @@ function textosVivos() {
     // faixas no fundo de tudo (logo depois dos defs)
     let ref = root.firstChild; while (ref && (ref.nodeType !== 1 || ref.tagName === 'defs')) ref = ref.nextSibling;
     frag(BANDS).forEach(n => root.insertBefore(n, ref));
-    if (FUNDO) { const nos = frag(FUNDO); const alvo = lastBg && lastBg.isConnected ? lastBg : null; let depois = alvo; while (depois && depois.parentElement !== root) depois = depois.parentElement;
-      const antes = depois ? depois.nextSibling : ref; nos.forEach(n => root.insertBefore(n, antes)); }
+    if (FUNDO) {   // a rede original da V7 é um grupo de página inteira com máscara de luminosidade (o Illustrator não mostra): sai, entra a arte vetorial
+      root.querySelectorAll('[mask]').forEach(el => { if (el.closest('defs, mask')) return; const r = el.getBoundingClientRect(); if (r.width > 5000 && r.height > 2400) el.remove(); });
+      const depoisFaixa = document.getElementById('faixa_baixo').nextSibling; frag(FUNDO).forEach(n => root.insertBefore(n, depoisFaixa)); }
     // selo da faixa, conteúdo e textos por cima de tudo
     [ICONE, BADGE, CONTEUDO, TEXTOS].forEach(s => frag(s).forEach(n => root.appendChild(n)));
     // desdobra <use> de grupos (pdftocairo) em grupos comuns, para o Illustrator abrir como objetos normais

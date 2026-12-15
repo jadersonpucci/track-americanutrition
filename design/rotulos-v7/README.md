@@ -71,3 +71,15 @@ ficaria com ~2,3 pt. O `rotulo55.js` monta o rótulo em tamanho real (SVG width=
 - Texto vivo: nome (Condor), tarja, EXP e LOT. O resto é contorno.
 - Config por produto em `r55` (posições, faixa, `netq_html`) e `pilula_html55`.
 Uso: `node rotulo55.js produtos/propolis.json` → saida/<slug>_17x55/.
+
+## Escolhido (15/12/2026): V7 IDÊNTICO redistribuído em 17 × 5,5 cm — `redistribui55.js`
+Fluxo: `node v7kit.js produtos/X.json` (arte V7 150×70) → `node redistribui55.js produtos/X.json` → saida/X_17x55/.
+- Escala tudo para 55 mm de altura (k = 0,07857); a sobra de largura (52 mm) é distribuída: coluna esquerda fica,
+  frente vai para o centro (+26 mm), coluna direita encosta na borda (+52 mm). Fronteiras: x < 1300 e x > 2900 (unidades V7).
+- Faixas/fundos de largura total são esticados na horizontal; a grade de hexágonos e os desenhos da faixa
+  (artepillin/abelhas, cardume, moléculas) são refeitos na largura nova dentro de um grupo "não esticado" (sem deformar).
+- Rede pontilhada: a original da V7 era um grupo de página inteira com máscara de luminosidade (o Illustrator não mostra);
+  o kit agora remove esse grupo e põe a arte vetorial do Jaderson em cor chapada (sem transparência), atrás de tudo.
+- ATENÇÃO (o Jaderson escolheu manter o V7 idêntico): nesse tamanho a tabela Supplement Facts fica com ~2,3 pt
+  (FDA pede ≥ 6 pt para 12–40 pol²) e o código de barras com 11,4 mm de largura (GS1 recomenda ≥ 29,8 mm, 80%).
+  A alternativa com tipos legais é o `rotulo55.js` (layout próprio).
