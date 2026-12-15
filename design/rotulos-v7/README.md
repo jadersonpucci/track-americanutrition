@@ -83,3 +83,7 @@ Fluxo: `node v7kit.js produtos/X.json` (arte V7 150×70) → `node redistribui55
 - ATENÇÃO (o Jaderson escolheu manter o V7 idêntico): nesse tamanho a tabela Supplement Facts fica com ~2,3 pt
   (FDA pede ≥ 6 pt para 12–40 pol²) e o código de barras com 11,4 mm de largura (GS1 recomenda ≥ 29,8 mm, 80%).
   A alternativa com tipos legais é o `rotulo55.js` (layout próprio).
+
+## 15/12/2026 — 17 × 5,5 cm DESCARTADO
+O Jaderson descartou o formato 17 × 5,5 (não fica bom nessa proporção). Volta o padrão V7 150 × 70 (v7kit.js).
+`rotulo55.js` e `redistribui55.js` ficam só como histórico — não usar.
