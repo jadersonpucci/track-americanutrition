@@ -62,6 +62,11 @@ if (P.faixa_desenho === 'cardume') {
   const gs = faixaLifeHair(P.vagas_faixa || [[335, 900], [1118, 1640]]);
   faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="biotina">${gs[0]}</g>`)
     .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="fios_cabelo">${gs[1]}</g>`);
+} else if (P.faixa_desenho === 'multi') {
+  const { faixaMulti } = require('./multi_faixa.js');
+  const gs = faixaMulti(P.vagas_faixa || [[335, 900], [1118, 1640]]);
+  faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="acido_ascorbico">${gs[0]}</g>`)
+    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="minerais_vaga">${gs[1]}</g>`);
 } else if (P.faixa_desenho === 'propolis') {
   const { faixaPropolis } = require('./propolis_faixa.js');
   const gs = faixaPropolis(P.vagas_faixa || [[335, 900], [1118, 1640]], '#FFFFFF', '#FF4D63', P.faixa_molecula || 'artepilina', P.faixa_vaga2 || 'ramos');

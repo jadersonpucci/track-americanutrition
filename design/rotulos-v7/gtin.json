@@ -15,5 +15,9 @@
     "omega3": "rótulo usa 7898670102512 (prefixo 789 = Brasil) — confirmar"
   },
   "green_propolis": "00199284381841",
-  "_correcao": "15/12: 00199284381841 é o GREEN PROPOLIS (na lista da GS1 estava como Life Protein — errado). GTIN do Life Protein: a confirmar."
+  "_correcao": "15/12: 00199284381841 é o GREEN PROPOLIS (na lista da GS1 estava como Life Protein — errado). GTIN do Life Protein: a confirmar.",
+  "_lotes_usados": {
+    "vitaminas_minerais_premium": "65814VMUS (rótulo V7 15/12/2026)"
+  },
+  "propolis_extract": "A CONFIRMAR — não está na lista da GS1; rótulo usa provisório 7898670102512"
 }

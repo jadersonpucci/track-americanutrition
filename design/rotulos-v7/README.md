@@ -136,3 +136,13 @@ B6 76 %, zinco 64 %, selênio 34 **mcg** = 62 %, A 67 %), ordem e nomes FDA, fol
 sem "Calories 0", sem logo da FDA, sem "prevent infections / anti-inflammatory / higher absorption", excipientes padrão ImunoFosfo,
 aviso de alergia a produtos das abelhas. Lote 5124PEUS (portal: slug propolis_extract).
 **Código de barras PROVISÓRIO:** 7898670102512 (EAN brasileiro do rótulo antigo) — Propolis Extract não está na lista da GS1.
+
+## Vitamins & Minerals Premium (15/12/2026) — `produtos/multivitamin.json`
+Cor lavanda (hue 244). Símbolo flor-da-vida vetorizado do .ai (assets/mv_flor.svg: marca-d'água + ícone da faixa).
+Faixa (`faixa_desenho: "multi"`, multi_faixa.js): ácido ascórbico (vitamina C) na vaga 1; na vaga 2, "ladrilhos" de tabela
+periódica Ca · Mg · Fe · Zn · Se ligados por pontilhado (HTML → contorno; Zn com borda vermelha de destaque); armazenamento na faixa.
+Correções: o .ai tinha %VD pelos valores da **Anvisa (RDC 269)** e unidades erradas (A "155 mg", D "3.3 mg", B12 "2.0 mg").
+Agora %VD da FDA: A 155 mcg 17 %, C 40 mg 44 %, D 3.3 mcg (132 IU) 17 %, E 6.7 mg 45 %, folato 224 mcg DFE (132 mcg ác. fólico) 56 %,
+cálcio 43 %, ferro 51 %, iodo 67 %, magnésio 48 %, zinco 64 %, selênio 62 %; folato antes da B12 (ordem FDA); aviso de ferro
+(21 CFR 101.17(e)); sem logo da FDA, sem "higher absorption", "ultra concentrated" e "chelated minerals"; "nanotechnology" com grafia certa.
+Selo Nano da faixa removido (lugar do armazenamento) — a nanotecnologia está na pílula. UPC 00199284974982. Lote 65814VMUS (slug multivitamin).
