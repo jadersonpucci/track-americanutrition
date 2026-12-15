@@ -81,6 +81,45 @@
 .anl-load i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ln);border-top-color:var(--b);animation:anlspin .8s linear infinite}
 @keyframes anlspin{to{transform:rotate(360deg)}}
 @media (max-width:480px){.anl-row{flex-direction:column}.anl-row button{width:100%}.anl-grid{grid-template-columns:1fr}.anl-grid div:nth-child(odd){border-right:0}}
+.anl-fic{margin-top:18px;background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.anl-fic-top{display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid var(--ln);background:linear-gradient(135deg,var(--fc,#07388E)0%,#0A1A3F 100%);color:#fff}
+.anl-fic-top img{width:96px;height:96px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.anl-fic-top h3{margin:0;font-size:21px;font-weight:800;color:#fff}
+.anl-fic-top p{margin:3px 0 0;font-size:13.5px;opacity:.85}
+.anl-fic-top a{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--fc,#07388E)!important;font-weight:700;font-size:13.5px;text-decoration:none!important}
+.anl-fic-sec{padding:16px 18px;border-bottom:1px solid var(--ln)}
+.anl-fic-sec:last-child{border-bottom:0}
+.anl-fic-sec h4{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.anl-fic-sec p{margin:0;font-size:14.5px;line-height:1.55;color:#22304F}
+.anl-fic-desc{font-size:14.5px;line-height:1.55;color:#22304F;margin:0}
+.anl-sf{border:2px solid var(--n);border-radius:10px;padding:10px 12px}
+.anl-sf .t{font-size:22px;font-weight:900;color:var(--n);line-height:1}
+.anl-sf .p{font-size:12.5px;font-weight:700;margin:5px 0 6px;color:var(--n)}
+.anl-sf table{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--n)}
+.anl-sf th{font-size:11px;text-align:right;padding:5px 0;border-top:6px solid var(--n);border-bottom:1.5px solid var(--n)}
+.anl-sf th:first-child{text-align:left}
+.anl-sf td{padding:5px 0;border-bottom:1px solid #D6DEEE}
+.anl-sf td:nth-child(n+2){text-align:right;white-space:nowrap;padding-left:8px}
+.anl-sf td.ind{padding-left:14px}
+.anl-sf tr:last-child td{border-bottom:4px solid var(--n)}
+.anl-sf .nt{font-size:11.5px;color:var(--m);margin-top:6px;line-height:1.4}
+.anl-dest{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:10px}
+.anl-dest li{list-style:none!important;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#22304F}
+.anl-dest li b{color:var(--n)}
+.anl-dest svg{width:20px;height:20px;flex:none;margin-top:1px;fill:none;stroke:#16A34A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.anl-alerg{margin-top:8px!important;font-weight:800;color:var(--n)!important}
+.anl-aviso{font-size:12.5px!important;color:var(--m)!important}
+@media (max-width:480px){.anl-fic-top img{width:76px;height:76px}}
+.an-lote .anl-sf table{table-layout:fixed!important;width:100%!important;min-width:0!important;font-size:13px!important;margin:0!important;border:0!important}
+.an-lote .anl-sf th,.an-lote .anl-sf td{font-size:13px!important;line-height:1.35!important;padding:5px 0!important;background:transparent!important;border-left:0!important;border-right:0!important;vertical-align:top}
+.an-lote .anl-sf th{font-size:10.5px!important;padding:5px 0!important;border-top:6px solid var(--n)!important;border-bottom:1.5px solid var(--n)!important}
+.an-lote .anl-sf th:nth-child(2),.an-lote .anl-sf td:nth-child(2){width:84px}
+.an-lote .anl-sf th:nth-child(3),.an-lote .anl-sf td:nth-child(3){width:58px}
+.an-lote .anl-sf td:nth-child(n+2),.an-lote .anl-sf th:nth-child(n+2){text-align:right!important;padding-left:6px!important}
+.an-lote .anl-sf td.ind{padding-left:12px!important}
+.an-lote .anl-sf tr:last-child td{border-bottom:4px solid var(--n)!important}
+.an-lote .anl-sf td{border-bottom:1px solid #D6DEEE!important;overflow-wrap:anywhere}
+@media (max-width:480px){.an-lote .anl-sf th:nth-child(2),.an-lote .anl-sf td:nth-child(2){width:72px}.an-lote .anl-sf th:nth-child(3),.an-lote .anl-sf td:nth-child(3){width:54px}}
 </style>
 
 <script>
@@ -100,6 +139,27 @@
   function wa(txt, cls, label) { return '<a class="anl-wa ' + (cls || '') + '" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(txt) + '">' + label + '</a>'; }
   function card(kind, title, text, extra) {
     return '<div class="anl-card anl-' + kind + '"><div class="anl-head"><div class="anl-ic">' + ICON[kind] + '</div><div><h3>' + title + '</h3><p>' + text + '</p></div></div>' + (extra || '') + '</div>';
+  }
+  var CHK = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M6 10.5l2.6 2.6L14 7.5"/></svg>';
+  function ficha(f) {
+    if (!f || !f.nome) return '';
+    var t = f.tabela || {}; var h = '<div class="anl-fic" style="--fc:' + esc(f.cor || '#07388E') + '">';
+    h += '<div class="anl-fic-top">' + (f.imagem ? '<img src="' + esc(f.imagem) + '" alt="' + esc(f.nome) + '" loading="lazy">' : '') +
+      '<div><h3>' + esc(f.nome) + '</h3><p>' + esc(f.subtitulo || '') + '</p>' + (f.loja ? '<a href="' + esc(f.loja) + '">Ver o produto na loja</a>' : '') + '</div></div>';
+    if (f.descricao) h += '<div class="anl-fic-sec"><p class="anl-fic-desc">' + esc(f.descricao) + '</p></div>';
+    if (t.linhas && t.linhas.length) {
+      var c = t.colunas || ['Quantidade', '% VD'];
+      h += '<div class="anl-fic-sec"><h4>Informação nutricional</h4><div class="anl-sf"><div class="t">Supplement Facts</div><div class="p">' + esc(t.porcao || '') + '</div><table><thead><tr><th></th><th>' + esc(c[0]) + '</th><th>' + esc(c[1]) + '</th></tr></thead><tbody>' +
+        t.linhas.map(function (l) { var ind = /^\s{2}/.test(l[0]); return '<tr><td' + (ind ? ' class="ind"' : '') + '>' + esc(String(l[0]).trim()) + '</td><td>' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td></tr>'; }).join('') +
+        '</tbody></table>' + (t.notas || []).map(function (n) { return '<div class="nt">' + esc(n) + '</div>'; }).join('') + '</div></div>';
+    }
+    if (f.destaques && f.destaques.length) h += '<div class="anl-fic-sec"><h4>Destaques</h4><ul class="anl-dest">' + f.destaques.map(function (d) { return '<li>' + CHK + '<span><b>' + esc(d[0]) + ':</b> ' + esc(d[1]) + '</span></li>'; }).join('') + '</ul></div>';
+    if (f.ingredientes) h += '<div class="anl-fic-sec"><h4>Ingredientes</h4><p>' + esc(f.ingredientes) + '</p>' + (f.alergenicos ? '<p class="anl-alerg">' + esc(f.alergenicos) + '</p>' : '') + '</div>';
+    if (f.uso) h += '<div class="anl-fic-sec"><h4>Modo de uso</h4><p>' + esc(f.uso) + '</p></div>';
+    if (f.advertencias) h += '<div class="anl-fic-sec"><h4>Advertências</h4><p>' + esc(f.advertencias) + '</p></div>';
+    if (f.conservacao) h += '<div class="anl-fic-sec"><h4>Conservação</h4><p>' + esc(f.conservacao) + '</p></div>';
+    if (f.aviso) h += '<div class="anl-fic-sec"><p class="anl-aviso">' + esc(f.aviso) + '</p></div>';
+    return h + '</div>';
   }
   var SIT = { liberado: 'Liberado', em_analise: 'Em análise', recolhido: 'Recolhido', bloqueado: 'Bloqueado' };
 
@@ -143,7 +203,7 @@
     laudo += '</div>';
     var nota = r.observacao ? '<div class="anl-note">' + esc(r.observacao) + '</div>' : '';
     var acao = kind === 'ok' ? '' : '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + r.codigo + ' e apareceu: ' + title + '.', '', 'Falar no WhatsApp') + '</div>';
-    out.innerHTML = card(kind, title, text, g + nota + (kind === 'bad' ? acao : laudo + acao));
+    out.innerHTML = card(kind, title, text, g + nota + (kind === 'bad' ? acao : laudo + acao)) + ficha(r.ficha);
   }
 
   function consultar(cod, origem) {

@@ -9,6 +9,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const { chromium } = require('playwright'); const QR = require('qrcode');
 const dir = __dirname;
 const P = JSON.parse(fs.readFileSync(process.argv[2] || path.join(dir, 'produtos/omega3.json'), 'utf8'));
+P.validade = P.validade || '12/2028';   // padrão da linha (15/12/2026): EXP 12/2028, só o lote muda
 const OUT = path.join(dir, 'saida', P.slug); fs.mkdirSync(OUT, { recursive: true });
 const W = 4251.97, H = 1984.25;
 
@@ -40,7 +41,15 @@ const faixaTopo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa
 const faixaBaixo = recolorText(strip(fs.readFileSync(path.join(dir, 'assets/faixa_ondulada_dupla_molecula_2d.svg'), 'utf8')));
 // moléculas do produto na faixa de baixo (no lugar das genéricas da V7)
 let faixaBaixoProd = faixaBaixo;
-if (P.moleculas && P.moleculas.length) {
+if (P.faixa_desenho === 'cardume') {
+  const { cardume } = require('./cardume.js');
+  const vagas = [[335, 900], [1118, 1640]];
+  vagas.forEach(([x0, x1], i) => {
+    const grupo = `<g id="molecula_${i + 1}" opacity=".85">${cardume(x0 + 10, x1 - 10, 18, 88, i ? 29 : 11, { n: i ? 13 : 12, fase: i ? 1.2 : 0.3, vermelhoPos: i ? 4 : 1 })}</g>`;
+    const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
+    faixaBaixoProd = faixaBaixoProd.replace(re, grupo.replace(`id="molecula_${i + 1}"`, `id="cardume_${i + 1}"`));
+  });
+} else if (P.moleculas && P.moleculas.length) {
   const { desenha } = require('./moleculas.js');
   const vagas = [[335, 900], [1118, 1640]];               // espaços livres (unidades da faixa): entre a chama e o QR, e entre o QR e o selo
   P.moleculas.slice(0, 2).forEach((nome, i) => {

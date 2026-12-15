@@ -40,3 +40,13 @@ Muitas consultas de um código inexistente podem indicar rótulo falsificado cir
 ## Lotes cadastrados
 - 9821US — ImunoFosfo 90 cápsulas, validade 11/2028
 - 10326US — ImunoFosfo 90 cápsulas, validade 12/2028 (QR em `design/rotulo-imunofosfo/qr_lote_10326US_*.svg`)
+
+## Ficha do produto no portal (15/12/2026)
+Cada lote aponta para um produto (`lotes.produto_slug`) e a página mostra a ficha completa em português:
+foto, nome, descrição, tabela nutricional (Supplement Facts), destaques, ingredientes e alérgicos,
+modo de uso, advertências, conservação, aviso e link para a loja. Fichas em `fichas/<slug>.json`,
+gravadas em `produtos_portal`.
+
+Padrão dos rótulos novos: **EXP 12/2028** para todos; só o número do lote muda.
+
+Lotes: 9821US e 10326US → imunofosfo; 5687US → omega3 (validade 12/2028).

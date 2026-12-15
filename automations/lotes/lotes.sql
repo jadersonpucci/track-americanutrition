@@ -59,3 +59,10 @@ end $$;
 insert into lotes (codigo, produto, sku, validade, status)
 values ('9821US', 'ImunoFosfo 90 cápsulas', null, '2028-11-30', 'liberado')
 on conflict (codigo) do nothing;
+
+-- 15/12/2026: ficha completa do produto no portal (página /pages/batch)
+create table if not exists produtos_portal (slug text primary key, dados jsonb not null, atualizado_em timestamptz not null default now());
+alter table produtos_portal enable row level security;
+alter table lotes add column if not exists produto_slug text;
+-- lote_consulta() passou a devolver também 'ficha' = produtos_portal.dados do produto do lote.
+-- Fichas em automations/lotes/fichas/<slug>.json (português, mesmo conteúdo do rótulo).

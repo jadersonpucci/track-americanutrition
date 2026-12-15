@@ -112,7 +112,7 @@
   ],
   "aviso": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. It should not be used as a substitute for a varied diet.",
   "codigo_barras": "7898670102512",
-  "validade": "08/2028",
+  "validade": "12/2028",
   "lote": "5687US",
   "qr_lote_url": "https://americanutrition.com/pages/batch?l=5687US",
   "selo_faixa": {
@@ -125,5 +125,6 @@
   "moleculas": [
     "EPA",
     "DHA"
-  ]
+  ],
+  "faixa_desenho": "cardume"
 }
