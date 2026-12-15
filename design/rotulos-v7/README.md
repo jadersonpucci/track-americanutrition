@@ -103,4 +103,8 @@ usa `escala_esq` 1,97 + `facts_fonte` 12 para caber.
 Laranja (hue 24). UPC 1 99284 99124 8 (GTIN 00199284991248). Faixa `faixa_desenho: "d3"` (`d3_faixa.js`): colecalciferol (vitamina D3)
 e sol estilizado; marca-d'água `marca_dagua: "sol"`; ícone da faixa = logo de sol do .ai vetorizado (`assets/d3_sol_logo.svg`).
 Cor: laranja escuro vira marrom, então `cor.lmin_faixa` (faixas) e `cor.lmin_base` (logo/ícones da V7) clareiam os tons escuros.
-`facts_col_qtd` alarga a coluna de quantidade ("50 mcg (2,000 IU)"). Lote ainda não informado (XXXXUS) e corante da cápsula a confirmar.
+`facts_col_qtd` alarga a coluna de quantidade ("50 mcg (2,000 IU)"). Lote 2453DUS (portal: slug d3k2a).
+
+## Padrão de "Other ingredients" (15/12/2026, Jaderson): cápsula igual à do ImunoFosfo em TODOS os próximos
+"Microcrystalline cellulose (stabilizer), gelatin (capsule), silicon dioxide (anti-caking agent)."
+(Exceções já aprovadas antes da regra: Life Hair "Gelatin (capsule) and microcrystalline cellulose"; Green Propolis com glicerina.)

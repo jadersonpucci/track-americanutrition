@@ -1,0 +1,33 @@
+{
+  "slug": "d3k2a",
+  "nome": "D3 Vitamin with K2 and A",
+  "subtitulo": "Vitamina D3 2.000 UI com K2 e A · 60 cápsulas",
+  "descricao": "Vitamina D3 (colecalciferol) com vitamina K2 (menaquinona) e vitamina A (retinol). Fabricado nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/Mockup---Vitamin-D3.jpg?v=1757015071",
+  "loja": "https://www.americanutrition.com/products/d3-vitamin-with-k2-and-a",
+  "cor": "#C45A10",
+  "tabela": {
+    "porcao": "Porção: 2 cápsulas · Porções por embalagem: 30",
+    "colunas": ["Quantidade por porção", "% VD"],
+    "linhas": [
+      ["Vitamina A (retinol)", "600 mcg", "67 %"],
+      ["Vitamina D3 (colecalciferol)", "50 mcg (2.000 UI)", "250 %"],
+      ["Vitamina K2 (menaquinona)", "65 mcg", "54 %"]
+    ],
+    "notas": ["%VD com base nos valores diários da FDA (EUA)."]
+  },
+  "destaques": [
+    ["Vitamina D3", "2.000 UI (50 mcg) por porção."],
+    ["Ossos e dentes", "A vitamina D auxilia na formação de ossos e dentes; a vitamina K auxilia na manutenção dos ossos."],
+    ["Sistema imune", "As vitaminas D e A auxiliam no funcionamento do sistema imune."],
+    ["Visão e pele", "A vitamina A auxilia na manutenção da visão e da pele."],
+    ["Fabricado nos EUA", "Em fábrica com certificação GMP."],
+    ["2 cápsulas ao dia", "Parte da sua rotina."]
+  ],
+  "ingredientes": "Celulose microcristalina (estabilizante), gelatina (cápsula), dióxido de silício (antiumectante), colecalciferol, menaquinona e retinol.",
+  "alergenicos": "CONTÉM VITAMINA K: QUEM USA ANTICOAGULANTE DEVE CONSULTAR O MÉDICO ANTES DE USAR.",
+  "uso": "Adultos: 2 cápsulas por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos (principalmente anticoagulantes) ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}

@@ -64,7 +64,7 @@
   "blocos": [
     {
       "titulo": "Other ingredients",
-      "texto": "Microcrystalline cellulose (stabilizer), silicon dioxide (anti-caking agent). Capsule: gelatin, titanium dioxide and [COLORANT NAME]."
+      "texto": "Microcrystalline cellulose (stabilizer), gelatin (capsule), silicon dioxide (anti-caking agent)."
     },
     {
       "titulo": "Suggested use",
@@ -106,8 +106,8 @@
   "aviso": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. It should not be used as a substitute for a varied diet.",
   "codigo_barras": "00199284991248",
   "validade": "12/2028",
-  "lote": "XXXXUS",
-  "qr_lote_url": "https://americanutrition.com/pages/batch?l=XXXXUS",
+  "lote": "2453DUS",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=2453DUS",
   "faixa_desenho": "d3",
   "marca_dagua": "sol",
   "cor_marca": "#FCEEE2",

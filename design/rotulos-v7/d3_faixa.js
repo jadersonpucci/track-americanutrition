@@ -53,14 +53,20 @@ function brilho(x, y, s, cor, op) {
   return `<path d="M${x},${y - s} Q${x + s * 0.18},${y - s * 0.18} ${x + s},${y} Q${x + s * 0.18},${y + s * 0.18} ${x},${y + s} Q${x - s * 0.18},${y + s * 0.18} ${x - s},${y} Q${x - s * 0.18},${y - s * 0.18} ${x},${y - s}Z" fill="${cor}" opacity="${op}"/>`;
 }
 function sol(cx, cy, r, cor, red) {
-  let g = `<g opacity=".75">`;
-  g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${cor}" stroke-width="2.4"/>`;
-  g += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.62).toFixed(1)}" fill="${cor}" fill-opacity=".9"/>`;
-  const n = 24;
-  for (let i = 0; i < n; i++) { const a = rad(360 / n * i - 90), longo = i % 2 === 0, r1 = r + 7, r2 = r + (longo ? 30 : 17);
-    const destaque = i === 4;
-    g += `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${destaque ? red : cor}" stroke-width="${longo ? 2.6 : 1.8}" stroke-linecap="round"/>`; }
-  return g + '</g>';
+  // halos concêntricos
+  let g = '';
+  [[2.7, .07], [2.25, .11], [1.85, .16]].forEach(([f, op]) => g += `<circle cx="${cx}" cy="${cy}" r="${(r * f).toFixed(1)}" fill="${cor}" opacity="${op}"/>`);
+  // raios em triângulo afinado (como no logo do sol do produto), alternando longos e curtos; um vermelho
+  const n = 20;
+  for (let i = 0; i < n; i++) {
+    const a = rad(360 / n * i - 90), longo = i % 2 === 0, w = rad(longo ? 5.2 : 4.2), r1 = r * 1.22, r2 = r * (longo ? 2.35 : 1.8);
+    const p = (ang, rr) => `${(cx + rr * Math.cos(ang)).toFixed(1)},${(cy + rr * Math.sin(ang)).toFixed(1)}`;
+    g += `<path d="M${p(a - w, r1)} L${p(a, r2)} L${p(a + w, r1)} Q${p(a, r1 * 0.97)} ${p(a - w, r1)}Z" fill="${i === 6 ? red : cor}" opacity="${i === 6 ? .95 : longo ? .85 : .6}"/>`;
+  }
+  // núcleo: anel + disco
+  g += `<circle cx="${cx}" cy="${cy}" r="${(r * 1.06).toFixed(1)}" fill="none" stroke="${cor}" stroke-width="2.2" opacity=".9"/>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="${(r * 0.86).toFixed(1)}" fill="${cor}" opacity=".95"/>`;
+  return g;
 }
 function faixaD3(vagas, cor = '#FFFFFF', red = '#FF4D63') {
   const [a0, a1] = vagas[0], cxa = (a0 + a1) / 2;
@@ -69,7 +75,7 @@ function faixaD3(vagas, cor = '#FFFFFF', red = '#FF4D63') {
   const tx = cxa - larg / 2 - bx0 * k, ty = 57 - ((by0 + by1) / 2) * k;
   let g1 = `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(4)})" opacity=".62">${m.g}</g>`;
   const [b0, b1] = vagas[1], cxb = (b0 + b1) / 2;
-  let g2 = sol(cxb, 56, 22, cor, red);
+  let g2 = sol(cxb, 56, 20, cor, red);
   // arcos de horizonte e brilhos
   [[0.40, .35], [0.62, .22]].forEach(([f, op]) => { const w = (b1 - b0) * f; g2 += `<path d="M${(cxb - w).toFixed(1)},${(92).toFixed(1)} Q${cxb},${(62).toFixed(1)} ${(cxb + w).toFixed(1)},${(92).toFixed(1)}" fill="none" stroke="${cor}" stroke-width="1.4" opacity="${op}"/>`; });
   [[b0 + 40, 30, 7, .6], [b0 + 90, 78, 5, .45], [b1 - 60, 28, 6, .55], [b1 - 30, 74, 8, .7]].forEach(([x, y, s, op]) => g2 += brilho(x, y, s, cor, op));
