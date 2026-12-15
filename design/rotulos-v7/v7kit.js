@@ -49,6 +49,11 @@ if (P.faixa_desenho === 'cardume') {
     const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
     faixaBaixoProd = faixaBaixoProd.replace(re, grupo.replace(`id="molecula_${i + 1}"`, `id="cardume_${i + 1}"`));
   });
+} else if (P.faixa_desenho === 'lifehair') {
+  const { faixaLifeHair } = require('./lifehair_faixa.js');
+  const gs = faixaLifeHair(P.vagas_faixa || [[335, 900], [1118, 1640]]);
+  faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="biotina">${gs[0]}</g>`)
+    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="fios_cabelo">${gs[1]}</g>`);
 } else if (P.faixa_desenho === 'propolis') {
   const { faixaPropolis } = require('./propolis_faixa.js');
   const gs = faixaPropolis([[335, 900], [1118, 1640]]);
@@ -92,7 +97,11 @@ if (P.icone_faixa) {   // ícone do produto na faixa, no lugar da chama da V7
   const h = P.icone_faixa.altura || 210, k = h / vb[3], w = vb[2] * k, cx = P.icone_faixa.cx || 554, cy = P.icone_faixa.cy || 1780;
   ICONE = `<g id="icone_faixa" transform="translate(${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)}) scale(${k.toFixed(4)})" fill="#FFFFFF" fill-opacity="${P.icone_faixa.opacidade || .55}">${strip(s).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '')}</g>`;
 }
-if (P.marca_dagua === 'favo') { const { marcaFavo } = require('./propolis_faixa.js'); MARCA = marcaFavo(2159, 380, 1000, P.cor_marca || '#E4EFE7'); }
+if (P.marca_dagua && typeof P.marca_dagua === 'object') {   // marca-d'água a partir de um SVG (potrace), em cor chapada clara
+  const m = P.marca_dagua, sv = fs.readFileSync(path.join(dir, m.svg), 'utf8'); const vb = sv.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const w = m.largura || 900, kk = w / vb[2];
+  MARCA = `<g id="marca_dagua" transform="translate(${(m.cx || 2159) - w / 2} ${m.top || 300}) scale(${kk.toFixed(5)})" fill="${m.cor || '#EEE6F1'}">${strip(sv).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '')}</g>`;
+} else if (P.marca_dagua === 'favo') { const { marcaFavo } = require('./propolis_faixa.js'); MARCA = marcaFavo(2159, 380, 1000, P.cor_marca || '#E4EFE7'); }
 if (P.selo_faixa) {
   const s = fs.readFileSync(path.join(dir, P.selo_faixa.svg), 'utf8');
   const vb = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
@@ -154,7 +163,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .sf .hdr .pb{font-size:13.5px}
 .sf .hdr .c{font-size:11px;font-weight:700;text-align:right;line-height:1.15}
 .sf .gap{height:8px;border-bottom:1.5px solid ${T.NAVY}}
-.sf .row{padding:3.5px 0;border-bottom:1px solid ${T.LINE};font-size:13px;white-space:nowrap}
+.sf .row{padding:${P.facts_pad ?? 3.5}px 0;border-bottom:1px solid ${T.LINE};font-size:${P.facts_fonte || 13}px;white-space:nowrap}
 .sf .row.ind span:first-child{padding-left:14px}
 .sf .row span:nth-child(n+2){text-align:right}
 .sf .end{height:5px;background:${T.NAVY};margin-top:-1px}
@@ -181,12 +190,12 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .codebox{position:absolute;left:3294px;top:1243px;width:753px;height:317px;border:3px solid ${T.LINE};border-radius:30px;background:#fff}
 .svgabs{position:absolute;left:0;top:0;width:4252px;height:1985px}
 </style></head><body>
-<div class="abs" style="left:78px;top:89px;width:490px;transform:scale(2.29)"><div class="col">
+<div class="abs" id="col_esq" style="left:78px;top:89px;width:${(490 * 2.29 / (P.escala_esq || 2.29)).toFixed(1)}px;transform:scale(${P.escala_esq || 2.29})"><div class="col">
   <div class="sf"><h3>Supplement Facts</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
     <div class="g hdr"><span class="pb">${f.cabecalho_esq}</span><span class="c">Amount<br>Per Serving</span><span class="c">% Daily<br>Value</span></div>
     <div class="gap"></div>${rows}<div class="end"></div>${f.notas.map(n => `<div class="nota">${n}</div>`).join('')}</div>
   ${P.blocos.map(b => `<div class="blk"><h4>${b.titulo}</h4><p>${b.texto}</p></div>`).join('')}
-  <div class="store">${sun}<p>${P.armazenamento}</p></div>
+  ${P.armazenamento_faixa ? '' : `<div class="store">${sun}<p>${P.armazenamento}</p></div>`}
 </div></div>
 <div class="abs" style="left:3072px;top:84px;width:490px;transform:scale(2.29)"><div class="claims"><h4>${P.why_titulo}</h4><ul>${P.why.map(([a, b]) => `<li>${check}<div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ul></div></div>
 <div class="abs" style="left:3072px;top:850px;width:470px;transform:scale(2.29)"><p class="disc">${P.aviso}</p></div>
@@ -243,7 +252,8 @@ function textosVivos() {
   console.log('coluna esquerda termina em', Math.round(altura), 'pt (limite 1528)');
   const pdfC = path.join(OUT, '_conteudo.pdf'); await pc.pdf({ path: pdfC, width: '4252px', height: '1985px', printBackground: true, pageRanges: '1' });
   const CONTEUDO = `<g id="conteudo_produto" transform="scale(${(4 / 3).toFixed(6)})">${outline(pdfC)}</g>`;
-  { const n = (CONTEUDO.match(/mask=/g) || []).length; if (n) console.warn('ATENÇÃO: ' + n + ' máscaras no conteúdo (transparência no HTML) — o Illustrator não mostra; use cor chapada'); } // mascaras no conteúdo fs.unlinkSync(pdfC);
+  { const n = (CONTEUDO.match(/mask=/g) || []).length; if (n) console.warn('ATENÇÃO: ' + n + ' máscaras no conteúdo (transparência no HTML) — o Illustrator não mostra; use cor chapada'); } // mascaras no conteúdo
+  fs.unlinkSync(pdfC);
 
   // base V7 -> apaga produto -> recolore -> encaixa faixas, conteúdo, selo e textos
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });

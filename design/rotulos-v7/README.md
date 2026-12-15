@@ -90,3 +90,11 @@ O Jaderson descartou o formato 17 × 5,5 (não fica bom nessa proporção). Volt
 
 - Selo Made in USA: o texto PREMIUM QUALITY / MADE IN USA sai sempre na cor do frasco; só a bandeira mantém as cores (15/12/2026).
 - Nada de opacity/rgba no HTML do produto: vira máscara no SVG e o Illustrator não mostra (o kit avisa). Use cor chapada.
+
+## Life Hair (15/12/2026) — `produtos/lifehair.json`
+Roxo (hue 282), lote 3547LFUS, UPC 1 99874 82593 9 (GTIN 00199874825939). Faixa `faixa_desenho: "lifehair"` (`lifehair_faixa.js`):
+biotina (vitamina B7: anel ureído + tiolano + cadeia valérica) e fios de cabelo ondulados com brilhos. Ícone e marca-d'água = borboleta-rostos
+do .ai vetorizada (`assets/lh_borboleta.svg`; `marca_dagua` agora aceita {svg, largura, cx, top, cor}).
+Tabela com 15 nutrientes em nomes/ordem FDA e %VD pelos valores diários da FDA (o .ai tinha %VD da Anvisa).
+Advertência obrigatória do ferro (21 CFR 101.17(e)). Armazenamento foi para a faixa (`armazenamento_faixa`) e a coluna esquerda
+usa `escala_esq` 1,97 + `facts_fonte` 12 para caber.

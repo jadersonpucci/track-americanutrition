@@ -1,0 +1,45 @@
+{
+  "slug": "lifehair",
+  "nome": "Life Hair",
+  "subtitulo": "Biotina, vitaminas e minerais · 60 cápsulas",
+  "descricao": "Fórmula com biotina, vitaminas do complexo B, vitaminas A, C e E, ferro, zinco, selênio e silício. Fabricado nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/lifehair.jpg?v=1760037313",
+  "loja": "https://www.americanutrition.com/products/life-hair",
+  "cor": "#62207F",
+  "tabela": {
+    "porcao": "Porção: 2 cápsulas · Porções por embalagem: 30",
+    "colunas": ["Quantidade por porção", "% VD"],
+    "linhas": [
+      ["Vitamina A (retinol)", "600 mcg", "67 %"],
+      ["Vitamina C (ácido ascórbico)", "45 mg", "50 %"],
+      ["Vitamina E (tocoferol)", "10 mg", "67 %"],
+      ["Tiamina (vitamina B1)", "1,2 mg", "100 %"],
+      ["Riboflavina (vitamina B2)", "1,3 mg", "100 %"],
+      ["Niacina (vitamina B3)", "16 mg", "100 %"],
+      ["Vitamina B6 (piridoxina)", "1,3 mg", "76 %"],
+      ["Folato (240 mcg de ácido fólico)", "400 mcg DFE", "100 %"],
+      ["Vitamina B12 (cobalamina)", "2,4 mcg", "100 %"],
+      ["Biotina (vitamina B7)", "30 mcg", "100 %"],
+      ["Ácido pantotênico (pantotenato de cálcio)", "5 mg", "100 %"],
+      ["Ferro", "7 mg", "39 %"],
+      ["Zinco", "7 mg", "64 %"],
+      ["Selênio", "34 mcg", "62 %"],
+      ["Silício", "1 mg", "†"]
+    ],
+    "notas": ["† Valor diário não estabelecido. %VD com base nos valores diários da FDA (EUA)."]
+  },
+  "destaques": [
+    ["Biotina", "30 mcg por porção (100% do valor diário)."],
+    ["Cabelo, pele e unhas", "Biotina, zinco e selênio auxiliam na manutenção de cabelos, pele e unhas."],
+    ["Complexo B", "Vitaminas B1, B2, B3, B5, B6, B9 e B12."],
+    ["Antioxidantes", "As vitaminas C e E e o selênio auxiliam na proteção dos danos causados pelos radicais livres."],
+    ["Fabricado nos EUA", "Em fábrica com certificação GMP."],
+    ["2 cápsulas ao dia", "Parte da sua rotina."]
+  ],
+  "ingredientes": "Retinol, ácido ascórbico, tocoferol, tiamina, riboflavina, niacina, piridoxina, ácido fólico, cobalamina, biotina, pantotenato de cálcio, ferro, zinco, selênio, silício, gelatina (cápsula) e celulose microcristalina.",
+  "alergenicos": "CONTÉM FERRO: A INGESTÃO ACIDENTAL DE PRODUTOS COM FERRO É UMA DAS PRINCIPAIS CAUSAS DE INTOXICAÇÃO FATAL EM CRIANÇAS MENORES DE 6 ANOS. MANTENHA FORA DO ALCANCE DE CRIANÇAS. EM CASO DE INGESTÃO ACIDENTAL, PROCURE UM MÉDICO OU CENTRO DE INTOXICAÇÕES IMEDIATAMENTE.",
+  "uso": "Adultos: 2 cápsulas por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}
