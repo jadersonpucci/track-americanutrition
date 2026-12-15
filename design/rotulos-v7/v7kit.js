@@ -282,11 +282,11 @@ function textosVivos() {
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.goto('file://' + path.join(dir, 'v7.svg'));
   await pg.evaluate(RC_SRC);
-  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA }) => {
+  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA, COR_LOGO }) => {
     const NS = 'http://www.w3.org/2000/svg'; const root = document.querySelector('svg');
     const Z = { left: [60, 80, 1215, 1535], why: [3060, 75, 4130, 532], disc: [3060, 840, 4130, 1000], code: [3285, 1235, 4056, 1566],
       name: [1715, 585, 2605, 1022], pill: [1870, 1090, 2425, 1186], cards: [1720, 1290, 2588, 1432],
-      qrcard: [1880, 1430, 2420, 1910], chama: [440, 1640, 670, 1910], nano: [3540, 1620, 3980, 1910], selo: [1435, 175, 1630, 368] };
+      qrcard: [1880, 1430, 2420, 1910], chama: [440, 1640, 670, 1910], nano: [3540, 1620, 3980, 1910], selo: [1435, 175, 1630, 368], logo: [1740, 180, 2560, 380] };
     const inside = (bb, z) => bb.x >= z[0] && bb.y >= z[1] && bb.x + bb.w <= z[2] && bb.y + bb.h <= z[3];
     const lum = c => { const m = String(c).match(/rgb\((\d+), (\d+), (\d+)/); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) / 255 : 1; };
     const leafs = [...root.querySelectorAll('path, use, image, rect, circle, ellipse, line, polyline, polygon')].filter(el => !el.closest('defs, symbol, clipPath, mask, pattern'));
@@ -321,6 +321,9 @@ function textosVivos() {
       for (const z of ['left', 'why', 'disc', 'code', 'pill', 'cards']) if (inside(bb, Z[z])) k = true;
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
+      // cor_logo: AMERICA NUTRITION na cor do nome do produto; as barras vermelhas do E ficam vermelhas
+      if (COR_LOGO && inside(bb, Z.logo)) { const m = (cs.fill || '').match(/rgb\((\d+), (\d+), (\d+)/); const verm = m && +m[1] > 150 && +m[2] < 110 && +m[3] < 110;
+        if (!verm) el.setAttribute('fill', COR_LOGO); el.setAttribute('data-manter-cor', '1'); continue; }
       if (inside(bb, Z.selo) && !/^rgb\(38, 70, 14[47]\)$/.test(cs.fill)) { el.setAttribute('data-manter-cor', '1'); continue; }   // selo: bandeira mantém as cores; o texto PREMIUM QUALITY / MADE IN USA vai na cor do frasco
       for (const prop of ['fill', 'stroke']) { const v = cs[prop]; if (v && v.startsWith('rgb')) { const nv = window.__rc(v); if (nv.toUpperCase() !== v.toUpperCase()) { el.setAttribute(prop, nv); rec++; } } }
     }
@@ -377,7 +380,7 @@ function textosVivos() {
       g.querySelectorAll('path, polygon, polyline, line, circle, ellipse, rect, use').forEach(el => { const own = el.getAttribute(a); el.setAttribute(a, String(+((own == null ? 1 : +own) * +v).toFixed(4))); });
       g.removeAttribute(a); } });
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
-  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA });
+  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA, COR_LOGO: P.cor_logo || '' });
   console.log('base:', res);
   const svgFinal = '<?xml version="1.0" encoding="UTF-8"?>\n' + await pg.evaluate(() => new XMLSerializer().serializeToString(document.documentElement));
   const fFinal = path.join(OUT, `rotulo_${P.slug}_v7.svg`); fs.writeFileSync(fFinal, svgFinal);

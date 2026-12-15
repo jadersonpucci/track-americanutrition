@@ -149,3 +149,4 @@ Selo Nano da faixa removido (lugar do armazenamento) — a nanotecnologia está 
 - 15/12 (Jaderson: tabela "praticamente ilegível"): Supplement Facts em **duas colunas** (`facts_dividir: 13` → vitaminas | minerais,
   cada lado com seu cabeçalho Amount/%DV, separados por fio) e coluna esquerda mais larga (`largura_esq: 1300`). Fonte da tabela
   28 pt na arte (antes 20,6). Nomes curtos permitidos pela FDA (Thiamin, Riboflavin, Niacin) e Vitamin D sem o "(132 IU)" opcional.
+- 15/12: logo AMERICA NUTRITION na cor do nome do produto (`cor_logo`, nova opção do kit: pinta a zona do logo, menos as barras vermelhas do E).

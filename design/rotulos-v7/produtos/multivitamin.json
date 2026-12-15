@@ -242,5 +242,6 @@
   ],
   "facts_dividir": 13,
   "facts_col_dv": 46,
-  "largura_esq": 1300
+  "largura_esq": 1300,
+  "cor_logo": "#4C4796"
 }
