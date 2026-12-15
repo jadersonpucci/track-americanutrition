@@ -27,6 +27,12 @@ só para conferência.
 
 ## Produtos
 - `produtos/omega3.json` — Ômega 3 (verde), lote 5687US, EAN 7898670102512.
+- `produtos/propolis.json` — Green Propolis (verde), lote 8547US, EXP 12/2028. EAN no .ai é o MESMO do Ômega (7898670102512) — trocar quando houver o EAN próprio.
+  Faixa de baixo `faixa_desenho: "propolis"` (`propolis_faixa.js`): artepillin C (ácido 3,5-diprenil-4-hidroxicinâmico) entre alvéolos de favo
+  + ramos de alecrim-do-campo (Baccharis dracunculifolia), abelhas em voo e gotas de resina. Marca-d'água central `marca_dagua: "favo"`
+  (favo escorrendo, um único path), ícone da abelha/favo na faixa (`icone_faixa`, vetorizado do .ai em `assets/abelha_favo.svg`),
+  selo de texto à direita via `html_extra`. Fenólicos: 40% do extrato (cápsula de 700 mg = 280 mg) → 450 mg de extrato/porção = 180 mg.
+  Opções novas do kit: `pilula_tamanho`, `tarja_rep`, `icone_faixa`, `marca_dagua`, `html_extra`.
 
 ## Moléculas da faixa de baixo
 Cada produto mostra a fórmula estrutural dos seus ativos (`"moleculas"` no JSON; desenhos em `moleculas.js`,

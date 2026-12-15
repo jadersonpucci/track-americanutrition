@@ -49,4 +49,5 @@ gravadas em `produtos_portal`.
 
 Padrão dos rótulos novos: **EXP 12/2028** para todos; só o número do lote muda.
 
-Lotes: 9821US e 10326US → imunofosfo; 5687US → omega3 (validade 12/2028).
+Lotes: 9821US e 10326US → imunofosfo; 5687US → omega3 (validade 12/2028); 8547US → propolis (validade 12/2028).
+Teste do webhook: use um user-agent de navegador — o nó tem `ignoreBots` e responde 403 "Authorization data is wrong!" para curl/robôs.

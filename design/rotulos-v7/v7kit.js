@@ -49,6 +49,11 @@ if (P.faixa_desenho === 'cardume') {
     const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
     faixaBaixoProd = faixaBaixoProd.replace(re, grupo.replace(`id="molecula_${i + 1}"`, `id="cardume_${i + 1}"`));
   });
+} else if (P.faixa_desenho === 'propolis') {
+  const { faixaPropolis } = require('./propolis_faixa.js');
+  const gs = faixaPropolis([[335, 900], [1118, 1640]]);
+  faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="artepillin_c">${gs[0]}</g>`)
+    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="abelhas_baccharis">${gs[1]}</g>`);
 } else if (P.moleculas && P.moleculas.length) {
   const { desenha } = require('./moleculas.js');
   const vagas = [[335, 900], [1118, 1640]];               // espaços livres (unidades da faixa): entre a chama e o QR, e entre o QR e o selo
@@ -68,6 +73,13 @@ const BANDS = `<g id="faixa_topo" transform="matrix(2.126 0 0 3 0 0.5)">${faixaT
 const CHAMA = fs.readFileSync(path.join(dir, 'assets/flame_vec.svg'), 'utf8');
 const CHAMA_B = `<g id="chama_faixa" transform="translate(${(554 - 733 * 0.1857 / 2).toFixed(1)} 1671) scale(0.1857)" fill-opacity=".55">${strip(CHAMA).replace(/currentColor/g, '#FFFFFF')}</g>`;
 let BADGE = '';
+let ICONE = '', MARCA = '';
+if (P.icone_faixa) {   // ícone do produto na faixa, no lugar da chama da V7
+  const s = fs.readFileSync(path.join(dir, P.icone_faixa.svg), 'utf8'); const vb = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const h = P.icone_faixa.altura || 210, k = h / vb[3], w = vb[2] * k, cx = P.icone_faixa.cx || 554, cy = P.icone_faixa.cy || 1780;
+  ICONE = `<g id="icone_faixa" transform="translate(${(cx - w / 2).toFixed(1)} ${(cy - h / 2).toFixed(1)}) scale(${k.toFixed(4)})" fill="#FFFFFF" fill-opacity="${P.icone_faixa.opacidade || .55}">${strip(s).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '')}</g>`;
+}
+if (P.marca_dagua === 'favo') { const { marcaFavo } = require('./propolis_faixa.js'); MARCA = marcaFavo(2159, 380, 1000, P.cor_marca || '#E4EFE7'); }
 if (P.selo_faixa) {
   const s = fs.readFileSync(path.join(dir, P.selo_faixa.svg), 'utf8');
   const vb = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
@@ -167,6 +179,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 ${P.cards.map((c, i) => `<div class="card" style="left:${cardX[i]}px"><div class="v">${c.v}${c.u ? `<small>${c.u}</small>` : ''}</div><div class="k">${c.k}</div></div>`).join('')}
 <div class="pill"></div>
 <div class="codebox"></div>
+${P.html_extra || ''}
 <svg class="svgabs" viewBox="0 0 4252 1985"><g fill="#000000">${bars}</g><g fill="#000000" font-family="InterT" font-weight="600" font-size="25">${digits}</g>${qr}</svg>
 </body></html>`;
 }
@@ -189,11 +202,11 @@ function textosVivos() {
   const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
   s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${esc(L[0])}</text>`;
   if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${esc(L[1])}</text>`;
-  s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="56.9" fill="#F2F2F2">${esc(P.pilula)}</text>`;
+  s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   s += `<text id="validade_lote" xml:space="preserve" x="3332" y="1528" font-family="MyriadPro-Black" font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}   LOT#: ${esc(P.lote)}</text>`;
   s += `<text id="scan_1" x="3919" y="1509" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">SCAN TO VERIFY</text>`;
   s += `<text id="scan_2" x="3919" y="1542" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">YOUR BATCH</text>`;
-  const rep = 14; let t = '';
+  const rep = P.tarja_rep || 14; let t = "";
   for (let i = 0; i < rep; i++) t += `<tspan>${esc(P.tarja)}</tspan><tspan fill="${PAL.RED}" font-family="Arial-Black, 'Arial Black'" font-weight="800">  ●  </tspan>`;
   s += `<text id="tarja" x="60" y="1964" font-family="Condor-Medium, Condor" font-weight="500" font-size="36.4" letter-spacing=".14em" fill="${P.cor_tarja || N}" xml:space="preserve">${t}</text>`;
   return s + `</g>`;
@@ -218,7 +231,7 @@ function textosVivos() {
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.goto('file://' + path.join(dir, 'v7.svg'));
   await pg.evaluate(RC_SRC);
-  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO }) => {
+  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA }) => {
     const NS = 'http://www.w3.org/2000/svg'; const root = document.querySelector('svg');
     const Z = { left: [60, 80, 1215, 1535], why: [3060, 75, 4130, 532], disc: [3060, 840, 4130, 1000], code: [3285, 1235, 4056, 1566],
       name: [1715, 585, 2605, 1022], pill: [1870, 1090, 2425, 1186], cards: [1720, 1290, 2588, 1432],
@@ -226,13 +239,17 @@ function textosVivos() {
     const inside = (bb, z) => bb.x >= z[0] && bb.y >= z[1] && bb.x + bb.w <= z[2] && bb.y + bb.h <= z[3];
     const lum = c => { const m = String(c).match(/rgb\((\d+), (\d+), (\d+)/); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) / 255 : 1; };
     const leafs = [...root.querySelectorAll('path, use, image, rect, circle, ellipse, line, polyline, polygon')].filter(el => !el.closest('defs, symbol, clipPath, mask, pattern'));
+    if (MARCA) { const fr = new DOMParser().parseFromString(`<svg xmlns="${NS}">${MARCA}</svg>`, 'image/svg+xml').documentElement;
+      for (const u of root.querySelectorAll('use')) { if (u.closest('defs, mask, clipPath, pattern, symbol')) continue; const r = u.getBoundingClientRect();
+        if (Math.abs(r.width - 619) < 6 && Math.abs(r.height - 1060) < 6 && Math.abs(r.left - 1844) < 6) { const alvo = u.parentNode.getAttribute('mask') ? u.parentNode : u;
+          [...fr.childNodes].forEach(n => alvo.parentNode.insertBefore(document.importNode(n, true), alvo)); alvo.remove(); break; } } }
     const kill = []; let rec = 0, lastBg = null;
     for (const el of leafs) {
       const r = el.getBoundingClientRect(); const bb = { x: r.left, y: r.top, w: r.width, h: r.height };
       if (el.tagName === 'image') { if (+el.getAttribute('width') !== 300) kill.push(el); continue; }
       const cs = getComputedStyle(el);
       if (bb.w > 4000 && bb.h > 1800) { lastBg = el; continue; }
-      let k = (bb.y >= 1528 && !inside(bb, Z.qrcard) && !inside(bb, Z.chama)) || (bb.y < 4 && bb.w > 1500 && bb.h < 260);
+      let k = (bb.y >= 1528 && !inside(bb, Z.qrcard) && (ICONE || !inside(bb, Z.chama))) || (bb.y < 4 && bb.w > 1500 && bb.h < 260);
       for (const z of ['left', 'why', 'disc', 'code', 'pill', 'cards']) if (inside(bb, Z[z])) k = true;
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
@@ -250,7 +267,7 @@ function textosVivos() {
     let ref = root.firstChild; while (ref && (ref.nodeType !== 1 || ref.tagName === 'defs')) ref = ref.nextSibling;
     frag(BANDS).forEach(n => root.insertBefore(n, ref));
     // selo da faixa, conteúdo e textos por cima de tudo
-    [BADGE, CONTEUDO, TEXTOS].forEach(s => frag(s).forEach(n => root.appendChild(n)));
+    [ICONE, BADGE, CONTEUDO, TEXTOS].forEach(s => frag(s).forEach(n => root.appendChild(n)));
     // desdobra <use> de grupos (pdftocairo) em grupos comuns, para o Illustrator abrir como objetos normais
     let usos = 0;
     root.querySelectorAll('#conteudo_produto use').forEach(u => {
@@ -285,7 +302,7 @@ function textosVivos() {
       root.querySelectorAll('defs > g[id^="source-"]').forEach(g => { if (!refs.has(g.id)) g.remove(); });
     }
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
-  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO });
+  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA });
   console.log('base:', res);
   const svgFinal = '<?xml version="1.0" encoding="UTF-8"?>\n' + await pg.evaluate(() => new XMLSerializer().serializeToString(document.documentElement));
   const fFinal = path.join(OUT, `rotulo_${P.slug}_v7.svg`); fs.writeFileSync(fFinal, svgFinal);
