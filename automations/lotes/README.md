@@ -1,0 +1,37 @@
+# Consulta de lote (QR Code do rótulo) — 15/12/2026
+
+Cada lote impresso tem um QR que abre **https://americanutrition.com/pages/lote?l=CODIGO**.
+A página também tem campo para digitar o código (LOT# do rótulo).
+
+## Peças
+
+| Peça | Onde |
+|---|---|
+| Tabelas `lotes`, `lote_consultas` + função `lote_consulta()` | `lotes.sql` (Supabase, RLS ligado: só o n8n acessa) |
+| Webhook `GET /webhook/lote?l=CODIGO&o=qr\|digitado` | n8n `FYDR4YGuAow1zTp2` — `consulta-lote.workflow.js` |
+| Página | Shopify page `lote` (id 144791699628), template `page.lote.json` → snippet `an-lote.liquid` |
+| QR do lote | `design/rotulo-imunofosfo/qr_lote.js CODIGO` (gera o SVG e troca o `qr.svg` usado pelo rótulo) |
+
+## O que a página mostra
+
+- **Lote encontrado** (verde): produto, lote, fabricação (se houver), validade (mês/ano), situação, laudo.
+- **Laudo de pureza**: tabela `analises` e/ou botão para o PDF (`laudo_url`). Sem nenhum dos dois,
+  botão "Pedir o laudo pelo WhatsApp" (Serena, 16462068419) com o lote na mensagem.
+- **Vencido** (amarelo), **em análise** (amarelo), **recolhido/bloqueado** (vermelho, "não consuma").
+- **Não encontrado** (vermelho): pede para conferir o código e falar no WhatsApp antes de consumir.
+- `observacao` aparece num quadro quando preenchida (ex.: aviso de recolhimento).
+
+## Cadastrar um lote novo
+
+```sql
+insert into lotes (codigo, produto, fabricado_em, validade, status, laudo_url, analises)
+values ('1234US', 'ImunoFosfo 90 cápsulas', '2026-12-01', '2028-12-31', 'liberado',
+        'https://cdn.americanutrition.com/laudos/1234US.pdf',
+        '[{"ensaio":"Pureza (HPLC)","especificacao":"≥ 98%","resultado":"99,2%","ok":true},
+          {"ensaio":"Metais pesados","especificacao":"< 10 ppm","resultado":"< 1 ppm","ok":true}]');
+```
+
+Recolher: `update lotes set status = 'recolhido', observacao = '...' where codigo = '1234US';`
+
+Consultas por lote: `select codigo, encontrado, count(*) from lote_consultas group by 1,2 order by 3 desc;`
+Muitas consultas de um código inexistente podem indicar rótulo falsificado circulando.
