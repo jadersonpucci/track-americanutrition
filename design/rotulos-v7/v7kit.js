@@ -64,9 +64,9 @@ if (P.faixa_desenho === 'cardume') {
     .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="fios_cabelo">${gs[1]}</g>`);
 } else if (P.faixa_desenho === 'propolis') {
   const { faixaPropolis } = require('./propolis_faixa.js');
-  const gs = faixaPropolis(P.vagas_faixa || [[335, 900], [1118, 1640]], '#FFFFFF', '#FF4D63', P.faixa_molecula || 'artepilina');
+  const gs = faixaPropolis(P.vagas_faixa || [[335, 900], [1118, 1640]], '#FFFFFF', '#FF4D63', P.faixa_molecula || 'artepilina', P.faixa_vaga2 || 'ramos');
   faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="${P.faixa_molecula === 'crisina' ? 'crisina' : 'artepillin_c'}">${gs[0]}</g>`)
-    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="abelhas_baccharis">${gs[1]}</g>`);
+    .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="${P.faixa_vaga2 === 'favo_mel' ? 'abelha_favo_mel' : 'abelhas_baccharis'}">${gs[1]}</g>`);
 } else if (P.moleculas && P.moleculas.length) {
   const { desenha } = require('./moleculas.js');
   const vagas = [[335, 900], [1118, 1640]];               // espaços livres (unidades da faixa): entre a chama e o QR, e entre o QR e o selo

@@ -129,7 +129,33 @@ function gota(x, y, h, cor, op, cheia) {
   return `<path d="M${x},${(y - h / 2).toFixed(1)} C${(x + w * 0.15).toFixed(1)},${(y - h * 0.2).toFixed(1)} ${(x + w / 2).toFixed(1)},${(y + h * 0.05).toFixed(1)} ${(x + w / 2).toFixed(1)},${(y + h * 0.2).toFixed(1)} A${(w / 2).toFixed(1)},${(w / 2).toFixed(1)} 0 0 1 ${(x - w / 2).toFixed(1)},${(y + h * 0.2).toFixed(1)} C${(x - w / 2).toFixed(1)},${(y + h * 0.05).toFixed(1)} ${(x - w * 0.15).toFixed(1)},${(y - h * 0.2).toFixed(1)} ${x},${(y - h / 2).toFixed(1)}Z" fill="${cheia ? cor : 'none'}" stroke="${cor}" stroke-width="1.4" opacity="${op}"/>`;
 }
 
-function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63', molecula = 'artepilina') {
+
+// gota pendurada (escorrendo de um alvéolo): pescoço fino e bulbo redondo
+function gotaPend(x, y0, Lg, wd, cor, op) {
+  const rb = wd * 0.95, yb = y0 + Lg - rb, f = v => v.toFixed(1);
+  return `<path d="M${f(x - wd)},${f(y0)} C${f(x - wd * 0.35)},${f(y0 + Lg * 0.15)} ${f(x - wd * 0.3)},${f(yb - rb * 1.2)} ${f(x - rb)},${f(yb)} ` +
+    `A${f(rb)},${f(rb)} 0 0 0 ${f(x + rb)},${f(yb)} C${f(x + wd * 0.3)},${f(yb - rb * 1.2)} ${f(x + wd * 0.35)},${f(y0 + Lg * 0.15)} ${f(x + wd)},${f(y0)}Z" fill="${cor}" fill-opacity="${op}"/>`;
+}
+// vaga 2 alternativa: uma abelha em voo (trilha pontilhada) indo para um favo com própolis escorrendo
+function vagaFavoMel(x0, x1, cor, red) {
+  let g = '';
+  const fc = x0 + (x1 - x0) * 0.6;                       // centro do favo
+  const c0 = Math.round((fc - 60) / 40) + 2;                 // coluna inicial na grade da faixa (passo 40)
+  const r = 40 / Math.sqrt(3);
+  // linha 1 (y 34.6, deslocada 20) com 4 alvéolos; linha 2 (y 69.3) com 3 — encaixados na grade do fundo
+  const cel = [[c0 - 1, 1, .5], [c0, 1, .7, 1], [c0 + 1, 1, .6], [c0 + 2, 1, .45, 1], [c0, 2, .55, 1], [c0 + 1, 2, .6], [c0 + 2, 2, .35]];
+  g += favoGrade(cel, cor);
+  const px = (c, l) => 40 * c + (l % 2 ? 20 : 0), py = l => 34.641 * l + r;   // vértice de baixo do alvéolo
+  g += gotaPend(px(c0 - 1, 1), py(1) - 2, 34, 6, cor, .5);
+  g += gotaPend(px(c0 + 2, 1) + 0, py(1) - 2, 26, 5, cor, .42);
+  // abelha grande, única, voando em direção ao favo
+  const bx = x0 + 120, by = 62;
+  g += `<path d="M${x0 + 4},96 C${x0 + 30},74 ${bx - 70},90 ${bx - 30},70" fill="none" stroke="${cor}" stroke-width="1.6" stroke-dasharray="1.5 7" stroke-linecap="round" opacity=".55"/>`;
+  g += abelha(bx, by, 18, -10, cor, 1.8, .92);
+  return g;
+}
+
+function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63', molecula = 'artepilina', vaga2 = 'ramos') {
   const out = [];
   // ---- vaga 1: favo à esquerda + artepillin C + favo à direita
   {
@@ -144,6 +170,7 @@ function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63', molecula = 'arte
     g += favoGrade(esq, cor) + favoGrade(dir, cor);
     out.push(g);
   }
+  if (vaga2 === 'favo_mel') { out.push(vagaFavoMel(vagas[1][0], vagas[1][1], cor, red)); return out; }
   // ---- vaga 2: ramos + abelhas em voo + gotas de resina
   {
     const [x0, x1] = vagas[1];

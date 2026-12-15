@@ -130,7 +130,7 @@ Igual ao de 90 (mesmo kit e correções), só muda: 60 cápsulas, 20 porções. 
 
 ## Propolis Extract (15/12/2026) — `produtos/propolis_extract.json`
 Própolis "amarela" (não é a Green Propolis). Cor âmbar/mel (hue 40), faixa com crisina (5,7-di-hidroxiflavona, flavonoide
-típico da própolis de álamo — nova opção `faixa_molecula: "crisina"` em propolis_faixa.js), favo + abelhas, armazenamento na faixa.
+típico da própolis de álamo — nova opção `faixa_molecula: "crisina"` em propolis_faixa.js); à direita, `faixa_vaga2: "favo_mel"`: uma abelha só, em voo, indo para um favo (na grade da faixa) com própolis escorrendo — substitui ramos + 2 abelhas (Jaderson: "isso não está legal"). Armazenamento na faixa.
 Correções de compliance em relação ao .ai antigo: %VD recalculados (C 90 mg = 100 %, D 50 **mcg** = 250 %, E 5 mg = 33 %,
 B6 76 %, zinco 64 %, selênio 34 **mcg** = 62 %, A 67 %), ordem e nomes FDA, folato em DFE, fenólicos como subitem do extrato,
 sem "Calories 0", sem logo da FDA, sem "prevent infections / anti-inflammatory / higher absorption", excipientes padrão ImunoFosfo,
