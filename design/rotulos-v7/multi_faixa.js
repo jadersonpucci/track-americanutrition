@@ -31,7 +31,7 @@ function faixaMulti(vagas, cor = '#FFFFFF', red = '#FF4D63') {
 // ladrilhos de minerais (HTML absoluto em coordenadas da página, pt = px). Cores chapadas (sem opacidade) por causa do Illustrator.
 function ladrilhosHTML({ x0 = 2420, x1 = 3230, cy = 1702, lado = 88, borda = '#CFCBEC', texto = '#FFFFFF', sub = '#DCD9F2', red = '#FF4D63', linha = '#A9A3D6' } = {}) {
   const el = [['20', 'Ca', 'CALCIUM'], ['12', 'Mg', 'MAGNESIUM'], ['26', 'Fe', 'IRON'], ['30', 'Zn', 'ZINC'], ['34', 'Se', 'SELENIUM']];
-  const n = el.length, passo = (x1 - x0 - lado) / (n - 1), dy = [10, -12, 10, -12, 10];
+  const n = el.length, passo = (x1 - x0 - lado) / (n - 1), dy = [6, -8, 6, -8, 6];
   const pos = el.map((_, i) => [x0 + i * passo, cy - lado / 2 + dy[i]]);
   let svg = `<svg style="position:absolute;left:0;top:0;width:4252px;height:1985px;overflow:visible" viewBox="0 0 4252 1985">`;
   for (let i = 0; i < n - 1; i++) { const [ax, ay] = pos[i], [bx, by] = pos[i + 1];
