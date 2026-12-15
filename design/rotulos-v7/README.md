@@ -123,3 +123,7 @@ agora viram vetor chapado / perdem a máscara — o SVG final sai com 0 máscara
 Refeito do V7 oficial (cores originais), com as correções do kit (rede pontilhada vetorial, 0 máscaras, selo na cor do frasco).
 90 cápsulas, 3/dia, 30 porções, 650 mg/cápsula, 1.950 mg/porção; faixa "NANO MICRONIZED" em Myriad Pro Regular
 (`pilula_fonte`/`pilula_peso`, novas opções do kit). UPC 00199284665736. Lote 10327US (portal: slug imunofosfo, ficha já existente).
+
+## ImunoFosfo 60 cápsulas (15/12/2026) — `produtos/imunofosfo60.json`
+Igual ao de 90 (mesmo kit e correções), só muda: 60 cápsulas, 20 porções. UPC 00199284665736. Lote 10328US
+(portal: slug imunofosfo60, ficha própria com foto do frasco de 60 e "Porções por embalagem: 20").

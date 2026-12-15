@@ -1,0 +1,76 @@
+{
+  "slug": "imunofosfo60",
+  "nome": "ImunoFosfo",
+  "subtitulo": "Nano Micronized · 60 cápsulas",
+  "descricao": "Suplemento alimentar em cápsulas com matéria-prima nano-micronizada de alta pureza, fabricado nos Estados Unidos em fábrica com certificação GMP. Cada lote tem laudo de pureza.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/60cap_88c73db9-c420-40c5-af20-54153a2a0cb0.jpg?v=1771894049",
+  "loja": "https://www.americanutrition.com/products/imunofosfo-fosfoetanolamina-phospho",
+  "cor": "#07388E",
+  "tabela": {
+    "porcao": "Porção: 3 cápsulas · Porções por embalagem: 20 · Valores por cápsula (650 mg)",
+    "colunas": [
+      "Quantidade por cápsula",
+      "% VD"
+    ],
+    "linhas": [
+      [
+        "Calorias",
+        "0",
+        ""
+      ],
+      [
+        "Cálcio (como 2-aminoetilfosfato de cálcio)",
+        "299,2 mg",
+        "23 %"
+      ],
+      [
+        "Fósforo",
+        "288,1 mg",
+        "23 %"
+      ],
+      [
+        "Magnésio (como óxido de magnésio)",
+        "55 mg",
+        "13 %"
+      ],
+      [
+        "Zinco (como sulfato de zinco)",
+        "7,70 mg",
+        "70 %"
+      ]
+    ],
+    "notas": []
+  },
+  "destaques": [
+    [
+      "Fórmula bioidêntica",
+      "1.950 mg por porção."
+    ],
+    [
+      "Síntese original",
+      "Desenvolvido com o método de síntese original."
+    ],
+    [
+      "Nano-micronizado",
+      "Matéria-prima de alta pureza."
+    ],
+    [
+      "Laudo de pureza",
+      "Para cada lote."
+    ],
+    [
+      "Fabricado nos EUA",
+      "Em fábrica com certificação GMP."
+    ],
+    [
+      "3 cápsulas ao dia",
+      "Parte da sua rotina."
+    ]
+  ],
+  "ingredientes": "Celulose microcristalina (estabilizante), gelatina (cápsula), dióxido de silício (antiumectante).",
+  "alergenicos": "",
+  "uso": "Adultos: 3 cápsulas por dia. Use somente conforme a recomendação da empresa e não exceda a quantidade indicada.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}
