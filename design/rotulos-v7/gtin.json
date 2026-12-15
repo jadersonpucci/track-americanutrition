@@ -10,10 +10,10 @@
   "d3_k2_a_e_50000ui": "00199874843476",
   "d3_k2_a": "00199284991248",
   "life_hair": "00199874825939",
-  "life_protein": "00199284381841",
   "vitaminas_minerais_premium": "00199284974982",
   "_sem_gtin_na_lista": {
-    "omega3": "rótulo usa 7898670102512 (prefixo 789 = Brasil) — confirmar",
-    "propolis": "rótulo usa 7891234567901 (informado em 15/12) — confirmar"
-  }
+    "omega3": "rótulo usa 7898670102512 (prefixo 789 = Brasil) — confirmar"
+  },
+  "green_propolis": "00199284381841",
+  "_correcao": "15/12: 00199284381841 é o GREEN PROPOLIS (na lista da GS1 estava como Life Protein — errado). GTIN do Life Protein: a confirmar."
 }

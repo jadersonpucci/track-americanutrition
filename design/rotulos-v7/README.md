@@ -27,7 +27,7 @@ só para conferência.
 
 ## Produtos
 - `produtos/omega3.json` — Ômega 3 (verde), lote 5687US, EAN 7898670102512.
-- `produtos/propolis.json` — Green Propolis (verde), lote 8547US, EXP 12/2028. EAN 7891234567901; excipiente: celulose microcristalina (padrão q.s.p.).
+- `produtos/propolis.json` — Green Propolis (verde), lote 8547US, EXP 12/2028. UPC 1 99284 38184 1 (GTIN 00199284381841); excipiente: celulose microcristalina (padrão q.s.p.).
   Faixa de baixo `faixa_desenho: "propolis"` (`propolis_faixa.js`): artepillin C (ácido 3,5-diprenil-4-hidroxicinâmico) entre alvéolos de favo
   + ramos de alecrim-do-campo (Baccharis dracunculifolia), abelhas em voo e gotas de resina. Marca-d'água central `marca_dagua: "favo"`
   (favo escorrendo, um único path), ícone da abelha/favo na faixa (`icone_faixa`, vetorizado do .ai em `assets/abelha_favo.svg`),

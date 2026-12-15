@@ -120,8 +120,9 @@ function conteudoHTML(qrSvg, bc) {
   const f = P.facts;
   const rows = f.linhas.map(r => { const ind = /^\s{2}/.test(r[0]); return `<div class="g row${ind ? ' ind' : ''}"><span>${r[0].trim()}</span><span>${r[1]}</span><span>${r[2]}</span></div>`; }).join('');
   // código de barras
-  const m = 446 / 95, x0 = 3339, y0 = 1263.6, hb = 176, hg = 189;
+  const m = (bc.ean ? 446 : 413) / 95, x0 = 3339, y0 = 1263.6, hb = 176, hg = 189;   // UPC-A na largura do V7 oficial (dígito final cabe antes do QR)
   const guard = new Set([0,1,2,45,46,47,48,49,92,93,94]);
+  if (!bc.ean) for (let i = 3; i < 10; i++) { guard.add(i); guard.add(i + 82); }      // UPC-A: barras do 1º e do último dígito também são longas
   let bars = ''; for (let i = 0; i < 95; i++) if (bc.bits[i] === '1') bars += `<rect x="${(x0 + i * m).toFixed(2)}" y="${y0}" width="${m.toFixed(3)}" height="${guard.has(i) ? hg : hb}"/>`;
   const dy = y0 + 213, dig = (x, s, a) => `<text x="${x.toFixed(1)}" y="${dy}" text-anchor="${a}">${s}</text>`;
   const digits = dig(x0 - 14, bc.lead, 'end') + dig(x0 + 24 * m, bc.left, 'middle') + dig(x0 + 70 * m, bc.right, 'middle') + (bc.trail !== '' ? dig(x0 + 95 * m + 14, bc.trail, 'start') : '');
