@@ -31,5 +31,7 @@ só para conferência.
 ## Moléculas da faixa de baixo
 Cada produto mostra a fórmula estrutural dos seus ativos (`"moleculas"` no JSON; desenhos em `moleculas.js`,
 estilo 2D da V7: carbono = vértice, oxigênio = nó vermelho, ligação dupla = traço interno).
-- Ômega 3: EPA (20 carbonos, 5 duplas: Δ5, 8, 11, 14, 17) e DHA (22 carbonos, 6 duplas: Δ4, 7, 10, 13, 16, 19).
+- Ômega 3: EPA (20 carbonos, 5 duplas: Δ5, 8, 11, 14, 17) e DHA (22 carbonos, 6 duplas: Δ4, 7, 10, 13, 16, 19),
+  em conformação "em ondas" (duplas cis, como nos livros), com o mesmo tamanho (`molecula_largura`, padrão 360) e
+  centralizadas nos espaços da faixa.
 Sem `"moleculas"`, ficam as moléculas genéricas da V7.

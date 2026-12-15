@@ -45,7 +45,7 @@ if (P.moleculas && P.moleculas.length) {
   const vagas = [[335, 900], [1118, 1640]];               // espaços livres (unidades da faixa): entre a chama e o QR, e entre o QR e o selo
   P.moleculas.slice(0, 2).forEach((nome, i) => {
     const { g, box } = desenha(nome, '#FFFFFF', '#FF4D63');
-    const [x0, x1] = vagas[i], k = (x1 - x0) / (box[2] - box[0]), cy = 56;   // cy em coordenadas do conteúdo da faixa (já deslocado 28 para baixo)
+    const largura = P.molecula_largura || 360, cx = (vagas[i][0] + vagas[i][1]) / 2, x0 = cx - largura / 2, k = largura / (box[2] - box[0]), cy = 56;   // cy em coordenadas do conteúdo da faixa (já deslocado 28 para baixo)
     const tx = x0 - box[0] * k, ty = cy - ((box[1] + box[3]) / 2) * k;
     const grupo = `<g id="molecula_${i + 1}" transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(4)})" opacity=".55">${g}</g>`;
     const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
