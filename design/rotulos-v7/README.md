@@ -49,3 +49,9 @@ Sem `"moleculas"`, ficam as moléculas genéricas da V7.
 - Pílula em Myriad Pro Black; tarja com espaçamento 0,14 em e pontos vermelhos em Arial Black.
 - Marca-d'água central e ícone do canto da faixa podem ser do produto (Ômega: gota com peixe).
 - EXP 12/2028 em todos; o lote muda por produto.
+
+## Fundo central pontilhado (15/12/2026)
+Na V7 a rede pontilhada vinha como ~400 ladrilhos mascarados (pdftocairo) — aparecem no navegador mas NÃO no Illustrator,
+e os do meio eram apagados junto com o nome. O kit agora apaga esses ladrilhos e insere a arte vetorial do Jaderson
+(`assets/fundo_pontilhado_central.svg`, 1855×862) em translate(1202 52), escala 1 (alinhamento conferido por busca de subimagem).
+EXP e LOT viraram dois textos simples (`#exp`, `#lote`), com fontes de reserva, igual ao "SCAN TO VERIFY".
