@@ -49,3 +49,11 @@ nenhuma das frases antigas. Print no celular da história e do mecanismo do Imun
 `antes-20261214/snippets/` tem os 14 snippets como estavam e `antes-20261214/descricoes/` as descrições e os
 metacampos de SEO (`global.description_tag` / `title_tag`). Para restaurar um snippet: PUT do asset
 `snippets/<nome>.liquid` no tema 155877212332 com o conteúdo do arquivo.
+
+## Cápsula tradicional não é vegana (15/12/2026)
+
+O rótulo do ImunoFosfo lista "GELATIN" e a pergunta "O ImunoFosfo tem glúten ou lactose?" das landings do ImunoFosfo,
+Liquid e Kids dizia "não contém ingredientes de origem animal, adequado para vegano". Agora: "não contém glúten nem
+lactose. As cápsulas tradicionais são de gelatina, de origem animal. Para quem segue uma alimentação vegana, temos o
+ImunoFosfo em cápsulas veganas." Conferido no ar nas três páginas. A Serena já dizia certo (gelatina no tradicional,
+HPMC no Vegano). Creatina e Life Protein seguem como "veganas" (falam do próprio produto).
