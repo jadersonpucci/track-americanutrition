@@ -43,20 +43,32 @@ function desenhaBiotina(cor, red) {
 function brilho(x, y, s, cor, op) {
   return `<path d="M${x},${y - s} Q${x + s * 0.18},${y - s * 0.18} ${x + s},${y} Q${x + s * 0.18},${y + s * 0.18} ${x},${y + s} Q${x - s * 0.18},${y + s * 0.18} ${x - s},${y} Q${x - s * 0.18},${y - s * 0.18} ${x},${y - s}Z" fill="${cor}" opacity="${op}"/>`;
 }
-// fios de cabelo: ondas suaves, espessura afinando nas pontas (vários traços sobrepostos)
-function fios(x0, x1, cor, red) {
-  let g = '';
-  const n = 9, W = x1 - x0;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1), y0 = 30 + t * 52, fase = i * 0.55, amp = 14 + 6 * Math.sin(i * 1.7);
-    let d = ''; const pts = 40;
-    for (let j = 0; j <= pts; j++) { const u = j / pts, x = x0 + W * u, y = y0 + amp * Math.sin(2 * Math.PI * (u * 1.15) + fase) * Math.sin(Math.PI * (0.15 + 0.85 * u)) - 10 * u;
-      d += (j ? ' L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); }
-    const destaque = i === 5;
-    const op = destaque ? 0.95 : (0.28 + 0.5 * Math.abs(Math.sin(i * 1.3)));
-    g += `<path d="${d}" fill="none" stroke="${destaque ? red : cor}" stroke-width="${destaque ? 2 : 1.3 + 0.9 * Math.abs(Math.cos(i))}" stroke-linecap="round" opacity="${op.toFixed(2)}"/>`;
+// fios de cabelo: mechas que afinam até a ponta nas duas extremidades (forma preenchida, sem corte seco),
+// começos e comprimentos variados, ondulação suave
+function mecha(x0, x1, y0, amp, fase, larg, ciclos) {
+  const N = 60, cima = [], baixo = [];
+  const cy = u => y0 + amp * Math.sin(2 * Math.PI * ciclos * u + fase) - 12 * u + 6 * Math.sin(Math.PI * u);
+  for (let j = 0; j <= N; j++) {
+    const u = j / N, x = x0 + (x1 - x0) * u, y = cy(u);
+    const du = 1 / N, xn = x0 + (x1 - x0) * Math.min(1, u + du), yn = cy(Math.min(1, u + du)), xp = x0 + (x1 - x0) * Math.max(0, u - du), yp = cy(Math.max(0, u - du));
+    const tx = xn - xp, ty = yn - yp, l = Math.hypot(tx, ty) || 1, nx = -ty / l, ny = tx / l;
+    const w = larg * Math.pow(Math.sin(Math.PI * u), 0.9) * (0.75 + 0.25 * Math.sin(Math.PI * u * 2 + fase));
+    cima.push([x + nx * w, y + ny * w]); baixo.push([x - nx * w, y - ny * w]);
   }
-  [[0.18, 28, 9, .8], [0.42, 92, 6, .55], [0.63, 22, 7, .7], [0.86, 70, 10, .85], [0.95, 34, 5, .5]].forEach(([u, y, s, op]) => g += brilho(x0 + W * u, y, s, cor, op));
+  const pts = cima.concat(baixo.reverse());
+  return 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L') + 'Z';
+}
+function fios(x0, x1, cor, red) {
+  let g = ''; const W = x1 - x0;
+  const M = [   // [início u, fim u, y, amplitude, fase, largura, ciclos, opacidade, vermelho?]
+    [0.00, 0.78, 34, 12, 0.2, 2.2, 1.05, .45], [0.06, 0.95, 44, 15, 0.7, 2.8, 1.1, .7], [0.14, 1.00, 54, 13, 1.2, 2.4, 1.0, .55],
+    [0.02, 0.86, 62, 16, 1.7, 3.0, 1.15, .8], [0.20, 0.98, 72, 12, 2.2, 2.0, 1.05, .45], [0.10, 0.92, 52, 14, 0.95, 1.6, 1.1, .95, 1],
+    [0.30, 0.99, 82, 10, 2.7, 1.8, 0.95, .35], [0.00, 0.60, 76, 11, 3.1, 1.6, 0.9, .3], [0.38, 0.97, 28, 9, 0.5, 1.6, 0.9, .35],
+  ];
+  M.forEach(([u0, u1, y, amp, fase, larg, ciclos, op, vermelho]) => {
+    g += `<path d="${mecha(x0 + W * u0, x0 + W * u1, y, amp, fase, larg, ciclos)}" fill="${vermelho ? red : cor}" opacity="${op}"/>`;
+  });
+  [[0.22, 30, 8, .8], [0.47, 90, 5, .5], [0.66, 24, 6, .7], [0.88, 66, 9, .85]].forEach(([u, y, s, op]) => g += brilho(x0 + W * u, y, s, cor, op));
   return g;
 }
 function faixaLifeHair(vagas, cor = '#FFFFFF', red = '#FF4D63') {
