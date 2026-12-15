@@ -178,7 +178,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 <div class="abs" style="left:3072px;top:84px;width:490px;transform:scale(2.29)"><div class="claims"><h4>${P.why_titulo}</h4><ul>${P.why.map(([a, b]) => `<li>${check}<div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ul></div></div>
 <div class="abs" style="left:3072px;top:850px;width:470px;transform:scale(2.29)"><p class="disc">${P.aviso}</p></div>
 ${P.cards.map((c, i) => `<div class="card" style="left:${cardX[i]}px"><div class="v">${c.v}${c.u ? `<small>${c.u}</small>` : ''}</div><div class="k">${c.k}</div></div>`).join('')}
-<div class="pill"></div>
+${P.pilula_html || '<div class="pill"></div>'}
 <div class="codebox"></div>
 ${P.html_extra || ''}
 <svg class="svgabs" viewBox="0 0 4252 1985"><g fill="#000000">${bars}</g><g fill="#000000" font-family="InterT" font-weight="600" font-size="25">${digits}</g>${qr}</svg>
@@ -203,7 +203,7 @@ function textosVivos() {
   const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
   s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${esc(L[0])}</text>`;
   if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${esc(L[1])}</text>`;
-  s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
+  if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   s += `<text id="validade_lote" xml:space="preserve" x="3332" y="1528" font-family="MyriadPro-Black" font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}   LOT#: ${esc(P.lote)}</text>`;
   s += `<text id="scan_1" x="3919" y="1509" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">SCAN TO VERIFY</text>`;
   s += `<text id="scan_2" x="3919" y="1542" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">YOUR BATCH</text>`;
