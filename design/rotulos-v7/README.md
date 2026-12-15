@@ -127,3 +127,12 @@ Refeito do V7 oficial (cores originais), com as correções do kit (rede pontilh
 ## ImunoFosfo 60 cápsulas (15/12/2026) — `produtos/imunofosfo60.json`
 Igual ao de 90 (mesmo kit e correções), só muda: 60 cápsulas, 20 porções. UPC 00199284665736. Lote 10328US
 (portal: slug imunofosfo60, ficha própria com foto do frasco de 60 e "Porções por embalagem: 20").
+
+## Propolis Extract (15/12/2026) — `produtos/propolis_extract.json`
+Própolis "amarela" (não é a Green Propolis). Cor âmbar/mel (hue 40), faixa com crisina (5,7-di-hidroxiflavona, flavonoide
+típico da própolis de álamo — nova opção `faixa_molecula: "crisina"` em propolis_faixa.js), favo + abelhas, armazenamento na faixa.
+Correções de compliance em relação ao .ai antigo: %VD recalculados (C 90 mg = 100 %, D 50 **mcg** = 250 %, E 5 mg = 33 %,
+B6 76 %, zinco 64 %, selênio 34 **mcg** = 62 %, A 67 %), ordem e nomes FDA, folato em DFE, fenólicos como subitem do extrato,
+sem "Calories 0", sem logo da FDA, sem "prevent infections / anti-inflammatory / higher absorption", excipientes padrão ImunoFosfo,
+aviso de alergia a produtos das abelhas. Lote 5124PEUS (portal: slug propolis_extract).
+**Código de barras PROVISÓRIO:** 7898670102512 (EAN brasileiro do rótulo antigo) — Propolis Extract não está na lista da GS1.

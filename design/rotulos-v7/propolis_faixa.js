@@ -31,16 +31,42 @@ function artepilina(L = 40) {
   return { bonds, nos, centro: [0, 0] };
 }
 
+
+// ---------- crisina (5,7-di-hidroxiflavona): flavonoide marcador da própolis de álamo (própolis amarela/marrom) ----------
+function crisina(L = 40) {
+  const P = (c, a) => [c[0] + L * Math.cos(rad(a)), c[1] + L * Math.sin(rad(a))];
+  const cA = [0, 0], cC = [L * Math.sqrt(3), 0];
+  const C8 = P(cA, -90), C8a = P(cA, -30), C4a = P(cA, 30), C5 = P(cA, 90), C6 = P(cA, 150), C7 = P(cA, 210);
+  const O1 = P(cC, -90), C2 = P(cC, -30), C3 = P(cC, 30), C4 = P(cC, 90);
+  const C1b = P(C2, -30), cB = P(C1b, -30);
+  const B = [150, 210, 270, 330, 30, 90].map(a => P(cB, a));          // B[0] = C1'
+  const O4 = P(C4, 90), O5 = P(C5, 90), O7 = P(C7, 210);
+  const bonds = [
+    { a: C4a, b: C5 }, { a: C5, b: C6, dupla: true, dentro: true, c: cA }, { a: C6, b: C7 }, { a: C7, b: C8, dupla: true, dentro: true, c: cA }, { a: C8, b: C8a },
+    { a: C8a, b: C4a, dupla: true, dentro: true, c: cA },
+    { a: C8a, b: O1 }, { a: O1, b: C2 }, { a: C2, b: C3, dupla: true, dentro: true, c: cC }, { a: C3, b: C4 }, { a: C4, b: C4a },
+    { a: C4, b: O4, dupla: true, lado: 1 }, { a: C5, b: O5 }, { a: C7, b: O7 }, { a: C2, b: B[0] }
+  ];
+  for (let i = 0; i < 6; i++) bonds.push({ a: B[i], b: B[(i + 1) % 6], dupla: i % 2 === 0, dentro: true, c: cB });
+  const nos = [];
+  [C8, C8a, C4a, C5, C6, C7, C2, C3, C4, ...B].forEach(p => nos.push({ p, tipo: 'cheio' }));
+  [O1, O4, O5, O7].forEach(p => nos.push({ p, tipo: 'O' }));
+  // gira 15° (forma mais achatada: cabe na altura da faixa sem o anel B encostar na borda ondulada)
+  const t = rad(15), R = q => [q[0] * Math.cos(t) - q[1] * Math.sin(t), q[0] * Math.sin(t) + q[1] * Math.cos(t)];
+  const mapa = new Map(); const rot = q => { if (!mapa.has(q)) mapa.set(q, R(q)); return mapa.get(q); };
+  return { bonds: bonds.map(b => ({ ...b, a: rot(b.a), b: rot(b.b), c: b.c && rot(b.c) })), nos: nos.map(n => ({ ...n, p: rot(n.p) })), centro: rot(cA) };
+}
+
 function desenhaMolecula(m, cor, red) {
   const line = (a, b, off = 0, enc = 0) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, ox = -uy * off, oy = ux * off;
     return `<line x1="${(a[0] + ox + ux * enc).toFixed(1)}" y1="${(a[1] + oy + uy * enc).toFixed(1)}" x2="${(b[0] + ox - ux * enc).toFixed(1)}" y2="${(b[1] + oy - uy * enc).toFixed(1)}"/>`; };
   let g = `<g fill="none" stroke="${cor}" stroke-width="2.6" stroke-linecap="round">`;
-  m.bonds.forEach(({ a, b, dupla, lado, dentro }) => {
+  m.bonds.forEach(({ a, b, dupla, lado, dentro, c }) => {
     g += line(a, b);
     if (!dupla) return;
     let s = lado || 1;
     if (dentro) { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
-      s = ((m.centro[0] - mx) * (-dy / l) + (m.centro[1] - my) * (dx / l)) > 0 ? 1 : -1; }
+      const cc = c || m.centro; s = ((cc[0] - mx) * (-dy / l) + (cc[1] - my) * (dx / l)) > 0 ? 1 : -1; }
     g += line(a, b, 6.5 * s, 8);
   });
   g += `</g>`;
@@ -103,14 +129,14 @@ function gota(x, y, h, cor, op, cheia) {
   return `<path d="M${x},${(y - h / 2).toFixed(1)} C${(x + w * 0.15).toFixed(1)},${(y - h * 0.2).toFixed(1)} ${(x + w / 2).toFixed(1)},${(y + h * 0.05).toFixed(1)} ${(x + w / 2).toFixed(1)},${(y + h * 0.2).toFixed(1)} A${(w / 2).toFixed(1)},${(w / 2).toFixed(1)} 0 0 1 ${(x - w / 2).toFixed(1)},${(y + h * 0.2).toFixed(1)} C${(x - w / 2).toFixed(1)},${(y + h * 0.05).toFixed(1)} ${(x - w * 0.15).toFixed(1)},${(y - h * 0.2).toFixed(1)} ${x},${(y - h / 2).toFixed(1)}Z" fill="${cheia ? cor : 'none'}" stroke="${cor}" stroke-width="1.4" opacity="${op}"/>`;
 }
 
-function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63') {
+function faixaPropolis(vagas, cor = '#FFFFFF', red = '#FF4D63', molecula = 'artepilina') {
   const out = [];
   // ---- vaga 1: favo à esquerda + artepillin C + favo à direita
   {
     const [x0, x1] = vagas[0], cx = (x0 + x1) / 2;
-    const m = desenhaMolecula(artepilina(), cor, red), [bx0, by0, bx1, by1] = m.box;
-    const alt = 112, k = alt / (by1 - by0), larg = (bx1 - bx0) * k;
-    const tx = cx - larg / 2 - bx0 * k + 20, ty = 56 - ((by0 + by1) / 2) * k;
+    const m = desenhaMolecula(molecula === 'crisina' ? crisina() : artepilina(), cor, red), [bx0, by0, bx1, by1] = m.box;
+    const alt = molecula === 'crisina' ? 92 : 112, k = alt / (by1 - by0), larg = (bx1 - bx0) * k;
+    const tx = cx - larg / 2 - bx0 * k + 20, ty = (molecula === 'crisina' ? 72 : 56) - ((by0 + by1) / 2) * k;
     let g = `<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(4)})" opacity=".62">${m.g}</g>`;
     // alvéolos destacados encaixados EXATAMENTE na grade de hexágonos do fundo da faixa (r 23.094, passo 40 × 34.641)
     const esq = [[9, 1, .55], [10, 1, .4, 1], [9, 2, .45], [10, 2, .3], [8, 2, .22], [11, 1, .2]];
@@ -152,4 +178,4 @@ function marcaFavo(cx, top, alt, cor) {
   gota(base[0][0], base[0][1] + r * 0.6, 250, 46); gota(base[1][0], base[1][1] + r * 0.6, 160, 40);
   return `<path id="marca_dagua_favo" d="${d.join(' ')}" fill="${cor}" fill-rule="nonzero"/>`;
 }
-module.exports = { marcaFavo, faixaPropolis, artepilina, desenhaMolecula, abelha };
+module.exports = { marcaFavo, faixaPropolis, artepilina, crisina, desenhaMolecula, abelha };
