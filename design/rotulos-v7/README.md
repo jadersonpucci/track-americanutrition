@@ -35,3 +35,11 @@ estilo 2D da V7: carbono = vértice, oxigênio = nó vermelho, ligação dupla =
   em conformação "em ondas" (duplas cis, como nos livros), com o mesmo tamanho (`molecula_largura`, padrão 360) e
   centralizadas nos espaços da faixa.
 Sem `"moleculas"`, ficam as moléculas genéricas da V7.
+
+## Arte final aprovada — Ômega 3 (15/12/2026)
+`finais/rotulo_omega3_FINAL.svg` (exportada do Illustrator pelo Jaderson). Referência para os próximos:
+- Fundo central com as linhas de circuito pontilhadas da V7 em TODOS os rótulos (parte fixa da base).
+- Nome em Condor Medium (linha 1 pode ser menor, ex.: 237 pt no Ômega); cor do nome por produto.
+- Pílula em Myriad Pro Black; tarja com espaçamento 0,14 em e pontos vermelhos em Arial Black.
+- Marca-d'água central e ícone do canto da faixa podem ser do produto (Ômega: gota com peixe).
+- EXP 12/2028 em todos; o lote muda por produto.

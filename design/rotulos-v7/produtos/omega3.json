@@ -6,7 +6,7 @@
     "satMax": 0.6
   },
   "nome_linhas": [
-    "OMEGA 3",
+    "ΩMEGA 3",
     "FISH OIL"
   ],
   "pilula": "WITH VITAMIN E",
@@ -71,7 +71,7 @@
   "blocos": [
     {
       "titulo": "Other ingredients",
-      "texto": "Gelatin (softgel), glycerin, purified water, enteric coating (methacrylic acid–methyl methacrylate copolymer, polyethylene glycol). <b>Contains: fish ([FISH SPECIES]).</b> May contain crustaceans, soy, milk and pine nut."
+      "texto": "Gelatin (softgel), glycerin, purified water, enteric coating (methacrylic acid–methyl methacrylate copolymer, polyethylene glycol). <b>Contains: fish.</b> May contain crustaceans, soy, milk and pine nut."
     },
     {
       "titulo": "Suggested use",
@@ -126,5 +126,11 @@
     "EPA",
     "DHA"
   ],
-  "faixa_desenho": "cardume"
+  "faixa_desenho": "cardume",
+  "nome_tamanho": [
+    237.26,
+    264.2
+  ],
+  "cor_nome": "#006050",
+  "cor_tarja": "#196655"
 }

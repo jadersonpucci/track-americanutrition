@@ -186,15 +186,16 @@ const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function textosVivos() {
   const N = PAL.NOME, L = P.nome_linhas;
   let s = `<g id="textos_vivos">`;
-  s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium" font-size="264.2" fill="${N}">${esc(L[0])}</text>`;
-  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium" font-size="264.2" fill="${N}">${esc(L[1])}</text>`;
-  s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Regular" font-size="56.9" fill="#F2F2F2">${esc(P.pilula)}</text>`;
+  const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
+  s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${esc(L[0])}</text>`;
+  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${esc(L[1])}</text>`;
+  s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="MyriadPro-Black, 'Myriad Pro'" font-weight="800" font-size="56.9" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   s += `<text id="validade_lote" xml:space="preserve" x="3332" y="1528" font-family="MyriadPro-Black" font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}   LOT#: ${esc(P.lote)}</text>`;
   s += `<text id="scan_1" x="3919" y="1509" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">SCAN TO VERIFY</text>`;
   s += `<text id="scan_2" x="3919" y="1542" text-anchor="middle" font-family="MyriadPro-Black" font-size="27.8" fill="#000000">YOUR BATCH</text>`;
   const rep = 14; let t = '';
-  for (let i = 0; i < rep; i++) t += `<tspan>${esc(P.tarja)}</tspan><tspan fill="${PAL.RED}">  ●  </tspan>`;
-  s += `<text id="tarja" x="60" y="1964" font-family="Condor-Medium" font-size="36.4" letter-spacing="5" fill="${N}" xml:space="preserve">${t}</text>`;
+  for (let i = 0; i < rep; i++) t += `<tspan>${esc(P.tarja)}</tspan><tspan fill="${PAL.RED}" font-family="Arial-Black, 'Arial Black'" font-weight="800">  ●  </tspan>`;
+  s += `<text id="tarja" x="60" y="1964" font-family="Condor-Medium, Condor" font-weight="500" font-size="36.4" letter-spacing=".14em" fill="${P.cor_tarja || N}" xml:space="preserve">${t}</text>`;
   return s + `</g>`;
 }
 
