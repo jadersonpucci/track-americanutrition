@@ -141,5 +141,20 @@
   "gap_esq": 12,
   "tarja_rep": 11,
   "pilula_largura": 690,
-  "pilula_html": "<div style=\"position:absolute;left:1797.0px;top:1094px;width:700px;height:86px;border-radius:43px;background:#1E4A30;display:flex;align-items:center;overflow:hidden;box-shadow:inset 0 0 0 3px #C9A253\">\n<div style=\"height:100%;padding:0 30px 0 38px;display:flex;align-items:center;background:linear-gradient(180deg,#F6E7B8 0%,#DDBB6E 45%,#B8893D 100%);border-radius:43px 0 0 43px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)\"><span style=\"font-weight:900;font-size:30px;letter-spacing:7px;color:#1E4A30;padding-right:22px\">PREMIUM</span></div>\n<div style=\"flex:1;text-align:center;font-weight:800;font-size:30px;letter-spacing:3px;color:#FFFFFF;padding-right:10px\">VITAMINS C, E &amp; B2</div></div>"
+  "pilula_html": "<div style=\"position:absolute;left:1797.0px;top:1094px;width:700px;height:86px;border-radius:43px;background:#1E4A30;display:flex;align-items:center;overflow:hidden;box-shadow:inset 0 0 0 3px #C9A253\">\n<div style=\"height:100%;padding:0 30px 0 38px;display:flex;align-items:center;background:linear-gradient(180deg,#F6E7B8 0%,#DDBB6E 45%,#B8893D 100%);border-radius:43px 0 0 43px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)\"><span style=\"font-weight:900;font-size:30px;letter-spacing:7px;color:#1E4A30;padding-right:22px\">PREMIUM</span></div>\n<div style=\"flex:1;text-align:center;font-weight:800;font-size:30px;letter-spacing:3px;color:#FFFFFF;padding-right:10px\">VITAMINS C, E &amp; B2</div></div>",
+  "pilula_html55": "<div style=\"position:absolute;left:64mm;top:28.7mm;width:42mm;height:4.4mm;border-radius:2.2mm;background:#1E4A30;border:0.5pt solid #C9A253;display:flex;align-items:center;overflow:hidden\"><div style=\"height:100%;padding:0 3.2mm 0 3mm;display:flex;align-items:center;background:linear-gradient(180deg,#F6E7B8 0%,#DDBB6E 45%,#B8893D 100%);clip-path:polygon(0 0,100% 0,86% 100%,0 100%)\"><span style=\"font-weight:900;font-size:6.4pt;letter-spacing:1.3pt;color:#1E4A30\">PREMIUM</span></div><div style=\"flex:1;text-align:center;font-weight:800;font-size:6.4pt;letter-spacing:0.4pt;color:#FFFFFF;padding-right:1mm;white-space:nowrap\">VITAMINS C, E &amp; B2</div></div>",
+  "r55": {
+    "vagas": [
+      [
+        130,
+        700
+      ],
+      [
+        1310,
+        1840
+      ]
+    ],
+    "netq_html": "<div class=\"netq\" style=\"left:58.6mm;width:18.4mm;top:44.6mm\"><div style=\"font-size:8pt;letter-spacing:0.2pt;white-space:nowrap\">60 CAPSULES</div><div style=\"font-size:5pt;font-weight:600;color:#D7E6DC;margin-top:0.5mm;letter-spacing:0.4pt\">500 mg EACH</div></div><div class=\"netq\" style=\"left:93.2mm;width:18.4mm;top:44.9mm\"><div style=\"font-size:6pt;letter-spacing:0.4pt;white-space:nowrap\">GREEN PROPOLIS</div><div style=\"font-size:5pt;font-weight:600;color:#D7E6DC;margin-top:0.5mm;letter-spacing:0.5pt;white-space:nowrap\">EXTRACT · 450 mg</div></div>",
+    "tarja_rep": 9
+  }
 }

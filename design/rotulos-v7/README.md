@@ -55,3 +55,19 @@ Na V7 a rede pontilhada vinha como ~400 ladrilhos mascarados (pdftocairo) — ap
 e os do meio eram apagados junto com o nome. O kit agora apaga esses ladrilhos e insere a arte vetorial do Jaderson
 (`assets/fundo_pontilhado_central.svg`, 1855×862) em translate(1202 52), escala 1 (alinhamento conferido por busca de subimagem).
 EXP e LOT viraram dois textos simples (`#exp`, `#lote`), com fontes de reserva, igual ao "SCAN TO VERIFY".
+
+## Formato real de impressão: 17 × 5,5 cm (15/12/2026) — `rotulo55.js`
+Todos os rótulos são impressos em 170 × 55 mm. A arte V7 (150 × 70 cm, proporção 2,1:1) não serve: reduzida, a tabela
+ficaria com ~2,3 pt. O `rotulo55.js` monta o rótulo em tamanho real (SVG width=170mm height=55mm):
+- Supplement Facts ≥ 6 pt (21 CFR 101.36(i)(2)(ii): embalagem intermediária, 12–40 pol²; o rótulo tem ~14,5 pol²).
+  Corpo 6,2 pt em Barlow Condensed (OFL, `fonts/BC-*`), título 12,5 pt; serving size ao lado do título (formato tabular p/ embalagem pequena).
+- Painéis: esquerda 2,6–60,4 mm (Facts + Other ingredients logo abaixo), centro 62–108 mm (frente), direita 110–167,4 mm
+  (uso, advertências, armazenamento, distribuidor, caixa do código de barras + QR do lote + EXP/LOT).
+- Quantidade líquida ("60 CAPSULES") também em branco na faixa, no terço inferior do painel frontal (exigência da FDA).
+- UPC a 80% (29,8 mm), barras truncadas a 7,2 mm; dígitos 6 pt.
+- Logo, selo Made in USA e ícones extraídos em vetor da V7 com `extrai_v7.js` (assets/logo_america.svg, selo_usa.svg, icones_v7.svg).
+- Fundo pontilhado e marca-d'água em cor chapada (sem transparência); faixas em SVG direto.
+- Sem o bloco "Why" e o aviso DSHEA (não cabem a 6 pt): sem alegação de estrutura/função no rótulo, o aviso não é exigido.
+- Texto vivo: nome (Condor), tarja, EXP e LOT. O resto é contorno.
+- Config por produto em `r55` (posições, faixa, `netq_html`) e `pilula_html55`.
+Uso: `node rotulo55.js produtos/propolis.json` → saida/<slug>_17x55/.
