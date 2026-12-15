@@ -108,3 +108,10 @@ Cor: laranja escuro vira marrom, então `cor.lmin_faixa` (faixas) e `cor.lmin_ba
 ## Padrão de "Other ingredients" (15/12/2026, Jaderson): cápsula igual à do ImunoFosfo em TODOS os próximos
 "Microcrystalline cellulose (stabilizer), gelatin (capsule), silicon dioxide (anti-caking agent)."
 (Exceções já aprovadas antes da regra: Life Hair "Gelatin (capsule) and microcrystalline cellulose"; Green Propolis com glicerina.)
+
+## ImunoFosfo Phase One (15/12/2026) — `produtos/imunofosfo_phase1.json`
+Mesmo V7 oficial do ImunoFosfo (cores originais: `cor.identidade`), 42 cápsulas, 6/dia, 7 porções, 3.900 mg/porção,
+faixa "PHASE ONE | 7-DAY PROTOCOL" (vermelho + azul, escudo), selo Nano Technology mantido (`manter_nano`),
+coluna "Amount Per Capsule" (`facts_col_titulo`). UPC = o mesmo do ImunoFosfo (00199284665736). Lote 10254US (portal: imunofosfo_phase1).
+Kit: elementos da V7 com máscara (chama-marca-d'água, chama da faixa, selo Nano, filete do topo, filetes do DIETARY SUPPLEMENT)
+agora viram vetor chapado / perdem a máscara — o SVG final sai com 0 máscaras (o Illustrator não mostra máscara).

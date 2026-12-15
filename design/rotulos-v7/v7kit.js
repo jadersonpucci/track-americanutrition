@@ -22,7 +22,7 @@ function hsl2rgb(h, s, l) { h /= 360; const f = (p, q, t) => { if (t < 0) t += 1
 const C = P.cor; // { hue, escurece, satMax }
 function recolor(r, g, b) {
   const [h, s, l] = rgb2hsl(r, g, b);
-  if (h < 190 || h > 255 || s < .12) return [r, g, b];
+  if (C.identidade || h < 190 || h > 255 || s < .12) return [r, g, b];   // identidade: produto azul da própria V7 (ImunoFosfo)
   const lmin = recolor.faixa ? (C.lmin_faixa || 0) : recolor.base ? (C.lmin_base || 0) : 0;   // faixas: clareia os tons escuros (ex.: laranja não vira marrom)
   const l2 = l < .6 ? lmin + (1 - lmin) * l * C.escurece : l, s2 = Math.min(s, C.satMax);
   return hsl2rgb(C.hue, s2, l2);
@@ -85,6 +85,7 @@ const BANDS = `<g id="faixa_topo" transform="matrix(2.126 0 0 3 0 0.5)">${faixaT
 // ---------- selo/logo do produto na faixa (lugar do Nano Technology) ----------
 const CHAMA = fs.readFileSync(path.join(dir, 'assets/flame_vec.svg'), 'utf8');
 const CHAMA_B = `<g id="chama_faixa" transform="translate(${(554 - 733 * 0.1857 / 2).toFixed(1)} 1671) scale(0.1857)" fill-opacity=".55">${strip(CHAMA).replace(/currentColor/g, '#FFFFFF')}</g>`;
+const CHAMA_MARCA = `<g id="marca_chama" transform="translate(${(2153.5 - 733 * (1060 / 1163) / 2).toFixed(1)} 356) scale(${(1060 / 1163).toFixed(5)})" fill="__COR__">${strip(CHAMA).replace(/fill="currentColor"/g, '')}</g>`;
 let BADGE = '';
 let ICONE = '', MARCA = '', FUNDO = '';
 { // fundo central pontilhado (arte vetorial do Jaderson) no lugar dos ladrilhos mascarados da V7, que o Illustrator não mostra
@@ -202,7 +203,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 </style></head><body>
 <div class="abs" id="col_esq" style="left:78px;top:89px;width:${(490 * 2.29 / (P.escala_esq || 2.29)).toFixed(1)}px;transform:scale(${P.escala_esq || 2.29})"><div class="col">
   <div class="sf"><h3>Supplement Facts</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
-    <div class="g hdr"><span class="pb">${f.cabecalho_esq}</span><span class="c">Amount<br>Per Serving</span><span class="c">% Daily<br>Value</span></div>
+    <div class="g hdr"><span class="pb">${f.cabecalho_esq}</span><span class="c">${P.facts_col_titulo || 'Amount<br>Per Serving'}</span><span class="c">% Daily<br>Value</span></div>
     <div class="gap"></div>${rows}<div class="end"></div>${f.notas.map(n => `<div class="nota">${n}</div>`).join('')}</div>
   ${P.blocos.map(b => `<div class="blk"><h4>${b.titulo}</h4><p>${b.texto}</p></div>`).join('')}
   ${P.armazenamento_faixa ? '' : `<div class="store">${sun}<p>${P.armazenamento}</p></div>`}
@@ -269,11 +270,11 @@ function textosVivos() {
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.goto('file://' + path.join(dir, 'v7.svg'));
   await pg.evaluate(RC_SRC);
-  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO }) => {
+  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA }) => {
     const NS = 'http://www.w3.org/2000/svg'; const root = document.querySelector('svg');
     const Z = { left: [60, 80, 1215, 1535], why: [3060, 75, 4130, 532], disc: [3060, 840, 4130, 1000], code: [3285, 1235, 4056, 1566],
       name: [1715, 585, 2605, 1022], pill: [1870, 1090, 2425, 1186], cards: [1720, 1290, 2588, 1432],
-      qrcard: [1880, 1430, 2420, 1910], chama: [440, 1640, 670, 1910], selo: [1435, 175, 1630, 368] };
+      qrcard: [1880, 1430, 2420, 1910], chama: [440, 1640, 670, 1910], nano: [3540, 1620, 3980, 1910], selo: [1435, 175, 1630, 368] };
     const inside = (bb, z) => bb.x >= z[0] && bb.y >= z[1] && bb.x + bb.w <= z[2] && bb.y + bb.h <= z[3];
     const lum = c => { const m = String(c).match(/rgb\((\d+), (\d+), (\d+)/); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) / 255 : 1; };
     const leafs = [...root.querySelectorAll('path, use, image, rect, circle, ellipse, line, polyline, polygon')].filter(el => !el.closest('defs, symbol, clipPath, mask, pattern'));
@@ -281,6 +282,16 @@ function textosVivos() {
       for (const u of root.querySelectorAll('use')) { if (u.closest('defs, mask, clipPath, pattern, symbol')) continue; const r = u.getBoundingClientRect();
         if (Math.abs(r.width - 619) < 6 && Math.abs(r.height - 1060) < 6 && Math.abs(r.left - 1844) < 6) { const alvo = u.parentNode.getAttribute('mask') ? u.parentNode : u;
           [...fr.childNodes].forEach(n => alvo.parentNode.insertBefore(document.importNode(n, true), alvo)); alvo.remove(); break; } } }
+    // elementos da V7 com máscara (o Illustrator não mostra máscara): chama-marca-d'água vira vetor chapado, selo Nano perde a máscara, filete do topo sai
+    root.querySelectorAll('[mask]').forEach(el => { if (el.closest('defs, mask')) return; const r = el.getBoundingClientRect();
+      if (!MARCA && Math.abs(r.width - 619) < 8 && Math.abs(r.left - 1844) < 8 && Math.abs(r.height - 1060) < 8) {
+        const fr = new DOMParser().parseFromString(`<svg xmlns="${NS}">${CHAMA_MARCA.replace(/__COR__/g, window.__rc('#E0E6F3'))}</svg>`, 'image/svg+xml').documentElement;
+        [...fr.childNodes].forEach(n => el.parentNode.insertBefore(document.importNode(n, true), el)); el.remove(); return; }
+      if (r.left >= 3540 && r.right <= 3980 && r.top >= 1620 && r.bottom <= 1910) { el.removeAttribute('mask'); return; }
+      if (r.width > 4000 && r.height < 40 && r.top < 60) { el.remove(); return; }
+      if (Math.abs(r.left - 487) < 8 && Math.abs(r.top - 1671) < 8 && Math.abs(r.height - 216) < 8) { if (!ICONE) { const fr = new DOMParser().parseFromString(`<svg xmlns="${NS}">${CHAMA_B}</svg>`, 'image/svg+xml').documentElement;
+        [...fr.childNodes].forEach(n => el.parentNode.insertBefore(document.importNode(n, true), el)); } el.remove(); return; }
+      if (r.height < 8 && r.width < 120) { el.removeAttribute('mask'); return; } });
     const kill = []; let rec = 0, lastBg = null;
     for (const el of leafs) {
       const r = el.getBoundingClientRect(); const bb = { x: r.left, y: r.top, w: r.width, h: r.height };
@@ -288,7 +299,7 @@ function textosVivos() {
       if (FUNDO && el.tagName === 'use' && el.parentElement && el.parentElement.getAttribute('mask') && el.closest('[clip-path]') && bb.w > 60 && bb.w < 110 && bb.h > 80 && bb.h < 150) { kill.push(el); continue; }
       const cs = getComputedStyle(el);
       if (bb.w > 4000 && bb.h > 1800) { lastBg = el; continue; }
-      let k = (bb.y >= 1528 && !inside(bb, Z.qrcard) && (ICONE || !inside(bb, Z.chama))) || (bb.y < 4 && bb.w > 1500 && bb.h < 260);
+      let k = (bb.y >= 1528 && !inside(bb, Z.qrcard) && (ICONE || !inside(bb, Z.chama)) && !(MANTER_NANO && inside(bb, Z.nano))) || (bb.y < 4 && bb.w > 1500 && bb.h < 260);
       for (const z of ['left', 'why', 'disc', 'code', 'pill', 'cards']) if (inside(bb, Z[z])) k = true;
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
@@ -344,7 +355,7 @@ function textosVivos() {
       root.querySelectorAll('defs > g[id^="source-"]').forEach(g => { if (!refs.has(g.id)) g.remove(); });
     }
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
-  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO });
+  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA });
   console.log('base:', res);
   const svgFinal = '<?xml version="1.0" encoding="UTF-8"?>\n' + await pg.evaluate(() => new XMLSerializer().serializeToString(document.documentElement));
   const fFinal = path.join(OUT, `rotulo_${P.slug}_v7.svg`); fs.writeFileSync(fFinal, svgFinal);
