@@ -35,3 +35,7 @@ caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcion
 - Kids: versão final em SVG enviada pelo Jaderson em 16/12 (substitui o .ai): "NET 1 FL OZ (30 ML)". QR do lote
   (10235KUS), UPC 199874024929, EXP e lote conferidos; o resto é idêntico ao .ai. Detalhes mantidos por decisão do Jaderson (16/12):
   "60 DAYs." com o "s" minúsculo e "Niacin(Vitamin B3)" sem espaço (no Liquid é "Niacin (vitamin B3)").
+
+- Liquid e ImunoPet (16/12): nome "IMUNO FOSFO" / "IMUNO PET" reduzido para 80% em torno do próprio centro
+  (`../reduz_nome.js`), a pedido do Jaderson. Os originais ficaram como `*_nome100_antes.svg`.
+  **Replicar no arquivo do Illustrator antes de imprimir.**

@@ -3621,18 +3621,18 @@
   </g>
   <g id="textos_vivos">
     <g id="nome_linha_1" isolation="isolate">
-      <text transform="translate(122.24 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">I</tspan></text>
-      <text transform="translate(129.32 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">M</tspan></text>
-      <text transform="translate(150.97 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">U</tspan></text>
-      <text transform="translate(168.24 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">N</tspan></text>
-      <text transform="translate(185.27 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(122.24 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">I</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(129.32 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">M</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(150.97 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">U</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(168.24 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">N</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(185.27 55.41)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text></g>
     </g>
     <g id="nome_linha_2" isolation="isolate">
-      <text transform="translate(122.91 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">F</tspan></text>
-      <text transform="translate(136.99 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text>
-      <text transform="translate(155.48 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">S</tspan></text>
-      <text transform="translate(170.51 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">F</tspan></text>
-      <text transform="translate(184.59 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(122.91 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">F</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(136.99 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(155.48 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">S</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(170.51 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">F</tspan></text></g>
+      <g transform="translate(162.34434127807617 57.060035705566406) scale(0.80) translate(-162.34434127807617 -57.060035705566406)"><text transform="translate(184.59 74.7)" fill="#1f4392" font-family="Condor-Medium, Condor" font-size="23.79" font-weight="500" isolation="isolate"><tspan x="0" y="0">O</tspan></text></g>
     </g>
     <text id="exp" transform="translate(227.26 88.62)" font-family="MyriadPro-Black, &apos;Myriad Pro&apos;" font-size="3.21" font-weight="800" isolation="isolate"><tspan x="0" y="0">EXP: 12/2028</tspan></text>
     <text id="lote" transform="translate(249.11 88.62)" font-family="MyriadPro-Black, &apos;Myriad Pro&apos;" font-size="3.21" font-weight="800" isolation="isolate"><tspan x="0" y="0">LOT#: 10573IFLUS</tspan></text>
