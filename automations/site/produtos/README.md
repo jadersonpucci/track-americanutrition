@@ -70,6 +70,8 @@ HPMC no Vegano). Creatina e Life Protein seguem como "veganas" (falam do própri
   - Propolis Extract: "1 a 2" → **2 cápsulas/dia**, texto cita 650 mg de própolis + vitaminas e minerais (LP e descrição).
   - ImunoPet líquido: "1 gota/kg até 12 kg, 12 gotas acima de 13 kg" → **1 gota/kg/dia até 15 kg, máx. 15 gotas** (LP e descrição).
   - D3+K2+A: descrição do produto 1 → **2 cápsulas/dia** (a LP já dizia 2).
-- Não mexido (decisão do Jaderson): fase "choque" do ImunoFosfo cápsulas (6/dia) e do Liquid (20 gotas a cada 3h),
-  acima do "3x ao dia" do rótulo; texto "1.950 mg de fosfoetanolamina".
+- Liquid (OK do Jaderson, 16/12): saiu a fase "Choque" (20 gotas a cada 3h). O protocolo virou 3 passos: 20 gotas 3x ao dia
+  após as refeições (máx. 3 doses), intervalo mínimo de 3h, e o "Leve" de 20 gotas 2x ao dia. FAQ alinhado.
+- Cápsulas: fase inicial de 6/dia mantida por enquanto. O rótulo do **Phase One** diz "6 capsules per day for 7 days",
+  mas o do frasco de 90 diz 3/dia; aguardando decisão. Texto "1.950 mg de fosfoetanolamina" também não mexido.
 - Script: `troca_tabelas_doses.py` (pares com assert). Antes/depois em `antes-20261216/` e `depois-20261216/`.
