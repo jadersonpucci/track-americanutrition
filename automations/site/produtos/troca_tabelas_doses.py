@@ -15,15 +15,12 @@ IMG={'lp-imunofosfo':('tabela-imunofosfo-90.webp','Tabela nutricional do ImunoFo
  'green-propolis-lp':('tabela-green-propolis.webp','Tabela nutricional Green Propolis Premium')}
 TXT={
 'lp-imunofosfo-liquid':[
- ('<h2 class="reveal">Um ritmo simples, em três fases.</h2>\n<p class="lead on-dark reveal d1">Um frasco leva você do início à rotina. Mantenha sempre ao menos três horas entre as doses.</p>',
-  '<h2 class="reveal">Um ritmo simples, em três passos.</h2>\n<p class="lead on-dark reveal d1">20 gotas até 3 vezes ao dia, após as principais refeições. Na dose completa, um frasco rende cerca de 10 dias.</p>'),
- ('<span class="ph-lab">Fase 01</span><h3>Choque</h3><p class="when">Primeiros 7 dias</p><div class="dose"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">20 <small>gotas a cada 3h</small></div><p class="note">Uma primeira semana para criar o hábito.</p>',
-  '<span class="ph-lab">Passo 01</span><h3>Nas refeições</h3><p class="when">Café, almoço e jantar</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas 3x ao dia</small></div><p class="note">A dose indicada no rótulo. Não ultrapasse 3 doses por dia.</p>'),
+ # fase inicial vale para qualquer versao do ImunoFosfo (Jaderson, 16/12); so troca "Choque" por "Inicial", como nas capsulas
+ ('<h3>Choque</h3>','<h3>Inicial</h3>'),
  ('<span class="ph-lab">Fase 02</span><h3>Manutenção</h3><p class="when">Contínuo</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas após refeições</small></div><p class="note">A dose do dia a dia, constante e simples.</p>',
-  '<span class="ph-lab">Passo 02</span><h3>Intervalo</h3><p class="when">Entre uma dose e outra</p><div class="dose"><i></i></div><div class="cap">3h <small>no mínimo</small></div><p class="note">Mantenha sempre ao menos três horas entre as doses.</p>'),
- ('<span class="ph-lab">Fase 03</span><h3>Leve</h3>','<span class="ph-lab">Passo 03</span><h3>Leve</h3>'),
+  '<span class="ph-lab">Fase 02</span><h3>Manutenção</h3><p class="when">Contínuo</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas 3x ao dia</small></div><p class="note">A dose do dia a dia, após as principais refeições.</p>'),
  ('A recomendação padrão é de 20 gotas após as principais refeições, mantendo ao menos 3 horas entre as doses. Na primeira semana, pode-se usar 20 gotas a cada 3 horas. Cada frasco rende cerca de 10 dias.',
-  'A recomendação é de 20 gotas até 3 vezes ao dia, após as principais refeições, mantendo ao menos 3 horas entre as doses. Não ultrapasse 3 doses por dia. Na dose completa, cada frasco rende cerca de 10 dias.')],
+  'No dia a dia, a recomendação é de 20 gotas 3 vezes ao dia, após as principais refeições, mantendo ao menos 3 horas entre as doses. Na fase inicial (primeiros 7 dias), use 20 gotas a cada 3 horas. Na dose de manutenção, cada frasco rende cerca de 10 dias.')],
 'vitamins-minerals-lp':[
  ('<h2 class="reveal">2 cápsulas. <span class="hl">Todo dia.</span></h2>','<h2 class="reveal">3 cápsulas. <span class="hl">Todo dia.</span></h2>'),
  ('Um frasco com 90 cápsulas acompanha você por cerca de 45 dias de suporte nutricional completo.','Um frasco com 90 cápsulas acompanha você por 30 dias de suporte nutricional completo.'),
