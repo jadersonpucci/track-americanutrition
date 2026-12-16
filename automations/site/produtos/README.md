@@ -70,10 +70,12 @@ HPMC no Vegano). Creatina e Life Protein seguem como "veganas" (falam do própri
   - Propolis Extract: "1 a 2" → **2 cápsulas/dia**, texto cita 650 mg de própolis + vitaminas e minerais (LP e descrição).
   - ImunoPet líquido: "1 gota/kg até 12 kg, 12 gotas acima de 13 kg" → **1 gota/kg/dia até 15 kg, máx. 15 gotas** (LP e descrição).
   - D3+K2+A: descrição do produto 1 → **2 cápsulas/dia** (a LP já dizia 2).
-- Fase inicial (6 cápsulas/dia ou 20 gotas a cada 3h, por 7 dias): **vale para qualquer versão do ImunoFosfo**
-  (Jaderson, 16/12). Mantida nas cápsulas; no Liquid só trocou o nome "Choque" por "Inicial" (como nas cápsulas), a
-  manutenção virou "20 gotas 3x ao dia" e o FAQ separa a fase inicial da dose do dia a dia.
-  Respaldo em rótulo: Phase One ("6 capsules per day for 7 days") e frascos de cápsulas ("Use only as recommended by
-  the company"). O rótulo do **Liquid não tem** essa frase — vale incluir na próxima impressão.
+- Protocolo das LPs do ImunoFosfo (cápsulas e Liquid) alinhado à base da Serena (Jaderson, 16/12): **Reforço**
+  (6 cápsulas/dia ou 20 gotas a cada 3h, por 7 dias, "quando precisar", depois manutenção), **Manutenção** (3/dia ou
+  20 gotas 3x ao dia, a dose do dia a dia) e **Leve** (2/dia ou 20 gotas 2x; a "Preventiva" da Serena, nome mantido
+  da revisão de 14/12). Saíram "Choque", "Inicial", "Primeiros 7 dias" e "uma primeira semana para criar o hábito":
+  o reforço deixou de aparecer como início obrigatório, igual à Serena (casos gerais começam na manutenção/leve).
+  O reforço vale para qualquer versão; o rótulo do Phase One já diz "6 capsules per day for 7 days", os de cápsulas
+  dizem "Use only as recommended by the company" e o do **Liquid não tem** essa frase (incluir na próxima impressão).
 - Texto "1.950 mg de fosfoetanolamina" não mexido.
 - Script: `troca_tabelas_doses.py` (pares com assert). Antes/depois em `antes-20261216/` e `depois-20261216/`.

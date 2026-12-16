@@ -14,13 +14,25 @@ IMG={'lp-imunofosfo':('tabela-imunofosfo-90.webp','Tabela nutricional do ImunoFo
  'lp-omega3':('tabela-omega3.webp','Tabela nutricional Omega 3'),
  'green-propolis-lp':('tabela-green-propolis.webp','Tabela nutricional Green Propolis Premium')}
 TXT={
+# Protocolo igual ao da Serena (base, 13/10): Reforco 7 dias QUANDO PRECISAR (nao e o inicio padrao),
+# Manutencao = dose do dia a dia, Leve (= Preventiva da Serena). Jaderson, 16/12.
+'lp-imunofosfo':[
+ ('<h2 class="reveal">Um ritmo simples, em três fases.</h2>\n<p class="lead on-dark reveal d1">Um frasco leva você do início à rotina. Mantenha sempre ao menos três horas entre as doses.</p>',
+  '<h2 class="reveal">Um ritmo para cada momento.</h2>\n<p class="lead on-dark reveal d1">A manutenção é a dose do dia a dia. O reforço entra por 7 dias, quando você precisa, e a fase leve acompanha a rotina. Mantenha sempre ao menos três horas entre as doses.</p>'),
+ ('<span class="ph-lab">Fase 01</span><h3>Inicial</h3><p class="when">Primeiros 7 dias</p>','<span class="ph-lab">Quando precisar</span><h3>Reforço</h3><p class="when">7 dias, depois manutenção</p>'),
+ ('<p class="note">Uma primeira semana para criar o hábito.</p>','<p class="note">Uma semana mais intensa, quando você precisa de um reforço. Depois, siga na manutenção.</p>'),
+ ('<span class="ph-lab">Fase 02</span><h3>Manutenção</h3>','<span class="ph-lab">Dia a dia</span><h3>Manutenção</h3>'),
+ ('<span class="ph-lab">Fase 03</span><h3>Leve</h3>','<span class="ph-lab">Rotina leve</span><h3>Leve</h3>')],
 'lp-imunofosfo-liquid':[
- # fase inicial vale para qualquer versao do ImunoFosfo (Jaderson, 16/12); so troca "Choque" por "Inicial", como nas capsulas
- ('<h3>Choque</h3>','<h3>Inicial</h3>'),
+ ('<h2 class="reveal">Um ritmo simples, em três fases.</h2>\n<p class="lead on-dark reveal d1">Um frasco leva você do início à rotina. Mantenha sempre ao menos três horas entre as doses.</p>',
+  '<h2 class="reveal">Um ritmo para cada momento.</h2>\n<p class="lead on-dark reveal d1">A manutenção é a dose do dia a dia. O reforço entra por 7 dias, quando você precisa, e a fase leve acompanha a rotina. Mantenha sempre ao menos três horas entre as doses.</p>'),
+ ('<span class="ph-lab">Fase 01</span><h3>Choque</h3><p class="when">Primeiros 7 dias</p>','<span class="ph-lab">Quando precisar</span><h3>Reforço</h3><p class="when">7 dias, depois manutenção</p>'),
+ ('<p class="note">Uma primeira semana para criar o hábito.</p>','<p class="note">Uma semana mais intensa, quando você precisa de um reforço. Depois, siga na manutenção.</p>'),
  ('<span class="ph-lab">Fase 02</span><h3>Manutenção</h3><p class="when">Contínuo</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas após refeições</small></div><p class="note">A dose do dia a dia, constante e simples.</p>',
-  '<span class="ph-lab">Fase 02</span><h3>Manutenção</h3><p class="when">Contínuo</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas 3x ao dia</small></div><p class="note">A dose do dia a dia, após as principais refeições.</p>'),
+  '<span class="ph-lab">Dia a dia</span><h3>Manutenção</h3><p class="when">Contínuo</p><div class="dose"><i></i><i></i><i></i></div><div class="cap">20 <small>gotas 3x ao dia</small></div><p class="note">A dose do dia a dia, após as principais refeições.</p>'),
+ ('<span class="ph-lab">Fase 03</span><h3>Leve</h3>','<span class="ph-lab">Rotina leve</span><h3>Leve</h3>'),
  ('A recomendação padrão é de 20 gotas após as principais refeições, mantendo ao menos 3 horas entre as doses. Na primeira semana, pode-se usar 20 gotas a cada 3 horas. Cada frasco rende cerca de 10 dias.',
-  'No dia a dia, a recomendação é de 20 gotas 3 vezes ao dia, após as principais refeições, mantendo ao menos 3 horas entre as doses. Na fase inicial (primeiros 7 dias), use 20 gotas a cada 3 horas. Na dose de manutenção, cada frasco rende cerca de 10 dias.')],
+  'No dia a dia, a recomendação é de 20 gotas 3 vezes ao dia, após as principais refeições, mantendo ao menos 3 horas entre as doses. Quando precisar de reforço, use 20 gotas a cada 3 horas por 7 dias e depois volte à manutenção. Na manutenção, cada frasco rende cerca de 10 dias.')],
 'vitamins-minerals-lp':[
  ('<h2 class="reveal">2 cápsulas. <span class="hl">Todo dia.</span></h2>','<h2 class="reveal">3 cápsulas. <span class="hl">Todo dia.</span></h2>'),
  ('Um frasco com 90 cápsulas acompanha você por cerca de 45 dias de suporte nutricional completo.','Um frasco com 90 cápsulas acompanha você por 30 dias de suporte nutricional completo.'),
