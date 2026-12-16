@@ -214,3 +214,6 @@ Removidos: logo FDA, "Seal the cells membrane integrity", "Liquid food", "Vitami
 "Net weight" (líquido = NET 1 FL OZ (30 mL)). UPC 00199874735573. Lote 10573IFLUS (portal: slug imunofosfo_liquid).
 - 16/12: caixa do código igual à que o Jaderson fez no Kids oficial (`codigo_caixa: true`): borda clara #C9D5EC arredondada,
   barras + dígitos, EXP e LOT (texto vivo, preto) embaixo das barras, QR do lote + "SCAN TO VERIFY YOUR BATCH" à direita.
+- 16/12: "Niacin (vitamin B3)" no Kids e no Liquid (rótulo, tabela avulsa e portal). **Liquid = Kids + 40 % de cada ingrediente**
+  (Jaderson): blend 700 mg/mL; niacina 16,8 mg 105 %, B12 5 mcg 208 %, Ca 322,3 mg 25 %, P 310,2 mg 25 %, Mg 59,2 mg 14 %,
+  Zn 8,4 mg 76 %; faixa "700 mg per mL". Nome IMUNO/FOSFO = Condor Medium (texto vivo `Condor-Medium, Condor`, peso 500).
