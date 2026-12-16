@@ -3584,3 +3584,36 @@ depois do clique), AN-16467 (Karin, Serena R$ 0) e AN-17284. Só pega pedido cuj
   Cobre também PIX e boleto da Serena. Avisa só a equipe (serena-alerta); o afiliado não recebe aviso automático.
   Teste a seco com as 11 vendas da Serena de 11 a 14/12: nenhuma a creditar (a AN-17284 já estava). Kill switch:
   `serena_config afiliado_wpp_auto = off`.
+
+## Origem do lead de volta (16/12/2026)
+
+**Problema:** a "Atribuição própria (Serena)" da auditoria de conversões (`[Ads Meta] Auditoria de Conversoes`) mostrava 0 em
+novembro. A `serena_origem` parou em 08/09/2026, às 18h53, porque era alimentada pelo Respond.io. Desde a ida para a Evolution, nada
+gravava a origem:
+- o gatilho "Click-to-Chat Ads" (anúncio que abre conversa no WhatsApp) chamava `/webhook/serena-origem`, `[Serena] Origem CTWA`;
+- o casamento do botão do site também era feito no Respond.io. O site grava o clique em `wpp_cliques` com um código e manda
+  `[AN-XXXXXX]` na primeira mensagem.
+
+Os cliques do botão continuaram chegando (731 em 7 dias), mas nenhum foi casado com telefone desde setembro.
+
+**Conserto:** ramo paralelo na Entrada, saindo do webhook e sem ligação com a resposta da Serena. Os dois nós têm
+`onError: continueRegularOutput`.
+- `Origem: extrair` (`nodes/entrada-origem-extrair.js`): lê o evento da Evolution.
+  - `contextInfo.externalAdReply`: `sourceId` é o id do anúncio, `ctwaClid` o identificador do clique.
+  - código `[AN-XXXXXX]`.
+  - telefone com a mesma regra da Triagem (`@lid` resolvido por `remoteJidAlt`/`senderPn`/`wa_identidades`).
+- `Origem: gravar` (`nodes/entrada-origem-gravar.sql`):
+  - casa o código com `wpp_cliques` (`telefone`, `casado_em`) e grava canal `site` no formato antigo
+    (`ad_id 'site:<código>'`, utm, fbclid/fbc, página);
+  - anúncio de WhatsApp vira canal `whatsapp` com `ad_id` e `ctwa_clid`.
+
+O `[Serena] CAPI Purchase Sync` não mudou: ele casa a origem com o pedido pago pelo telefone e envia pelo `/capi-purchase`.
+
+**Campanha do anúncio de WhatsApp:** `[Serena] Origem: completar campanha` (`AAj8zhrMil0DUxX5`) busca nome do anúncio,
+conjunto e campanha na Graph API a cada hora. Está **desligado**: a credencial "Meta Graph API" do n8n não tem `ads_read`
+(erro #200 na conta de anúncios). Para ligar, é preciso criar uma credencial Header Auth com um token que tenha `ads_read`
+e apontar o nó "Graph: anuncio" para ela.
+
+**Diagnóstico:** `[Util] Evolution: mensagens vindas de anuncio (manual)` (`vIco9JfvbdICeRTf`) lê as últimas mensagens
+recebidas no Samuel e conta de onde vieram (`entryPointConversionSource`, `externalAdReply`). De 11 a 16/12 foram:
+160 por link wa.me, 21 pela busca do WhatsApp, 2 pelo perfil e nenhuma vinda de anúncio de WhatsApp.
