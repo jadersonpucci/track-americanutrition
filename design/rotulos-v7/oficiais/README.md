@@ -33,5 +33,5 @@ caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcion
   nos SVGs oficiais com `../troca_barras.js` (Omega 3 199877010257, Propolis Extract 199284325487). Os números passados
   (…251 e …485) não fechavam o dígito verificador; usado o dígito calculado, com OK do Jaderson — **conferir na GS1**.
 - Kids: versão final em SVG enviada pelo Jaderson em 16/12 (substitui o .ai): "NET 1 FL OZ (30 ML)". QR do lote
-  (10235KUS), UPC 199874024929, EXP e lote conferidos; o resto é idêntico ao .ai. Detalhes que ficaram como estão:
+  (10235KUS), UPC 199874024929, EXP e lote conferidos; o resto é idêntico ao .ai. Detalhes mantidos por decisão do Jaderson (16/12):
   "60 DAYs." com o "s" minúsculo e "Niacin(Vitamin B3)" sem espaço (no Liquid é "Niacin (vitamin B3)").
