@@ -254,8 +254,8 @@ function textosVivos() {
   if (L[1]) s += `<text id="nome_linha_2" x="2159" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${linhaNome(1)}</text>`;
   if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="${P.pilula_fonte || "MyriadPro-Black, 'Myriad Pro'"}" font-weight="${P.pilula_peso || 800}" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   const FM = `font-family="MyriadPro-Black, 'Myriad Pro Black', 'Myriad Pro', Arial" font-weight="900"`;
-  s += `<text id="exp" x="3332" y="1528" ${FM} font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}</text>`;
-  s += `<text id="lote" x="${P.lote_x || 3560}" y="1528" ${FM} font-size="31.3" fill="#000000">LOT#: ${esc(P.lote)}</text>`;
+  s += `<text id="exp" x="${P.exp_x || 3332}" y="1528" ${FM} font-size="${P.exp_fonte || 31.3}" fill="#000000">EXP: ${esc(P.validade)}</text>`;
+  s += `<text id="lote" x="${P.lote_x || 3560}" y="1528" ${FM} font-size="${P.exp_fonte || 31.3}" fill="#000000">LOT#: ${esc(P.lote)}</text>`;
   s += `<text id="scan_1" x="3919" y="1509" text-anchor="middle" ${FM} font-size="27.8" fill="#000000">SCAN TO VERIFY</text>`;
   s += `<text id="scan_2" x="3919" y="1542" text-anchor="middle" ${FM} font-size="27.8" fill="#000000">YOUR BATCH</text>`;
   const rep = P.tarja_rep || 14; let t = "";

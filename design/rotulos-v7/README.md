@@ -227,3 +227,10 @@ Uso: 1 gota/kg/dia para pets até 15 kg, máx. 15 gotas/dia. "For animal use onl
 - 16/12: patinhas na faixa de baixo do ImunoPet (`patas` [x, y, tamanho, rotação], `pata_cor` #3A8071 chapado): vetor da pata do
   rótulo antigo (assets/pet_pata.svg, potrace do render — no .ai elas estão dentro de máscaras), em duas fileiras alternadas
   acima da linha vermelha, no espaço livre à direita e entre o armazenamento e o texto central.
+
+## ImunoFosfo Vegan 90 cápsulas (16/12/2026) — `produtos/imunofosfo_vegan.json` — V7 150 × 70
+Igual ao ImunoFosfo 90 (mesma tabela, cards 90 / 650 mg / 1.950 mg, selo Nano), trocando: cápsula vegetal HPMC no Other
+ingredients, pílula verde "🌿 VEGAN | NANO MICRONIZED", "Vegan capsule · Plant-based (HPMC)" no Why. Removidos do .ai antigo:
+logo FDA, "Encapsulated in Nulab, an FDA-certified laboratory" (a FDA não certifica laboratórios), "caps with patented exclusive
+formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolamine 1950 mg" na tabela. Kit: `exp_fonte`/`exp_x`
+(EXP/LOTE menores para lote longo). UPC 00199284295551. Lote 10223IMVUS (portal: slug imunofosfo_vegan).
