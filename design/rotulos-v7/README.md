@@ -253,3 +253,9 @@ Fluxo: `node v7kit.js produtos/imunofosfo_plus.json` (coluna esquerda `largura_e
 Removidos do .ai antigo: lista de alegações ("No side effects, safe for continuous use", "Immune balance…", "Enhances natural
 energy…"), logo FDA, "Encapsulated in Nulab, an FDA-certified laboratory", "patented", "Seal the cells…", "All natural",
 "Phosphoethanolamine 1950 mg". UPC 00199284665736 (todas as variantes em cápsula). Lote 10184IMFPUS (slug imunofosfo_plus).
+**Recomposição larga (16/12/2026, pedido "colunas e centro maiores").** Depois do `alarga.js`, rodar
+`KEEP_HTML=1 node v7kit.js produtos/imunofosfo_plus.json` (guarda `_conteudo_<slug>.html`) e
+`node refaz_largo.js <alargado.svg> _conteudo_imunofosfo_plus.html <saida_21x7.svg> produtos/plus_largo.json`:
+coluna esquerda refeita na largura (tabela em cima ×2,62, blocos em 2 colunas), Why em 3 colunas ×2,75, aviso FDA em largura
+total, ícones espalhados ×1,18, empresa e caixa do código lado a lado, centro ×1,09, rede pontilhada ×0,74 (continua centralizada).
+Vãos da coluna direita são distribuídos até `pe` (1560). Conferido: QR lote/meio, UPC 199284665736, 0 máscaras visíveis, 0 imagens.

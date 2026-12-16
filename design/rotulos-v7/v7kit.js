@@ -401,6 +401,6 @@ function textosVivos() {
   const hp = path.join(OUT, '_previa.html'); fs.writeFileSync(hp, prevHtml);
   const pp = await b.newPage({ viewport: { width: 2126, height: 993 } }); await pp.goto('file://' + hp, { timeout: 180000 }); await pp.evaluate(() => document.fonts.ready); await pp.waitForTimeout(800);
   await pp.screenshot({ path: path.join(OUT, `previa_${P.slug}.png`), timeout: 180000 });
-  await b.close(); fs.unlinkSync(hf);
+  await b.close(); if (!process.env.KEEP_HTML) fs.unlinkSync(hf);
   console.log('ok', fFinal);
 })();
