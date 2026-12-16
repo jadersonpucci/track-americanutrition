@@ -234,3 +234,6 @@ ingredients, pílula verde "🌿 VEGAN | NANO MICRONIZED", "Vegan capsule · Pla
 logo FDA, "Encapsulated in Nulab, an FDA-certified laboratory" (a FDA não certifica laboratórios), "caps with patented exclusive
 formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolamine 1950 mg" na tabela. Kit: `exp_fonte`/`exp_x`
 (EXP/LOTE menores para lote longo). UPC 00199284295551. Lote 10223IMVUS (portal: slug imunofosfo_vegan).
+- 16/12: E do logo em verde (`cor_e_logo`, nova opção do kit: troca só as barras vermelhas do E) e selo redondo "100% VEGAN"
+  inclinado ao lado do nome (html_extra: folha + VEGAN / CAPSULES, texto curvo "PLANT-BASED • GELATIN-FREE • 100% VEGAN •"),
+  no lugar da pílula verde; pílula volta a "NANO MICRONIZED" como no 90.

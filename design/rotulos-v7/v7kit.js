@@ -286,7 +286,7 @@ function textosVivos() {
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.goto('file://' + path.join(dir, 'v7.svg'));
   await pg.evaluate(RC_SRC);
-  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA, COR_LOGO }) => {
+  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA, COR_LOGO, COR_E }) => {
     const NS = 'http://www.w3.org/2000/svg'; const root = document.querySelector('svg');
     const Z = { left: [60, 80, 1215, 1535], why: [3060, 75, 4130, 532], disc: [3060, 840, 4130, 1000], code: [3285, 1235, 4056, 1566],
       name: [1715, 585, 2605, 1022], pill: [1870, 1090, 2425, 1186], cards: [1720, 1290, 2588, 1432],
@@ -326,6 +326,8 @@ function textosVivos() {
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
       // cor_logo: AMERICA NUTRITION na cor do nome do produto; as barras vermelhas do E ficam vermelhas
+      // cor_e_logo: as barras vermelhas do E do AMERICA em outra cor (ex.: verde no Vegan)
+      if (COR_E && inside(bb, Z.logo)) { const m = (cs.fill || '').match(/rgb\((\d+), (\d+), (\d+)/); if (m && +m[1] > 150 && +m[2] < 110 && +m[3] < 110) { el.setAttribute('fill', COR_E); el.setAttribute('data-manter-cor', '1'); continue; } }
       if (COR_LOGO && inside(bb, Z.logo)) { const m = (cs.fill || '').match(/rgb\((\d+), (\d+), (\d+)/); const verm = m && +m[1] > 150 && +m[2] < 110 && +m[3] < 110;
         if (!verm) el.setAttribute('fill', COR_LOGO); el.setAttribute('data-manter-cor', '1'); continue; }
       if (inside(bb, Z.selo) && !/^rgb\(38, 70, 14[47]\)$/.test(cs.fill)) { el.setAttribute('data-manter-cor', '1'); continue; }   // selo: bandeira mantém as cores; o texto PREMIUM QUALITY / MADE IN USA vai na cor do frasco
@@ -384,7 +386,7 @@ function textosVivos() {
       g.querySelectorAll('path, polygon, polyline, line, circle, ellipse, rect, use').forEach(el => { const own = el.getAttribute(a); el.setAttribute(a, String(+((own == null ? 1 : +own) * +v).toFixed(4))); });
       g.removeAttribute(a); } });
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
-  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA, COR_LOGO: P.cor_logo || '' });
+  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA, COR_LOGO: P.cor_logo || '', COR_E: P.cor_e_logo || '' });
   console.log('base:', res);
   const svgFinal = '<?xml version="1.0" encoding="UTF-8"?>\n' + await pg.evaluate(() => new XMLSerializer().serializeToString(document.documentElement));
   const fFinal = path.join(OUT, `rotulo_${P.slug}_v7.svg`); fs.writeFileSync(fFinal, svgFinal);
