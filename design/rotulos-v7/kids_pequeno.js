@@ -137,11 +137,13 @@ ${qr(qrLote, qx, qy, QW)}
   // SVG só da tabela (Supplement Facts), no mesmo tamanho real do rótulo
   { const sfHtml = await pc.evaluate(() => document.querySelector('.sf').outerHTML);
     const sfW = await pc.evaluate(() => Math.ceil(document.querySelector('.sf').getBoundingClientRect().width));
-    const estilo = html.match(/<style>[\s\S]*?<\/style>/)[0];
-    const ht = `<!doctype html><html><head><meta charset="utf-8">${estilo}<style>html,body{width:${sfW}px;height:auto;background:transparent;overflow:visible}</style></head><body><div style="width:${sfW}px">${sfHtml}</div></body></html>`;
+    const TC = P.tabela_cor || C.NAVY;   // cor da tabela avulsa (ex.: #6083BB, o azul do Kids original)
+    const estilo = html.match(/<style>[\s\S]*?<\/style>/)[0].split(C.NAVY).join(TC).split(C.TEXT).join(TC);
+    const ingr = P.tabela_com_ingredientes ? (P.blocos_esq || []).map(b => `<div class="blk" style="margin-top:${P.gap || 30}px"><h4>${b.titulo}</h4><p>${b.texto}</p></div>`).join('') : '';
+    const ht = `<!doctype html><html><head><meta charset="utf-8">${estilo}<style>html,body{width:${sfW}px;height:auto;background:transparent;overflow:visible}</style></head><body><div id="tab" style="width:${sfW}px">${sfHtml}${ingr}</div></body></html>`;
     const ft = path.join(dir, '_kt.html'); fs.writeFileSync(ft, ht);
     const pt = await b.newPage({ viewport: { width: sfW, height: 1200 } }); await pt.goto('file://' + ft); await pt.evaluate(() => document.fonts.ready); await pt.waitForTimeout(300);
-    const sfH = await pt.evaluate(() => Math.ceil(document.querySelector('.sf').getBoundingClientRect().height));
+    const sfH = await pt.evaluate(() => Math.ceil(document.getElementById('tab').getBoundingClientRect().height));
     const pdfT = path.join(OUT, '_kt.pdf'); await pt.pdf({ path: pdfT, width: sfW + 'px', height: sfH + 'px', printBackground: true, pageRanges: '1' });
     const rawT = pdfT.replace(/\.pdf$/, '.raw.svg'); execFileSync('pdftocairo', ['-svg', pdfT, rawT]);
     let t = fs.readFileSync(rawT, 'utf8'); fs.unlinkSync(rawT); fs.unlinkSync(pdfT); fs.unlinkSync(ft);
@@ -181,6 +183,10 @@ ${qr(qrLote, qx, qy, QW)}
     `${CRIANCAS}<g id="faixa_baixo" transform="translate(0 ${baixoY}) scale(${(W / 2000).toFixed(5)} ${(baixoH / 180).toFixed(5)})">${fBaixo}</g>` +
     `<g id="arte" transform="scale(${k.toFixed(6)})">${corpo}</g>${vivos}</svg>`;
   const fo = path.join(OUT, `rotulo_${P.slug}.svg`); fs.writeFileSync(fo, final);
+  { const u2pt = WF / W, FH = P.faixa_sup_h || 56;   // faixa superior avulsa, no tamanho real (corta o canvas na altura do desenho)
+    fs.writeFileSync(path.join(OUT, `faixa_superior_${P.slug}.svg`), `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WF}" height="${(FH * u2pt).toFixed(3)}" viewBox="0 0 ${W} ${FH}"><g id="faixa_topo" transform="scale(${(W / 2000).toFixed(5)} ${(topoH / 84).toFixed(5)})">${fTopo}</g></svg>`);
+    console.log('faixa superior:', (WF * 25.4 / 72).toFixed(1), 'x', (FH * u2pt * 25.4 / 72).toFixed(2), 'mm'); }
+
   // prévia (Condor -> Barlow Condensed, Myriad -> Source Sans 3, só para visualizar)
   const prev = `<!doctype html><html><head><meta charset="utf-8"><style>
     @font-face{font-family:'Condor-Medium';src:url(${path.join(dir, 'fonts/Barlow-Condensed-500.ttf')})}

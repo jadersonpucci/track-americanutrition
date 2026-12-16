@@ -192,3 +192,6 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
 - 16/12: Other ingredients (Jaderson): "Purified water, glycerin, tangerine flavor, potassium sorbate (preservative)." — sai o
   "[A CONFIRMAR]"; ficha do portal com os mesmos ingredientes. `kids_pequeno.js` também exporta `tabela_<slug>.svg`: só a caixa
   do Supplement Facts, vetor, no mesmo tamanho real do rótulo (34,0 × 24,1 mm).
+- 16/12: tabela avulsa refeita em **#6083BB** (azul do Kids original; `tabela_cor`) com o "Other ingredients" embaixo
+  (`tabela_com_ingredientes`), 34,0 × 29,4 mm. Nova saída `faixa_superior_<slug>.svg`: só a faixa de cima, 115 × 1,27 mm
+  (canvas cortado na altura do desenho; `faixa_sup_h`). O rótulo completo continua com a tabela em azul-marinho.

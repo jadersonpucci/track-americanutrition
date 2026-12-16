@@ -102,5 +102,7 @@
   "marca_top": 420,
   "gap": 20,
   "marca_largura": 1500,
-  "facts_pad": 8
+  "facts_pad": 8,
+  "tabela_cor": "#6083BB",
+  "tabela_com_ingredientes": true
 }
