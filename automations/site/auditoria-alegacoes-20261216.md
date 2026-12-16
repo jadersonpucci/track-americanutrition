@@ -5,7 +5,20 @@ Varredura de tudo que está público em americanutrition.com: 404 arquivos do te
 (termos: câncer, tumor, quimio, tratar/tratamento, cura, combate, prevenção de doença, anti-inflamatório,
 antitumoral, apoptose, "sem efeitos colaterais/contraindicações", nomes de doença etc.). Nada foi alterado.
 
-## Grave e no ar
+## Feito em 16/12 (OK do Jaderson)
+
+- `/pages/imunofosfo-combate-ao-cancer-existe` **despublicada** + redirecionamento 301 para `/products/imunofosfo-fosfoetanolamina-phospho`
+  (redirect id 611676356780). Backup da página em `produtos/antes-20261216/pagina_combate_cancer.json`.
+- **Phase One** reescrito (`produtos/reescreve_phaseone.py`, antes/depois em `produtos/antes|depois-20261216/`):
+  sem câncer, "prevenção de doenças", "mais que um tratamento", "anti-inflamatória", "sem efeitos colaterais",
+  "laboratório certificado pelo FDA" (virou certificação GMP) e "Protocolo de Choque" (virou Fase de Reforço).
+  FAQ trocado pelo texto já revisado da LP do ImunoFosfo (inclusive a resposta errada "não contém ingredientes de
+  origem animal / adequado para vegana" — as cápsulas são de gelatina). Desativados o contador aleatório
+  "XXX pessoas comprando agora" e o countdown "Sale end in" (urgência falsa). Descrição do produto corrigida
+  (42 cápsulas, 6/dia por 7 dias; antes dizia 90 cápsulas e 2 a 3/dia) e SEO sem "choque imunológico".
+  Não conferido: o conteúdo do vídeo da seção "Sobre a fosfoetanolamina".
+
+## Grave e no ar (situação original)
 
 | Onde | Status | O que diz |
 |---|---|---|
