@@ -134,6 +134,24 @@ ${qr(qrLote, qx, qy, QW)}
   // medidas para conferir sobreposição
   const med = await pc.evaluate(() => [...document.querySelectorAll('.col')].map(e => Math.round(e.getBoundingClientRect().bottom)));
   console.log('colunas terminam em', med.join(' / '), '| código começa em', CY, '| faixa em', baixoY);
+  // SVG só da tabela (Supplement Facts), no mesmo tamanho real do rótulo
+  { const sfHtml = await pc.evaluate(() => document.querySelector('.sf').outerHTML);
+    const sfW = await pc.evaluate(() => Math.ceil(document.querySelector('.sf').getBoundingClientRect().width));
+    const estilo = html.match(/<style>[\s\S]*?<\/style>/)[0];
+    const ht = `<!doctype html><html><head><meta charset="utf-8">${estilo}<style>html,body{width:${sfW}px;height:auto;background:transparent;overflow:visible}</style></head><body><div style="width:${sfW}px">${sfHtml}</div></body></html>`;
+    const ft = path.join(dir, '_kt.html'); fs.writeFileSync(ft, ht);
+    const pt = await b.newPage({ viewport: { width: sfW, height: 1200 } }); await pt.goto('file://' + ft); await pt.evaluate(() => document.fonts.ready); await pt.waitForTimeout(300);
+    const sfH = await pt.evaluate(() => Math.ceil(document.querySelector('.sf').getBoundingClientRect().height));
+    const pdfT = path.join(OUT, '_kt.pdf'); await pt.pdf({ path: pdfT, width: sfW + 'px', height: sfH + 'px', printBackground: true, pageRanges: '1' });
+    const rawT = pdfT.replace(/\.pdf$/, '.raw.svg'); execFileSync('pdftocairo', ['-svg', pdfT, rawT]);
+    let t = fs.readFileSync(rawT, 'utf8'); fs.unlinkSync(rawT); fs.unlinkSync(pdfT); fs.unlinkSync(ft);
+    const gt = {}; t.replace(/<g id="(glyph-[\d-]+)">\s*<path d="([^"]*)"\/>\s*<\/g>/g, (m0, id, d) => (gt[id] = d, m0));
+    t = t.replace(/<use xlink:href="#(glyph-[\d-]+)" x="([^"]+)" y="([^"]+)"\/>/g, (m0, id, x, y) => gt[id] !== undefined ? `<path transform="translate(${x},${y})" d="${gt[id]}"/>` : '').replace(/<g id="glyph-[\d-]+">[\s\S]*?<\/g>/g, '');
+    if (/<image/.test(t)) throw new Error('tabela com <image>');
+    const tvb = t.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number), tk = sfW / tvb[2], u2pt = WF / W;
+    const svgT = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${(sfW * u2pt).toFixed(3)}" height="${(sfH * u2pt).toFixed(3)}" viewBox="0 0 ${sfW} ${sfH}"><g id="supplement_facts" transform="scale(${tk.toFixed(6)})">${strip(t)}</g></svg>`;
+    fs.writeFileSync(path.join(OUT, `tabela_${P.slug}.svg`), svgT); await pt.close();
+    console.log('tabela:', (sfW * u2pt * 25.4 / 72).toFixed(1), 'x', (sfH * u2pt * 25.4 / 72).toFixed(1), 'mm'); }
   const pdf = path.join(OUT, '_kp.pdf'); await pc.pdf({ path: pdf, width: W + 'px', height: H + 'px', printBackground: true, pageRanges: '1' });
   // PDF -> SVG com glifos em contorno
   const raw = pdf.replace(/\.pdf$/, '.raw.svg'); execFileSync('pdftocairo', ['-svg', pdf, raw]);

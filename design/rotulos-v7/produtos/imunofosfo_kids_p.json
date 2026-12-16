@@ -54,7 +54,7 @@
   "blocos_esq": [
     {
       "titulo": "Other ingredients",
-      "texto": "<span style=\"color:#D0021B;font-weight:800\">[A CONFIRMAR — ingredientes da fórmula líquida]</span>"
+      "texto": "Purified water, glycerin, tangerine flavor, potassium sorbate (preservative)."
     }
   ],
   "blocos_dir": [
@@ -100,7 +100,7 @@
   "pilula_y": 1200,
   "codebox_y": 1320,
   "marca_top": 420,
-  "gap": 34,
+  "gap": 20,
   "marca_largura": 1500,
   "facts_pad": 8
 }

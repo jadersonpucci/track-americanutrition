@@ -189,3 +189,6 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
   P 288,1 + Mg 55 + Zn 7,7) × 500/650 → Ca 230,2 mg 18 %, P 221,6 mg 18 %, Mg (as oxide) 42,3 mg 10 %, Zn 6 mg 55 % (bate com os
   6 mg informados), + niacina 12 mg 75 % e B12 3,6 mcg 150 %. Cabeçalho "Proprietary blend: 500 mg per mL". Faixa: "Bioidentical
   formula · 500 mg per mL". Ficha do portal atualizada sem citar fosfoetanolamina.
+- 16/12: Other ingredients (Jaderson): "Purified water, glycerin, tangerine flavor, potassium sorbate (preservative)." — sai o
+  "[A CONFIRMAR]"; ficha do portal com os mesmos ingredientes. `kids_pequeno.js` também exporta `tabela_<slug>.svg`: só a caixa
+  do Supplement Facts, vetor, no mesmo tamanho real do rótulo (34,0 × 24,1 mm).
