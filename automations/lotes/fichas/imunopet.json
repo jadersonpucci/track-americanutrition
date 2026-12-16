@@ -1,0 +1,81 @@
+{
+  "slug": "imunopet",
+  "nome": "ImunoPet",
+  "subtitulo": "Fórmula bioidêntica em gotas para cães e gatos · 30 mL",
+  "descricao": "Suplemento para pets em gotas, nano micronizado. Blend exclusivo de 500 mg por mL, com niacina, vitamina B12, cálcio, fósforo, magnésio e zinco. Fabricado nos Estados Unidos em fábrica com certificação GMP. Cada lote tem laudo de pureza.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/mockup-imunopet.jpg?v=1774835522",
+  "loja": "https://www.americanutrition.com/products/imunopet",
+  "cor": "#006050",
+  "tabela": {
+    "porcao": "Porção: 1 mL (20 gotas) · Porções por embalagem: 30 · Blend exclusivo: 500 mg por mL",
+    "colunas": [
+      "Quantidade por mL",
+      ""
+    ],
+    "linhas": [
+      [
+        "Niacina (vitamina B3)",
+        "12 mg",
+        ""
+      ],
+      [
+        "Vitamina B12",
+        "3,6 mcg",
+        ""
+      ],
+      [
+        "Cálcio",
+        "230,2 mg",
+        ""
+      ],
+      [
+        "Fósforo",
+        "221,6 mg",
+        ""
+      ],
+      [
+        "Magnésio (óxido de magnésio)",
+        "42,3 mg",
+        ""
+      ],
+      [
+        "Zinco (sulfato de zinco)",
+        "6 mg",
+        ""
+      ]
+    ],
+    "notas": []
+  },
+  "destaques": [
+    [
+      "Fórmula bioidêntica",
+      "Blend exclusivo de 500 mg por mL."
+    ],
+    [
+      "Para cães e gatos",
+      "Em gotas, fácil de dar."
+    ],
+    [
+      "Nano micronizado",
+      "Matéria-prima de alta pureza."
+    ],
+    [
+      "Dose por peso",
+      "1 gota por kg por dia, até 15 kg."
+    ],
+    [
+      "Fabricado nos EUA",
+      "Em fábrica com certificação GMP."
+    ],
+    [
+      "Laudo de pureza",
+      "Em cada lote."
+    ]
+  ],
+  "ingredientes": "Blend exclusivo (cálcio, fósforo, magnésio e zinco), niacina e vitamina B12. Outros ingredientes: água purificada, glicerina e sorbato de potássio (conservante).",
+  "alergenicos": "USO EXCLUSIVO EM ANIMAIS.",
+  "uso": "1 gota por kg de peso por dia, para pets de até 15 kg. Não exceda 15 gotas por dia.",
+  "advertencias": "Converse com o veterinário antes de usar, principalmente se o seu pet tem alguma condição de saúde ou usa medicamentos. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença."
+}

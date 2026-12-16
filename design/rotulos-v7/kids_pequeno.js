@@ -57,7 +57,7 @@ const checkOk = c => { const d = c.split('').map(Number); let s = 0; for (let i 
   const F = Object.assign({ corpo: 60, tit: 50, facts: 64, factsTit: 160, srv: 62, nota: 46 }, P.fontes || {});
   const sun = `<svg viewBox="0 0 48 48" style="width:120px;height:120px;flex:none;fill:none;stroke:#FFFFFF;stroke-width:2.4;stroke-linecap:round"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg>`;
   const f = P.facts;
-  const rows = f.linhas.map(r => `<div class="g row"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('');
+  const rows = f.linhas.map(r => `<div class="g row"><span>${r[0]}</span><span>${r[1]}</span>${P.sem_dv ? '' : `<span>${r[2]}</span>`}</div>`).join('');
   const blk = (t, x) => `<div class="blk"><h4>${t}</h4><p>${x}</p></div>`;
   // código: caixa branca com barras + QR do lote + EXP/LOTE (texto vivo depois)
   const CY = P.codigo_y || 1225;
@@ -80,7 +80,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:'InterT'
 .sf h3{font-weight:900;font-size:${F.factsTit}px;letter-spacing:-3px;line-height:1;color:${C.NAVY}}
 .sf .srv{font-size:${F.srv}px;font-weight:700;margin-top:12px;line-height:1.25;color:${C.NAVY}}
 .sf .bar{height:20px;background:${C.NAVY};margin-top:16px}
-.sf .g{display:grid;grid-template-columns:1fr ${P.col_qtd || 300}px ${P.col_dv || 210}px;align-items:center}
+.sf .g{display:grid;grid-template-columns:1fr ${P.col_qtd || 300}px${P.sem_dv ? '' : ` ${P.col_dv || 210}px`};align-items:center}
 .sf .hdr{padding:12px 0;border-bottom:4px solid ${C.NAVY}}
 .sf .hdr span{font-size:${F.nota}px;font-weight:800;text-align:right;line-height:1.1;color:${C.NAVY}}
 .sf .hdr .pb{text-align:left;font-weight:600;font-size:${F.blend || 50}px}
@@ -100,8 +100,8 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:'InterT'
 
 <!-- coluna esquerda -->
 <div class="a col" style="left:${L0}px;top:${topoH + 40}px;width:${LW}px">
-  <div class="sf"><h3>Supplement Facts</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
-    <div class="g hdr"><span class="pb">${f.cabecalho_esq || ''}</span><span>Amount<br>Per Serving</span><span>% Daily<br>Value</span></div>${rows}<div class="end"></div>
+  <div class="sf"><h3>${P.facts_titulo || 'Supplement Facts'}</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
+    <div class="g hdr"><span class="pb">${f.cabecalho_esq || ''}</span><span>${P.facts_col_titulo || 'Amount<br>Per Serving'}</span>${P.sem_dv ? '' : '<span>% Daily<br>Value</span>'}</div>${rows}<div class="end"></div>
     ${(f.notas || []).map(n => `<div class="nota">${n}</div>`).join('')}</div>
   ${(P.blocos_esq || []).map(b => blk(b.titulo, b.texto)).join('')}
 </div>
@@ -109,7 +109,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:'InterT'
 ${svgAsset('assets/selo_usa.svg', `position:absolute;left:${(nomeCx - 760).toFixed(0)}px;top:${topoH + 40}px;width:250px;height:auto`, s => s.replace(/rgb\(14\.851379%, 27\.49939%, 56\.608582%\)|rgb\(19\.172668%, 34\.127808%, 68\.659973%\)/g, C.NAVY))}
 ${svgAsset('assets/logo_america.svg', `position:absolute;left:${(nomeCx - 460).toFixed(0)}px;top:${topoH + 50}px;width:1000px;height:auto`, s => s.replace(/rgb\(14\.851379%, 27\.49939%, 56\.608582%\)/g, C.NAVY))}
 <div class="a" style="left:${nomeCx - 800}px;top:${topoH + 330}px;width:1600px;display:flex;align-items:center;gap:36px;justify-content:center">
-  <div style="flex:1;height:4px;background:#8C97AD"></div><div style="font-size:58px;font-weight:600;letter-spacing:22px;color:${C.TEXT}">DIETARY SUPPLEMENT</div><div style="flex:1;height:4px;background:#8C97AD"></div></div>
+  <div style="flex:1;height:4px;background:#8C97AD"></div><div style="font-size:58px;font-weight:600;letter-spacing:22px;color:${C.TEXT}">${P.categoria || 'DIETARY SUPPLEMENT'}</div><div style="flex:1;height:4px;background:#8C97AD"></div></div>
 <!-- pílula -->
 <div class="a" style="left:${nomeCx - 620}px;top:${P.pilula_y || 1240}px;width:1240px;height:130px;border-radius:65px;background:${C.NAVY};display:flex;align-items:center;overflow:hidden">
   <div style="height:100%;padding:0 70px 0 64px;display:flex;align-items:center;background:#FFFFFF;border-radius:65px 0 0 65px;clip-path:polygon(0 0,100% 0,86% 100%,0 100%);box-shadow:inset 0 0 0 6px ${C.NAVY}">

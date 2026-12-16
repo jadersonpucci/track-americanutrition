@@ -217,3 +217,10 @@ Removidos: logo FDA, "Seal the cells membrane integrity", "Liquid food", "Vitami
 - 16/12: "Niacin (vitamin B3)" no Kids e no Liquid (rótulo, tabela avulsa e portal). **Liquid = Kids + 40 % de cada ingrediente**
   (Jaderson): blend 700 mg/mL; niacina 16,8 mg 105 %, B12 5 mcg 208 %, Ca 322,3 mg 25 %, P 310,2 mg 25 %, Mg 59,2 mg 14 %,
   Zn 8,4 mg 76 %; faixa "700 mg per mL". Nome IMUNO/FOSFO = Condor Medium (texto vivo `Condor-Medium, Condor`, peso 500).
+
+## ImunoPet (16/12/2026) — `produtos/imunopet_p.json` — 11,5 × 4,5 cm (mesma proporção do Kids/Liquid)
+Verde #006050 (faixas V7 recoloridas em verde via `mapa_faixa`), cão + gato vetorizados do .ai (assets/pet_caes_gato.svg) como
+marca-d'água, pílula "💧 LIQUID | NANO MICRONIZED", "PET SUPPLEMENT" no lugar de DIETARY SUPPLEMENT (`categoria`), tabela
+"Pet Supplement Facts" SEM coluna de %VD (`sem_dv`; os valores diários são humanos, não valem para animais), "Amount per mL".
+Fórmula ASSUMIDA = Kids (500 mg/mL; o .ai antigo tinha a mesma composição do Kids antigo) e other ingredients = Liquid — confirmar.
+Uso: 1 gota/kg/dia para pets até 15 kg, máx. 15 gotas/dia. "For animal use only." UPC 00199874444666. Lote 6224IPUS (slug imunopet).

@@ -1,0 +1,136 @@
+{
+  "slug": "imunopet_p",
+  "nome_linhas": [
+    "IMUNO",
+    "PET"
+  ],
+  "nome_cores": [
+    [
+      "#006050"
+    ],
+    [
+      "#006050"
+    ]
+  ],
+  "tarja": "IMUNO PET",
+  "facts": {
+    "porcao": "Serving Size: 1 mL (20 drops)",
+    "porcoes": "Servings per Container: 30",
+    "linhas": [
+      [
+        "Niacin (vitamin B3)",
+        "12 mg",
+        ""
+      ],
+      [
+        "Vitamin B12",
+        "3.6 mcg",
+        ""
+      ],
+      [
+        "Calcium",
+        "230.2 mg",
+        ""
+      ],
+      [
+        "Phosphorus",
+        "221.6 mg",
+        ""
+      ],
+      [
+        "Magnesium (as oxide)",
+        "42.3 mg",
+        ""
+      ],
+      [
+        "Zinc (as zinc sulfate)",
+        "6 mg",
+        ""
+      ]
+    ],
+    "notas": [],
+    "cabecalho_esq": "Proprietary blend: 500 mg per mL"
+  },
+  "blocos_esq": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "Purified water, glycerin, potassium sorbate (preservative)."
+    }
+  ],
+  "blocos_dir": [
+    {
+      "titulo": "Suggested use",
+      "texto": "Give 1 drop per kg of body weight per day, for pets up to 15&nbsp;kg. Do not exceed 15 drops per day."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "For animal use only. Consult your veterinarian before use, especially if your pet has a medical condition or takes medication. Keep out of reach of children."
+    },
+    {
+      "titulo": "Distributed by",
+      "texto": "<b>America Nutrition L.S. LLC</b> · 169 Madison Avenue, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "faixa_centro": "FOR DOGS AND CATS · 500 mg PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
+  "codigo_barras": "00199874444666",
+  "validade": "12/2028",
+  "lote": "6224IPUS",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=6224IPUS",
+  "faixa_centro_x": 2090,
+  "barras_h": 135,
+  "gap_dir": 20,
+  "faixa_centro_dy": 78,
+  "armaz_dy": 78,
+  "armaz_x": 3160,
+  "armaz_w": 1190,
+  "fontes": {
+    "factsTit": 120,
+    "facts": 60,
+    "srv": 56,
+    "corpo": 54,
+    "tit": 48,
+    "nota": 46
+  },
+  "nome_tamanho": 370,
+  "nome_y": [
+    862,
+    1162
+  ],
+  "pilula_y": 1200,
+  "codebox_y": 1320,
+  "marca_top": 420,
+  "gap": 20,
+  "marca_largura": 880,
+  "facts_pad": 8,
+  "tabela_com_ingredientes": true,
+  "mapa_faixa": {
+    "#081634": "#003A30",
+    "#0C2152": "#004A3E",
+    "#1A4699": "#00715E",
+    "#2A5BD7": "#2A8A76",
+    "#4A7FE6": "#5FAE9A",
+    "#9DB8F0": "#A9D3C6"
+  },
+  "cores": {
+    "NAVY": "#006050",
+    "TEXT": "#1E3A34",
+    "BB": "#006050",
+    "LINE": "#C3DBD3",
+    "MARCA": "#E2EFEB"
+  },
+  "marca_svg": "assets/pet_caes_gato.svg",
+  "marca_base": 1470,
+  "pilula_esq_html": "<svg viewBox=\"0 0 24 30\" style=\"width:58px;height:72px;margin-right:18px;flex:none\"><path d=\"M12 2C12 2 3 13.5 3 19.5a9 9 0 0 0 18 0C21 13.5 12 2 12 2z\" fill=\"#006050\"/><path d=\"M8 20a4.5 4.5 0 0 0 4 4.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span style=\"font-weight:900;font-size:66px;letter-spacing:6px;line-height:1;color:#006050\">LIQUID</span>",
+  "pilula_dir": "NANO MICRONIZED",
+  "codigo_caixa": true,
+  "codigo_y": 1210,
+  "barras_largura": 780,
+  "qr_lado": 250,
+  "caixa_h": 328,
+  "facts_titulo": "Pet Supplement Facts",
+  "sem_dv": true,
+  "facts_col_titulo": "Amount<br>per mL",
+  "col_qtd": 330,
+  "categoria": "PET SUPPLEMENT"
+}
