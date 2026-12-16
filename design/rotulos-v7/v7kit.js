@@ -286,7 +286,7 @@ function textosVivos() {
   const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.goto('file://' + path.join(dir, 'v7.svg'));
   await pg.evaluate(RC_SRC);
-  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA, COR_LOGO, COR_E }) => {
+  const res = await pg.evaluate(({ BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS, QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO, CHAMA_MARCA, COR_LOGO, COR_E, APAGA }) => {
     const NS = 'http://www.w3.org/2000/svg'; const root = document.querySelector('svg');
     const Z = { left: [60, 80, 1215, 1535], why: [3060, 75, 4130, 532], disc: [3060, 840, 4130, 1000], code: [3285, 1235, 4056, 1566],
       name: [1715, 585, 2605, 1022], pill: [1870, 1090, 2425, 1186], cards: [1720, 1290, 2588, 1432],
@@ -323,6 +323,7 @@ function textosVivos() {
       if (bb.w > 4000 && bb.h > 1800) { lastBg = el; continue; }
       let k = (bb.y >= 1528 && !inside(bb, Z.qrcard) && (ICONE || !inside(bb, Z.chama)) && !(MANTER_NANO && inside(bb, Z.nano))) || (bb.y < 4 && bb.w > 1500 && bb.h < 260);
       for (const z of ['left', 'why', 'disc', 'code', 'pill', 'cards']) if (inside(bb, Z[z])) k = true;
+      for (const z of APAGA) if (inside(bb, z)) k = true;   // apagar_zonas: [[x0,y0,x1,y1]] da V7 (ex.: trocar um ícone da fileira)
       if (inside(bb, Z.name) && lum(cs.fill) < .6) k = true;
       if (k) { kill.push(el); continue; }
       // cor_logo: AMERICA NUTRITION na cor do nome do produto; as barras vermelhas do E ficam vermelhas
@@ -386,7 +387,7 @@ function textosVivos() {
       g.querySelectorAll('path, polygon, polyline, line, circle, ellipse, rect, use').forEach(el => { const own = el.getAttribute(a); el.setAttribute(a, String(+((own == null ? 1 : +own) * +v).toFixed(4))); });
       g.removeAttribute(a); } });
     return { apagados: kill.length, recoloridos: rec, usos, imagensRemovidas: imgs, imagensRestantes: root.querySelectorAll('image').length };
-  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA, COR_LOGO: P.cor_logo || '', COR_E: P.cor_e_logo || '' });
+  }, { BANDS, CONTEUDO, BADGE, CHAMA_B, TEXTOS: textosVivos(), QRMEIO, ICONE, MARCA, FUNDO, MANTER_NANO: !!P.manter_nano, CHAMA_MARCA, COR_LOGO: P.cor_logo || '', COR_E: P.cor_e_logo || '', APAGA: P.apagar_zonas || [] });
   console.log('base:', res);
   const svgFinal = '<?xml version="1.0" encoding="UTF-8"?>\n' + await pg.evaluate(() => new XMLSerializer().serializeToString(document.documentElement));
   const fFinal = path.join(OUT, `rotulo_${P.slug}_v7.svg`); fs.writeFileSync(fFinal, svgFinal);

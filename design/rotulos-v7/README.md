@@ -239,3 +239,6 @@ formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolami
   no lugar da pílula verde; pílula volta a "NANO MICRONIZED" como no 90.
 - 16/12 (Jaderson: selo "grosseiro"): selo refeito em traço fino — círculo branco com aro verde duplo fino, folha em linha,
   "VEGAN / CAPSULES" e texto curvo "PLANT-BASED · GELATIN-FREE · HPMC CAPSULE ·", menor (260 pt) e sem inclinação.
+- 16/12 (Jaderson): selo saiu; centro volta à 1ª versão (pílula verde "🌿 VEGAN | NANO MICRONIZED"); na fileira de ícones,
+  "MADE IN USA" (repetido no selo do logo e no Why) virou "VEGAN CAPSULES" com folha em traço fino verde — nova opção do kit
+  `apagar_zonas` [[x0,y0,x1,y1]] apaga elementos da V7 numa área (aqui o 1º ícone + legenda) e o html_extra desenha o novo.
