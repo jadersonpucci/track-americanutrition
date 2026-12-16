@@ -1,7 +1,7 @@
 # Rótulos oficiais (finalizados pelo Jaderson no Illustrator)
 
 Referência do que vai para impressão. Recebidos em 16/12/2026 (14 produtos). As prévias `.png` foram renderizadas daqui
-(fontes substitutas: Condor → Barlow Condensed, Myriad → Source Sans 3; no arquivo as fontes são as originais).
+(com a Condor Medium original enviada pelo Jaderson em 16/12; Myriad → Source Sans 3 e Arial → Liberation como substitutas).
 Todos têm **EXP 12/2028**, QR do lote → `americanutrition.com/pages/batch?l=<lote>` (decodificado e conferido),
 QR central → `qrco.de/befV62`, e o lote está cadastrado em `lotes` com ficha em `produtos_portal`.
 
