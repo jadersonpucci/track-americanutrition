@@ -28,19 +28,28 @@
         "150 %"
       ],
       [
+        "Calcium",
+        "230.2 mg",
+        "18 %"
+      ],
+      [
+        "Phosphorus",
+        "221.6 mg",
+        "18 %"
+      ],
+      [
+        "Magnesium (as oxide)",
+        "42.3 mg",
+        "10 %"
+      ],
+      [
         "Zinc (as zinc sulfate)",
         "6 mg",
         "55 %"
-      ],
-      [
-        "Phosphoethanolamine",
-        "500 mg",
-        "†"
       ]
     ],
-    "notas": [
-      "† Daily Value not established."
-    ]
+    "notas": [],
+    "cabecalho_esq": "Proprietary blend: 500 mg per mL"
   },
   "blocos_esq": [
     {
@@ -63,7 +72,7 @@
     }
   ],
   "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
-  "faixa_centro": "500 mg PHOSPHOETHANOLAMINE PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
+  "faixa_centro": "BIOIDENTICAL FORMULA · 500 mg PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
   "codigo_barras": "00199874024929",
   "validade": "12/2028",
   "lote": "10235KUS",
@@ -76,9 +85,9 @@
   "armaz_x": 3160,
   "armaz_w": 1190,
   "fontes": {
-    "factsTit": 128,
-    "facts": 64,
-    "srv": 60,
+    "factsTit": 120,
+    "facts": 60,
+    "srv": 56,
     "corpo": 54,
     "tit": 48,
     "nota": 46
@@ -92,5 +101,6 @@
   "codebox_y": 1320,
   "marca_top": 420,
   "gap": 34,
-  "marca_largura": 1500
+  "marca_largura": 1500,
+  "facts_pad": 8
 }

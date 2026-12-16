@@ -82,6 +82,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:'InterT'
 .sf .g{display:grid;grid-template-columns:1fr ${P.col_qtd || 300}px ${P.col_dv || 210}px;align-items:center}
 .sf .hdr{padding:12px 0;border-bottom:4px solid ${C.NAVY}}
 .sf .hdr span{font-size:${F.nota}px;font-weight:800;text-align:right;line-height:1.1;color:${C.NAVY}}
+.sf .hdr .pb{text-align:left;font-weight:600;font-size:${F.blend || 50}px}
 .sf .row{padding:${P.facts_pad ?? 12}px 0;border-bottom:3px solid ${C.LINE};font-size:${F.facts}px;white-space:nowrap;color:${C.NAVY}}
 .sf .row span:nth-child(n+2){text-align:right}
 .sf .end{height:14px;background:${C.NAVY};margin-top:-3px}
@@ -99,7 +100,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:'InterT'
 <!-- coluna esquerda -->
 <div class="a col" style="left:${L0}px;top:${topoH + 40}px;width:${LW}px">
   <div class="sf"><h3>Supplement Facts</h3><div class="srv">${f.porcao}<br>${f.porcoes}</div><div class="bar"></div>
-    <div class="g hdr"><span></span><span>Amount<br>Per Serving</span><span>% Daily<br>Value</span></div>${rows}<div class="end"></div>
+    <div class="g hdr"><span class="pb">${f.cabecalho_esq || ''}</span><span>Amount<br>Per Serving</span><span>% Daily<br>Value</span></div>${rows}<div class="end"></div>
     ${(f.notas || []).map(n => `<div class="nota">${n}</div>`).join('')}</div>
   ${(P.blocos_esq || []).map(b => blk(b.titulo, b.texto)).join('')}
 </div>

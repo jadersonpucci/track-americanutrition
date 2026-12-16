@@ -184,3 +184,8 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
   1ª versão com 3 ajustes — (1) QR e código de barras sem caixa branca, alinhados na coluna direita abaixo do distribuidor, e
   EXP/LOTE em branco dentro da faixa (texto vivo); (2) crianças como vetor ANTES da faixa, descidas para o morro "sair" da faixa
   (sem branco entre eles e a faixa); (3) nome IMUNO FOSFO em azul-marinho do V7 (#1F4392), o colorido fica só no KIDS da pílula.
+- 16/12 (Jaderson: "fosfoetanolamina tem que colocar na tabela o mesmo do ImunoFosfo, sem citar fosfoetanolamina — cálcio,
+  fósforo, zinco e magnésio"): tabela do Kids = blend de 500 mg/mL na mesma proporção do ImunoFosfo (650 mg = Ca 299,2 +
+  P 288,1 + Mg 55 + Zn 7,7) × 500/650 → Ca 230,2 mg 18 %, P 221,6 mg 18 %, Mg (as oxide) 42,3 mg 10 %, Zn 6 mg 55 % (bate com os
+  6 mg informados), + niacina 12 mg 75 % e B12 3,6 mcg 150 %. Cabeçalho "Proprietary blend: 500 mg per mL". Faixa: "Bioidentical
+  formula · 500 mg per mL". Ficha do portal atualizada sem citar fosfoetanolamina.
