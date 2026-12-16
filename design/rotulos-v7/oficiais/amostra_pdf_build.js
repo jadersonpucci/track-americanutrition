@@ -36,7 +36,7 @@ ${L.map((l,i)=>`<tr><td>${i+2}</td><td>${l[0]}</td><td>${l[2]}</td><td>${l[3]}</
 <div class="n">1</div></div>`;
 L.forEach((l,i)=>{h+=`<div class="pg"><div class="top"><h2>${l[0]}</h2><span>Rótulo oficial · ${i+1} de ${L.length}</span></div>
 <div class="lab"><img src="${img(l[1])}"></div>
-<div class="meta"><div><b>Formato</b>${l[2]}</div><div><b>Lote</b>${l[3]}</div><div><b>UPC</b>${l[4]}</div><div><b>Validade</b>12/2028</div><div><b>Arquivo</b>${l[1]}_oficial${l[1]==='imunofosfo_90caps'?'.pdf':l[1].includes('kids')?'.ai':'.svg'}</div></div>
+<div class="meta"><div><b>Formato</b>${l[2]}</div><div><b>Lote</b>${l[3]}</div><div><b>UPC</b>${l[4]}</div><div><b>Validade</b>12/2028</div><div><b>Arquivo</b>${l[1]}_oficial${l[1]==='imunofosfo_90caps'?'.pdf':'.svg'}</div></div>
 <div class="n">${i+2}</div></div>`});
 h+='</body></html>';fs.writeFileSync(W+'/rotulos.html',h);
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+W+'/rotulos.html',{waitUntil:'load'});

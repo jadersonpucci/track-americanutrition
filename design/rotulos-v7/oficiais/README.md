@@ -11,7 +11,7 @@ QR central → `qrco.de/befV62`, e o lote está cadastrado em `lotes` com ficha 
 | ImunoFosfo 60 cápsulas | `imunofosfo_60caps_oficial.svg` | V7 150×70 | 10328US | UPC 199284665736 | imunofosfo60 |
 | ImunoFosfo Phase One 42 cáps (7 dias) | `imunofosfo_phase1_oficial.svg` | V7 150×70 | 10254US | UPC 199284665736 | imunofosfo_phase1 |
 | ImunoFosfo Vegan 90 cápsulas | `imunofosfo_vegan_oficial.svg` | V7 150×70 | 10223IMVUS | UPC 199284295551 | imunofosfo_vegan |
-| ImunoFosfo Kids 30 mL | `imunofosfo_kids_2026_oficial.ai` | 11,5×4,5 cm | 10235KUS | UPC 199874024929 | imunofosfo_kids |
+| ImunoFosfo Kids 30 mL | `imunofosfo_kids_2026_oficial.svg` | 11,5×4,5 cm | 10235KUS | UPC 199874024929 | imunofosfo_kids |
 | ImunoFosfo Liquid 30 mL | `imunofosfo_liquid_oficial.svg` | 11,5×4,5 cm | 10573IFLUS | UPC 199874735573 | imunofosfo_liquid |
 | ImunoPet 30 mL | `imunopet_oficial.svg` | 11,5×4,5 cm | 6224IPUS | UPC 199874444666 | imunopet |
 | D3 Vitamin with K2 and A | `d3k2a_oficial.svg` | V7 150×70 | 2453DUS | UPC 199284991248 | d3k2a |
@@ -32,4 +32,6 @@ caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcion
 - ~~Propolis Extract e Omega 3 com o mesmo EAN brasileiro 7898670102512~~ — resolvido em 16/12: códigos GS1 US trocados direto
   nos SVGs oficiais com `../troca_barras.js` (Omega 3 199877010257, Propolis Extract 199284325487). Os números passados
   (…251 e …485) não fechavam o dígito verificador; usado o dígito calculado, com OK do Jaderson — **conferir na GS1**.
-- Kids: corrigido pelo Jaderson em 16/12 (14h04) — "Niacin(Vitamin B3)" e "NET WEIGHT 1 FL OZ (30 ML)". QR do lote e UPC conferidos.
+- Kids: versão final em SVG enviada pelo Jaderson em 16/12 (substitui o .ai): "NET 1 FL OZ (30 ML)". QR do lote
+  (10235KUS), UPC 199874024929, EXP e lote conferidos; o resto é idêntico ao .ai. Detalhes que ficaram como estão:
+  "60 DAYs." com o "s" minúsculo e "Niacin(Vitamin B3)" sem espaço (no Liquid é "Niacin (vitamin B3)").
