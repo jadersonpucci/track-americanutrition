@@ -203,3 +203,12 @@ more info" no cartão azul à esquerda, faixa azul #6083BB embaixo) + peças ger
 faixa superior V7 azul bebê, coluna direita Suggested use / Warning / Distributed by, código de barras + QR do lote sem caixa.
 Conferido no arquivo: QR do lote → batch?l=10235KUS; QR esquerdo → qrco.de/befV62; UPC lê 199874024929.
 Pontos levantados (16/12): sem EXP/LOTE impresso no arquivo; "NET WEIGHT 1 OZ (30 ML)" em líquido deveria ser "NET 1 FL OZ (30 mL)".
+
+## ImunoFosfo Liquid (16/12/2026) — `produtos/imunofosfo_liquid_p.json` — 11,5 × 4,5 cm (mesma proporção do Kids)
+Gerado com `kids_pequeno.js` (novas opções: `marca_svg`/`marca_largura`/`marca_cx`, `pilula_esq_html`, `mapa_faixa` identidade =
+faixas no azul-marinho original da V7). Chama da V7 como marca-d'água atrás do nome; pílula "💧 LIQUID | NANO MICRONIZED".
+Tabela igual à do Kids (mesma fórmula 500 mg/mL: Ca 230,2 · P 221,6 · Mg 42,3 · Zn 6 mg · niacina 12 mg · B12 3,6 mcg) — o .ai
+antigo dizia zinco 14 mg 200 % e B12 "3,6 mg". Uso: adultos, 20 gotas (1 mL) 3× ao dia depois das refeições (base Serena/Samuel).
+Other ingredients ASSUMIDO = Kids sem o aroma (água purificada, glicerina, sorbato de potássio) — confirmar com o Jaderson.
+Removidos: logo FDA, "Seal the cells membrane integrity", "Liquid food", "Vitamin source", calorias/gordura/sódio zerados,
+"Net weight" (líquido = NET 1 FL OZ (30 mL)). UPC 00199874735573. Lote 10573IFLUS (portal: slug imunofosfo_liquid).

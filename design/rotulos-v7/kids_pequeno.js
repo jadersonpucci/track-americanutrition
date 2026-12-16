@@ -112,7 +112,7 @@ ${svgAsset('assets/logo_america.svg', `position:absolute;left:${(nomeCx - 460).t
 <!-- pílula -->
 <div class="a" style="left:${nomeCx - 620}px;top:${P.pilula_y || 1240}px;width:1240px;height:130px;border-radius:65px;background:${C.NAVY};display:flex;align-items:center;overflow:hidden">
   <div style="height:100%;padding:0 70px 0 64px;display:flex;align-items:center;background:#FFFFFF;border-radius:65px 0 0 65px;clip-path:polygon(0 0,100% 0,86% 100%,0 100%);box-shadow:inset 0 0 0 6px ${C.NAVY}">
-    <span style="font-weight:900;font-size:76px;letter-spacing:6px;line-height:1">${[...'KIDS'].map((l, i) => `<span style="color:${['#E31F52', '#35A9DE', '#FDC90A', '#2EAA62'][i]}">${l}</span>`).join('')}</span></div>
+    ${P.pilula_esq_html || `<span style="font-weight:900;font-size:76px;letter-spacing:6px;line-height:1">${[...'KIDS'].map((l, i) => `<span style="color:${['#E31F52', '#35A9DE', '#FDC90A', '#2EAA62'][i]}">${l}</span>`).join('')}</span>`}</div>
   <div style="flex:1;text-align:center;font-weight:800;font-size:52px;letter-spacing:5px;color:#FFFFFF;padding-right:20px">${esc(P.pilula_dir || 'TANGERINE FLAVOR · DROPS')}</div></div>
 <div class="a" style="left:${nomeCx - 800}px;top:${(P.pilula_y || 1240) + 160}px;width:1600px;text-align:center;font-size:66px;font-weight:800;letter-spacing:3px;color:${C.NAVY}">${esc(P.conteudo_liquido || 'NET 1 FL OZ (30 mL)')}</div>
 
@@ -174,9 +174,9 @@ ${qr(qrLote, qx, qy, QW)}
     `<text id="nome_linha_2" x="${nomeCx}" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN}">${linha(1)}</text>` +
     `<text id="exp" x="${RX + 30}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">EXP: ${esc(P.validade)}</text>` +
     `<text id="lote" x="${RX + 30 + (P.lote_dx || 560)}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">LOT#: ${esc(P.lote)}</text></g>`;
-  const cri = fs.readFileSync(path.join(dir, 'assets/kids_criancas.svg'), 'utf8'), cvb = cri.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
-  const cw = P.marca_largura || 1500, ck = cw / cvb[2], ch = cvb[3] * ck, cyTop = (P.marca_base || baixoY + 70) - ch;
-  const CRIANCAS = `<g id="criancas_fundo" transform="translate(${(nomeCx - cw / 2).toFixed(1)} ${cyTop.toFixed(1)}) scale(${ck.toFixed(4)})">${strip(cri).replace(/fill="#000000"/g, `fill="${C.MARCA}"`)}</g>`;
+  const cri = fs.readFileSync(path.join(dir, P.marca_svg || 'assets/kids_criancas.svg'), 'utf8'), cvb = cri.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const cw = P.marca_largura || 1500, ck = cw / cvb[2], cx0 = P.marca_cx || W / 2, ch = cvb[3] * ck, cyTop = (P.marca_base || baixoY + 70) - ch;
+  const CRIANCAS = `<g id="criancas_fundo" transform="translate(${(cx0 - cw / 2).toFixed(1)} ${cyTop.toFixed(1)}) scale(${ck.toFixed(4)})">${strip(cri).replace(/fill="#000000"|fill="currentColor"/g, `fill="${C.MARCA}"`)}</g>`;
   const final = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WF}" height="${HF}" viewBox="0 0 ${W} ${H}">` +
     `<rect id="fundo_branco" x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>${REDE}` +
     `<g id="faixa_topo" transform="scale(${(W / 2000).toFixed(5)} ${(topoH / 84).toFixed(5)})">${fTopo}</g>` +

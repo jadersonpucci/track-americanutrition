@@ -1,0 +1,123 @@
+{
+  "slug": "imunofosfo_liquid_p",
+  "nome_linhas": [
+    "IMUNO",
+    "FOSFO"
+  ],
+  "nome_cores": [
+    [
+      "#1F4392"
+    ],
+    [
+      "#1F4392"
+    ]
+  ],
+  "tarja": "IMUNOFOSFO LIQUID",
+  "facts": {
+    "porcao": "Serving Size: 1 mL (20 drops)",
+    "porcoes": "Servings per Container: 30",
+    "linhas": [
+      [
+        "Niacin",
+        "12 mg",
+        "75 %"
+      ],
+      [
+        "Vitamin B12",
+        "3.6 mcg",
+        "150 %"
+      ],
+      [
+        "Calcium",
+        "230.2 mg",
+        "18 %"
+      ],
+      [
+        "Phosphorus",
+        "221.6 mg",
+        "18 %"
+      ],
+      [
+        "Magnesium (as oxide)",
+        "42.3 mg",
+        "10 %"
+      ],
+      [
+        "Zinc (as zinc sulfate)",
+        "6 mg",
+        "55 %"
+      ]
+    ],
+    "notas": [],
+    "cabecalho_esq": "Proprietary blend: 500 mg per mL"
+  },
+  "blocos_esq": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "Purified water, glycerin, potassium sorbate (preservative)."
+    }
+  ],
+  "blocos_dir": [
+    {
+      "titulo": "Suggested use",
+      "texto": "Adults: 20 drops (1 mL) 3 times a day, after main meals. May be held under the tongue for 1 minute. Do not exceed the suggested amount."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "Consult your healthcare professional before use if you are pregnant, nursing, taking medication or have a medical condition. Keep out of reach of children."
+    },
+    {
+      "titulo": "Distributed by",
+      "texto": "<b>America Nutrition L.S. LLC</b> · 169 Madison Avenue, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "faixa_centro": "BIOIDENTICAL FORMULA · 500 mg PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
+  "codigo_barras": "00199874735573",
+  "validade": "12/2028",
+  "lote": "10573IFLUS",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=10573IFLUS",
+  "faixa_centro_x": 2090,
+  "barras_h": 230,
+  "gap_dir": 20,
+  "faixa_centro_dy": 78,
+  "armaz_dy": 78,
+  "armaz_x": 3160,
+  "armaz_w": 1190,
+  "fontes": {
+    "factsTit": 120,
+    "facts": 60,
+    "srv": 56,
+    "corpo": 54,
+    "tit": 48,
+    "nota": 46
+  },
+  "nome_tamanho": 370,
+  "nome_y": [
+    862,
+    1162
+  ],
+  "pilula_y": 1200,
+  "codebox_y": 1320,
+  "marca_top": 420,
+  "gap": 20,
+  "marca_largura": 600,
+  "facts_pad": 8,
+  "tabela_com_ingredientes": true,
+  "mapa_faixa": {
+    "#081634": "#081634",
+    "#0C2152": "#0C2152",
+    "#1A4699": "#1A4699",
+    "#2A5BD7": "#2A5BD7",
+    "#4A7FE6": "#4A7FE6",
+    "#9DB8F0": "#9DB8F0"
+  },
+  "cores": {
+    "BB": "#1F4392",
+    "MARCA": "#E3E9F5"
+  },
+  "marca_svg": "assets/flame_vec.svg",
+  "marca_base": 1545,
+  "pilula_esq_html": "<svg viewBox=\"0 0 24 30\" style=\"width:58px;height:72px;margin-right:18px;flex:none\"><path d=\"M12 2C12 2 3 13.5 3 19.5a9 9 0 0 0 18 0C21 13.5 12 2 12 2z\" fill=\"#1F4392\"/><path d=\"M8 20a4.5 4.5 0 0 0 4 4.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span style=\"font-weight:900;font-size:66px;letter-spacing:6px;line-height:1;color:#1F4392\">LIQUID</span>",
+  "pilula_dir": "NANO MICRONIZED"
+}
