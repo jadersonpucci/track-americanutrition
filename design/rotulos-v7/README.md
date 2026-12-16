@@ -242,3 +242,5 @@ formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolami
 - 16/12 (Jaderson): selo saiu; centro volta à 1ª versão (pílula verde "🌿 VEGAN | NANO MICRONIZED"); na fileira de ícones,
   "MADE IN USA" (repetido no selo do logo e no Why) virou "VEGAN CAPSULES" com folha em traço fino verde — nova opção do kit
   `apagar_zonas` [[x0,y0,x1,y1]] apaga elementos da V7 numa área (aqui o 1º ícone + legenda) e o html_extra desenha o novo.
+- 16/12 (Jaderson): o "mg" dos cards do centro passa a usar o azul do nome do produto (`cor_mg` → `cor_nome` → PAL.NOME;
+  antes era PAL.BLUE, mais claro). Vale para os próximos rótulos gerados pelo kit.

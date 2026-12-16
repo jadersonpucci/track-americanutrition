@@ -208,7 +208,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .disc{font-size:12.6px;line-height:1.5;color:${T.TEXT};border-left:3px solid ${T.RED};padding:2px 0 2px 12px}
 .card{position:absolute;top:1300px;width:244px;height:121px;border:2px solid ${T.LINE};border-radius:21px;background:#fff;text-align:center;padding-top:20px}
 .card .v{font-weight:800;font-size:53px;line-height:1;letter-spacing:-.7px;color:${T.NAVY}}
-.card .v small{font-size:26px;font-weight:600;margin-left:4px;color:${T.BLUE}}
+.card .v small{font-size:26px;font-weight:600;margin-left:4px;color:${P.cor_mg || P.cor_nome || PAL.NOME}}
 .card .k{margin-top:8px;font-size:16.5px;font-weight:700;letter-spacing:3.4px;text-transform:uppercase;color:${T.MUTE}}
 .pill{position:absolute;left:${2147 - (P.pilula_largura || 540) / 2}px;top:1098px;width:${P.pilula_largura || 540}px;height:78px;border-radius:39px;background:${T.BRAND}}
 .codebox{position:absolute;left:3294px;top:1243px;width:753px;height:317px;border:3px solid ${T.LINE};border-radius:30px;background:#fff}
