@@ -237,3 +237,5 @@ formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolami
 - 16/12: E do logo em verde (`cor_e_logo`, nova opção do kit: troca só as barras vermelhas do E) e selo redondo "100% VEGAN"
   inclinado ao lado do nome (html_extra: folha + VEGAN / CAPSULES, texto curvo "PLANT-BASED • GELATIN-FREE • 100% VEGAN •"),
   no lugar da pílula verde; pílula volta a "NANO MICRONIZED" como no 90.
+- 16/12 (Jaderson: selo "grosseiro"): selo refeito em traço fino — círculo branco com aro verde duplo fino, folha em linha,
+  "VEGAN / CAPSULES" e texto curvo "PLANT-BASED · GELATIN-FREE · HPMC CAPSULE ·", menor (260 pt) e sem inclinação.
