@@ -224,3 +224,6 @@ marca-d'água, pílula "💧 LIQUID | NANO MICRONIZED", "PET SUPPLEMENT" no luga
 "Pet Supplement Facts" SEM coluna de %VD (`sem_dv`; os valores diários são humanos, não valem para animais), "Amount per mL".
 Fórmula ASSUMIDA = Kids (500 mg/mL; o .ai antigo tinha a mesma composição do Kids antigo) e other ingredients = Liquid — confirmar.
 Uso: 1 gota/kg/dia para pets até 15 kg, máx. 15 gotas/dia. "For animal use only." UPC 00199874444666. Lote 6224IPUS (slug imunopet).
+- 16/12: patinhas na faixa de baixo do ImunoPet (`patas` [x, y, tamanho, rotação], `pata_cor` #3A8071 chapado): vetor da pata do
+  rótulo antigo (assets/pet_pata.svg, potrace do render — no .ai elas estão dentro de máscaras), em duas fileiras alternadas
+  acima da linha vermelha, no espaço livre à direita e entre o armazenamento e o texto central.

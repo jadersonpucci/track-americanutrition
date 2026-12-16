@@ -181,10 +181,16 @@ ${qr(qrLote, qx, qy, QW)}
   const cri = fs.readFileSync(path.join(dir, P.marca_svg || 'assets/kids_criancas.svg'), 'utf8'), cvb = cri.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
   const cw = P.marca_largura || 1500, ck = cw / cvb[2], cx0 = P.marca_cx || W / 2, ch = cvb[3] * ck, cyTop = (P.marca_base || baixoY + 70) - ch;
   const CRIANCAS = `<g id="criancas_fundo" transform="translate(${(cx0 - cw / 2).toFixed(1)} ${cyTop.toFixed(1)}) scale(${ck.toFixed(4)})">${strip(cri).replace(/fill="#000000"|fill="currentColor"/g, `fill="${C.MARCA}"`)}</g>`;
+  // patinhas na faixa de baixo (ImunoPet): vetor da pata do rótulo antigo, cor chapada
+  let PATAS = '';
+  if (P.patas && P.patas.length) { const ps = fs.readFileSync(path.join(dir, P.pata_svg || 'assets/pet_pata.svg'), 'utf8'), pvb = ps.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+    const inner = strip(ps).replace(/<metadata>[\s\S]*?<\/metadata>/, '').replace(/fill="#000000"/g, '');
+    PATAS = `<g id="patas" fill="${P.pata_cor || '#3A8071'}">` + P.patas.map(([x, y, t, r]) => { const k = t / pvb[2];
+      return `<g transform="translate(${x} ${y}) rotate(${r || 0}) scale(${k.toFixed(4)}) translate(${(-pvb[2] / 2).toFixed(1)} ${(-pvb[3] / 2).toFixed(1)})">${inner}</g>`; }).join('') + `</g>`; }
   const final = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WF}" height="${HF}" viewBox="0 0 ${W} ${H}">` +
     `<rect id="fundo_branco" x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>${REDE}` +
     `<g id="faixa_topo" transform="scale(${(W / 2000).toFixed(5)} ${(topoH / 84).toFixed(5)})">${fTopo}</g>` +
-    `${CRIANCAS}<g id="faixa_baixo" transform="translate(0 ${baixoY}) scale(${(W / 2000).toFixed(5)} ${(baixoH / 180).toFixed(5)})">${fBaixo}</g>` +
+    `${CRIANCAS}<g id="faixa_baixo" transform="translate(0 ${baixoY}) scale(${(W / 2000).toFixed(5)} ${(baixoH / 180).toFixed(5)})">${fBaixo}</g>${PATAS}` +
     `<g id="arte" transform="scale(${k.toFixed(6)})">${corpo}</g>${vivos}</svg>`;
   const fo = path.join(OUT, `rotulo_${P.slug}.svg`); fs.writeFileSync(fo, final);
   { const u2pt = WF / W, FH = P.faixa_sup_h || 56;   // faixa superior avulsa, no tamanho real (corta o canvas na altura do desenho)
