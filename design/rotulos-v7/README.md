@@ -173,3 +173,10 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
   caixa branca do código). Tamanhos no real: tabela 4,1 pt, texto corrido 3,6 pt (o .ai original ~3,5–4 pt), código de barras
   20,4 mm de largura (o original tinha ~13 mm), QR do lote 7,5 mm. Saiu o QR "scan for more info" (o QR do lote já abre o portal
   com a ficha completa), a lista "Why", os ícones, os cards e o selo Nano. Nome e EXP/LOTE em texto vivo. 0 máscaras, 0 imagens.
+- 16/12 (Jaderson: "não gostei do visual" → perdeu a cara do V7 + organização ruim; base = layout do Kids original):
+  `kids_pequeno.js` refeito na **disposição do Kids original** — facts V7 à esquerda com o QR do lote num cartão por cima da
+  faixa e "Other ingredients" ao lado; no centro logo + selo, DIETARY SUPPLEMENT, IMUNO FOSFO colorido, pílula
+  PHOSPHOETHANOLAMINE · BIOIDENTICAL, KIDS colorido inclinado e as crianças no morrinho ao fundo; à direita caixas
+  Suggested use / Warning / Distributed by (com o código de barras dentro); faixa V7 (ondas, hexágonos, linha vermelha,
+  molécula) em azul bebê com degradê, destaques no meio, armazenamento e caixa branca EXP/LOTE (texto vivo). Versão anterior
+  guardada como kids_pequeno_v1.js (só no rascunho).
