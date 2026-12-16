@@ -32,5 +32,5 @@ caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcion
 - ~~Propolis Extract e Omega 3 com o mesmo EAN brasileiro 7898670102512~~ — resolvido em 16/12: códigos GS1 US trocados direto
   nos SVGs oficiais com `../troca_barras.js` (Omega 3 199877010257, Propolis Extract 199284325487). Os números passados
   (…251 e …485) não fechavam o dígito verificador; usado o dígito calculado, com OK do Jaderson — **conferir na GS1**.
-- Kids: tabela diz só "Niacin" (padrão da linha: "Niacin (vitamin B3)", como Liquid e Pet) e a faixa diz
-  "NET WEIGHT 1 OZ (30 ML)" (o correto para líquido é "NET 1 FL OZ (30 mL)", como no Liquid e no Pet).
+- Kids: tabela com "Niacin" (sem "(vitamin B3)") e faixa "NET WEIGHT 1 OZ (30 ML)" — **mantido assim por decisão do
+  Jaderson (16/12/2026)**. Tabela corrigida disponível em `../saida/imunofosfo_kids_p/tabela_imunofosfo_kids_p.svg` se mudar de ideia.
