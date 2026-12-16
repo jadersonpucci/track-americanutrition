@@ -1,0 +1,95 @@
+{
+  "slug": "imunofosfo_kids_p",
+  "nome_linhas": [
+    "IMUNO",
+    "FOSFO"
+  ],
+  "nome_cores": [
+    [
+      "#FDC90A",
+      "#1E6FB8",
+      "#E31F52",
+      "#00A19A",
+      "#9B1B7E"
+    ],
+    [
+      "#2EAA62",
+      "#E31F52",
+      "#642580",
+      "#1E6FB8",
+      "#FDC90A"
+    ]
+  ],
+  "tarja": "IMUNOFOSFO KIDS",
+  "facts": {
+    "porcao": "Serving Size: 1 mL (20 drops)",
+    "porcoes": "Servings per Container: 30",
+    "linhas": [
+      [
+        "Niacin",
+        "12 mg",
+        "75 %"
+      ],
+      [
+        "Vitamin B12",
+        "3.6 mcg",
+        "150 %"
+      ],
+      [
+        "Zinc (as zinc sulfate)",
+        "6 mg",
+        "55 %"
+      ],
+      [
+        "Phosphoethanolamine",
+        "500 mg",
+        "†"
+      ]
+    ],
+    "notas": [
+      "† Daily Value not established."
+    ]
+  },
+  "blocos_esq": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "<span style=\"color:#D0021B;font-weight:800\">[A CONFIRMAR — ingredientes da fórmula líquida]</span>"
+    }
+  ],
+  "blocos_dir": [
+    {
+      "titulo": "Suggested use",
+      "texto": "Children 3 years and older: 10 drops in the morning and 10 drops at night (1 mL per day). May be held under the tongue for 1 minute. Do not exceed the suggested amount."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "Consult the child's pediatrician before use, especially if the child takes medication or has a medical condition. Keep out of reach of children."
+    },
+    {
+      "titulo": "Distributed by",
+      "texto": "<b>America Nutrition L.S. LLC</b> · 169 Madison Avenue, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "faixa_centro": "500 mg PHOSPHOETHANOLAMINE PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
+  "codigo_barras": "00199874024929",
+  "validade": "12/2028",
+  "lote": "10235KUS",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=10235KUS",
+  "fontes": {
+    "factsTit": 128,
+    "facts": 64,
+    "srv": 60,
+    "corpo": 56,
+    "tit": 48,
+    "nota": 46
+  },
+  "nome_tamanho": 370,
+  "nome_y": [
+    862,
+    1162
+  ],
+  "pilula_y": 1200,
+  "codebox_y": 1320,
+  "marca_top": 420
+}

@@ -166,3 +166,10 @@ B12 **3.6 mcg** 150 % (o .ai dizia "3,6 mg 100 %"), zinc 6 mg 55 % (Jaderson: zi
 phosphoethanolamine 500 mg †. Removidos: "Seal the cells membrane integrity", "Liquid food", calorias/gordura/sódio zerados.
 **Pendente:** "Other ingredients" da fórmula líquida (no rótulo está "[A CONFIRMAR]"). %VD pelos valores de adulto/4+ anos.
 UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
+- **16/12 — substituído pela versão "pequena"** (Jaderson: "o rótulo é bem pequeno, precisamos adaptar os textos para serem legíveis;
+  a parte de baixo precisa seguir o tom original, mais azul bebê"). O V7 alargado dava texto de ~2 pt no tamanho real.
+  Novo gerador `kids_pequeno.js` (`node kids_pequeno.js produtos/imunofosfo_kids_p.json`): composição própria para 11,5 × 4,5 cm no
+  visual V7 (faixas da V7 recoloridas em azul bebê, rede pontilhada, logo, selo, caixa de facts, títulos com traço vermelho,
+  caixa branca do código). Tamanhos no real: tabela 4,1 pt, texto corrido 3,6 pt (o .ai original ~3,5–4 pt), código de barras
+  20,4 mm de largura (o original tinha ~13 mm), QR do lote 7,5 mm. Saiu o QR "scan for more info" (o QR do lote já abre o portal
+  com a ficha completa), a lista "Why", os ícones, os cards e o selo Nano. Nome e EXP/LOTE em texto vivo. 0 máscaras, 0 imagens.
