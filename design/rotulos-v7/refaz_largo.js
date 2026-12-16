@@ -20,6 +20,7 @@ const CFG = Object.assign({
   codigo: { s: 1.0, box: [4560, 1236, 5400, 1580] },
   divisores: [565, 830],
   pe: 1560,
+  moleculas: { d: 900 },
 }, CFGF ? JSON.parse(fs.readFileSync(CFGF, 'utf8')) : {});
 
 const strip = s => s.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
@@ -47,11 +48,11 @@ function outline(pdfIn, pre) {   // mesmo contorno do v7kit (glifos -> path), id
     for (const el of [...document.body.children]) if (![esq, claims, disc].includes(el) && el.tagName !== 'STYLE') el.remove();
     // esquerda: tabela em cima (largura toda), blocos em 2 colunas
     const E = C.esq; Object.assign(esq.style, { left: E.x + 'px', top: E.y + 'px', width: (E.w / E.s) + 'px', transform: `scale(${E.s})` });
-    const col = esq.querySelector('.col'); const blocos = [...col.children].filter(el => !el.classList.contains('sf'));
+    const col = esq.querySelector('.col'); const store = col.querySelector('.store'); const blocos = [...col.children].filter(el => !el.classList.contains('sf') && el !== store);
     const grade = document.createElement('div'); grade.style.cssText = `display:grid;grid-template-columns:1fr 1fr;column-gap:${E.colgap}px;align-items:start`;
     const a = document.createElement('div'), z = document.createElement('div'); a.className = z.className = 'col';
     const metade = Math.ceil(blocos.length / 2); blocos.forEach((el, i) => (i < metade ? a : z).appendChild(el));
-    grade.append(a, z); col.appendChild(grade);
+    grade.append(a, z); col.appendChild(grade); if (store) col.appendChild(store);
     // why: 3 colunas na largura da coluna direita
     const D = C.dir, RW = D.x1 - D.x0;
     Object.assign(claims.style, { left: D.x0 + 'px', top: C.why.y + 'px', width: (RW / C.why.s) + 'px', transform: `scale(${C.why.s})` });
@@ -81,6 +82,8 @@ function outline(pdfIn, pre) {   // mesmo contorno do v7kit (glifos -> path), id
     const PULA = new Set(['defs', 'clipPath', 'mask', 'style', 'filter', 'linearGradient', 'radialGradient', 'symbol', 'title', 'metadata', 'pattern']);
     const FOLHA = new Set(['path', 'use', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'image']);
     const FIXOS = ['faixa_topo', 'faixa_baixo', 'fundo_pontilhado_central', 'tarja'].map(i => document.getElementById(i)).filter(Boolean);
+    const CINZA = [...root.children].filter(g => g.tagName === 'g' && g.getAttribute('opacity') && g.children.length === 1 && g.children[0].tagName === 'use' && g.getBBox().width > 3000);
+    FIXOS.push(...CINZA);
     const dentro = (x, y, z) => x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3];
     const D = C.dir, RW = D.x1 - D.x0;
     const zona = (el) => {
@@ -128,12 +131,26 @@ function outline(pdfIn, pre) {   // mesmo contorno do v7kit (glifos -> path), id
       for (const c of [...el.children]) aplica(c);
     };
     for (const c of [...root.children]) aplica(c);
+    // sobras (decoração da base que ficou parada) dentro das áreas de texto
+    const sobras = [];
+    for (const el of root.querySelectorAll('path, use, rect, circle, ellipse, line, polyline, polygon')) {
+      if (el.closest('defs, clipPath, mask, pattern, symbol, #faixa_topo, #faixa_baixo, #fundo_pontilhado_central, #conteudo_produto, #conteudo_largo')) continue;
+      if (reg.get(el) !== 'F') continue; const q = el.getBoundingClientRect(); if (!(q.width || q.height)) continue;
+      const cx = q.left + q.width / 2, cy = q.top + q.height / 2;
+      if (cy < 1580 && cy > 70 && (cx > D.x0 - 120 || cx < C.esq.x + C.esq.w + 120)) sobras.push([Math.round(cx), Math.round(cy), Math.round(q.width), Math.round(q.height)]);
+    }
+    for (const id of ['molecula_1', 'molecula_2']) { const el = document.getElementById(id); if (!el || !C.moleculas) continue;
+      const q = el.getBoundingClientRect(), cx = q.left + q.width / 2, alvo = C.W / 2 + (id === 'molecula_1' ? -1 : 1) * C.moleculas.d;
+      prePagina(el, T(alvo - cx, 0)); n[id] = Math.round(alvo - cx); }
     // rede: encolhe uniforme a partir do centro/topo
-    const rede = document.getElementById('fundo_pontilhado_central'); if (rede) prePagina(rede, Sc(C.rede.s, C.rede.s, C.W / 2, C.rede.ay));
+    const rede = document.getElementById('fundo_pontilhado_central'); if (rede) { const q = rede.getBoundingClientRect(), mg = C.rede.margem || 90;
+      const xa = C.esq.x + C.esq.w + mg, xb = D.x0 - mg, cx = (xa + xb) / 2;               // cabe entre as colunas, com folga
+      const s = Math.min(C.rede.s, (xb - xa) / q.width), ox = q.left + q.width / 2;
+      const XR = T(cx - ox, 0).multiply(Sc(s, s, ox, C.rede.ay)); prePagina(rede, XR); CINZA.forEach(g => prePagina(g, XR)); n.rede = +s.toFixed(3); n.cinza = CINZA.length; }
     // conteúdo novo
     const fr = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${NOVO}</svg>`, 'image/svg+xml').documentElement;
     const ref = document.getElementById('conteudo_produto'); [...fr.childNodes].forEach(nd => ref.parentNode.insertBefore(document.importNode(nd, true), ref.nextSibling));
-    return { n, estreitos: estreitos.slice(0, 20), nEstreitos: estreitos.length };
+    return { sobras: sobras.length, sobrasEx: sobras.slice(0, 12), n, estreitos: estreitos.slice(0, 20), nEstreitos: estreitos.length };
   }, { C: CFG, L, NOVO });
   console.log('refaz:', JSON.stringify(res));
   const out = await pg.evaluate(() => new XMLSerializer().serializeToString(document.querySelector('svg')));

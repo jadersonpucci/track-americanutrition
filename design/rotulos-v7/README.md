@@ -259,3 +259,7 @@ energy…"), logo FDA, "Encapsulated in Nulab, an FDA-certified laboratory", "pa
 coluna esquerda refeita na largura (tabela em cima ×2,62, blocos em 2 colunas), Why em 3 colunas ×2,75, aviso FDA em largura
 total, ícones espalhados ×1,18, empresa e caixa do código lado a lado, centro ×1,09, rede pontilhada ×0,74 (continua centralizada).
 Vãos da coluna direita são distribuídos até `pe` (1560). Conferido: QR lote/meio, UPC 199284665736, 0 máscaras visíveis, 0 imagens.
+Ajustes (16/12/2026): armazenamento embaixo em largura total; moléculas da faixa simétricas ao QR (`moleculas.d` 900);
+`alarga.js` agora move a rede pontilhada inteira com o centro (antes rasgava a arte vetorial em L/C/R e esticava 30% a camada
+cinza da V7 — um `<g opacity>` com `<use>` de página inteira); no `refaz_largo.js` as duas camadas recebem a mesma transformação
+e a rede se ajusta sozinha ao vão entre as colunas (`rede.margem` 150).

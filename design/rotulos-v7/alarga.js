@@ -36,6 +36,9 @@ const [, , ent, sai, WS, WF, HF, IDS] = process.argv;
     document.querySelectorAll('#faixa_baixo g[id]').forEach(g => { if (!desenhos.has(g.id)) return; const bb = g.getBBox(); const cx = bb.x + bb.width / 2;
       pre(g, `translate(${cx.toFixed(2)} 0) scale(${(1 / sx).toFixed(5)} 1) translate(${(-cx).toFixed(2)} 0)`); n.desenho++; });
     const tarja = document.getElementById('tarja'); if (tarja) regiao.set(tarja, 'X');
+    // rede pontilhada central (arte vetorial + camada cinza da V7, um <g opacity> com um <use> de página inteira): anda inteira com o centro
+    const redes = [document.getElementById('fundo_pontilhado_central'), ...[...root.children].filter(g => g.tagName === 'g' && g.getAttribute('opacity') && g.children.length === 1 && g.children[0].tagName === 'use' && g.getBBox().width > 3000)].filter(Boolean);
+    redes.forEach(g => regiao.set(g, 'C')); n.redes = redes.length;
     const aplica = (el) => {
       if (PULA.has(el.tagName)) return;
       const rg = classe(el);
