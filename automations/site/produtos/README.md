@@ -57,3 +57,19 @@ Liquid e Kids dizia "não contém ingredientes de origem animal, adequado para v
 lactose. As cápsulas tradicionais são de gelatina, de origem animal. Para quem segue uma alimentação vegana, temos o
 ImunoFosfo em cápsulas veganas." Conferido no ar nas três páginas. A Serena já dizia certo (gelatina no tradicional,
 HPMC no Vegano). Creatina e Life Protein seguem como "veganas" (falam do próprio produto).
+
+## Tabelas e doses alinhadas aos rótulos oficiais (16/12/2026)
+
+- A seção "O que tem dentro" (`id="facts"`) de 10 LPs (ImunoFosfo, Kids, Liquid, ImunoPet, D3+K2+A, Vitamins & Minerals,
+  Propolis Extract, Life Hair, Omega 3, Green Propolis) trocou o print antigo pelo recorte do rótulo oficial
+  (tabela + Other Ingredients + uso sugerido + advertência). Imagens em `design/rotulos-v7/oficiais/tabelas_site/`,
+  hospedadas como assets do tema (`assets/tabela-*.webp`). Os snippets **não interpretam Liquid** nesse trecho
+  (um `{{ ... | asset_url }}` saiu cru e quebrou a imagem); por isso a URL do CDN vai absoluta no script.
+- Doses corrigidas para o que está no rótulo:
+  - Vitamins & Minerals: 2 → **3 cápsulas/dia**, frasco = **30 dias** (LP).
+  - Propolis Extract: "1 a 2" → **2 cápsulas/dia**, texto cita 650 mg de própolis + vitaminas e minerais (LP e descrição).
+  - ImunoPet líquido: "1 gota/kg até 12 kg, 12 gotas acima de 13 kg" → **1 gota/kg/dia até 15 kg, máx. 15 gotas** (LP e descrição).
+  - D3+K2+A: descrição do produto 1 → **2 cápsulas/dia** (a LP já dizia 2).
+- Não mexido (decisão do Jaderson): fase "choque" do ImunoFosfo cápsulas (6/dia) e do Liquid (20 gotas a cada 3h),
+  acima do "3x ao dia" do rótulo; texto "1.950 mg de fosfoetanolamina".
+- Script: `troca_tabelas_doses.py` (pares com assert). Antes/depois em `antes-20261216/` e `depois-20261216/`.
