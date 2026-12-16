@@ -246,8 +246,12 @@ function textosVivos() {
   const N = PAL.NOME, L = P.nome_linhas;
   let s = `<g id="textos_vivos">`;
   const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
-  s += `<text id="nome_linha_1" x="2159" y="778" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${esc(L[0])}</text>`;
-  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="1013" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${esc(L[1])}</text>`;
+  // nome_cores: [[cor por letra da linha 1], [linha 2]] -> uma tspan por letra (ex.: Kids, letras coloridas)
+  const linhaNome = (i) => { const txt = L[i], cs = P.nome_cores && P.nome_cores[i];
+    return cs ? [...txt].map((ch, j) => `<tspan fill="${cs[j % cs.length]}">${esc(ch)}</tspan>`).join('') : esc(txt); };
+  const NY = P.nome_y || [778, 1013];
+  s += `<text id="nome_linha_1" x="2159" y="${NY[0]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${linhaNome(0)}</text>`;
+  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${linhaNome(1)}</text>`;
   if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="${P.pilula_fonte || "MyriadPro-Black, 'Myriad Pro'"}" font-weight="${P.pilula_peso || 800}" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   const FM = `font-family="MyriadPro-Black, 'Myriad Pro Black', 'Myriad Pro', Arial" font-weight="900"`;
   s += `<text id="exp" x="3332" y="1528" ${FM} font-size="31.3" fill="#000000">EXP: ${esc(P.validade)}</text>`;

@@ -150,3 +150,19 @@ Selo Nano da faixa removido (lugar do armazenamento) — a nanotecnologia está 
   cada lado com seu cabeçalho Amount/%DV, separados por fio) e coluna esquerda mais larga (`largura_esq: 1300`). Fonte da tabela
   28 pt na arte (antes 20,6). Nomes curtos permitidos pela FDA (Thiamin, Riboflavin, Niacin) e Vitamin D sem o "(132 IU)" opcional.
 - 15/12: logo AMERICA NUTRITION na cor do nome do produto (`cor_logo`, nova opção do kit: pinta a zona do logo, menos as barras vermelhas do E).
+
+## ImunoFosfo Kids (16/12/2026) — `produtos/imunofosfo_kids.json` — **formato próprio 11,5 × 4,5 cm**
+Mesmo estilo V7, na proporção do rótulo Kids (2,556:1). Fluxo em duas etapas:
+1. `node v7kit.js produtos/imunofosfo_kids.json` → rótulo V7 normal (4251,97 × 1984,25);
+2. `LIM_L=1490 node alarga.js <v7.svg> <saida.svg> 5070.85 325.984 127.559` → alarga para viewBox 5070,85 × 1984,25 e
+   tamanho final 325,984 × 127,559 pt (11,5 × 4,5 cm). A coluna esquerda fica; o centro anda metade do acréscimo; a direita anda
+   tudo; fundo e faixas esticam na horizontal e os desenhos da faixa (molecula_1/2) são "desesticados". Cada deslocamento é feito
+   em coordenadas da página (P⁻¹·X·P), por isso funciona dentro de grupos escalados e com clip. `LIM_L` = fronteira esquerda/centro
+   (1490 quando `largura_esq` passa de ~1300). Prévia: `node previa_larga.js <svg> <png> 5070.85`.
+Kit: `nome_cores` (uma cor por letra, IMUNO/FOSFO nas cores da marca Kids), `nome_y`; marca-d'água = silhueta das crianças
+(assets/kids_criancas.svg, extraída do vetor do .ai). Pílula KIDS colorida | TANGERINE FLAVOR · DROPS.
+Dados: 1 mL (20 gotas)/dia = 10 + 10 gotas, 30 porções (o .ai dizia 20), a partir de 3 anos, sabor tangerina. Facts: niacin 12 mg 75 %,
+B12 **3.6 mcg** 150 % (o .ai dizia "3,6 mg 100 %"), zinc 6 mg 55 % (Jaderson: zinco é 6 mg; o .ai dizia 14 mg 200 %),
+phosphoethanolamine 500 mg †. Removidos: "Seal the cells membrane integrity", "Liquid food", calorias/gordura/sódio zerados.
+**Pendente:** "Other ingredients" da fórmula líquida (no rótulo está "[A CONFIRMAR]"). %VD pelos valores de adulto/4+ anos.
+UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
