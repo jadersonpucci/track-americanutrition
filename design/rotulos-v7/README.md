@@ -180,3 +180,7 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
   Suggested use / Warning / Distributed by (com o código de barras dentro); faixa V7 (ondas, hexágonos, linha vermelha,
   molécula) em azul bebê com degradê, destaques no meio, armazenamento e caixa branca EXP/LOTE (texto vivo). Versão anterior
   guardada como kids_pequeno_v1.js (só no rascunho).
+- 16/12 (Jaderson preferiu o visual da 1ª versão pequena; a disposição "Kids original" foi descartada): `kids_pequeno.js` volta à
+  1ª versão com 3 ajustes — (1) QR e código de barras sem caixa branca, alinhados na coluna direita abaixo do distribuidor, e
+  EXP/LOTE em branco dentro da faixa (texto vivo); (2) crianças como vetor ANTES da faixa, descidas para o morro "sair" da faixa
+  (sem branco entre eles e a faixa); (3) nome IMUNO FOSFO em azul-marinho do V7 (#1F4392), o colorido fica só no KIDS da pílula.

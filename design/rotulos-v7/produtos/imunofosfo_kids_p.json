@@ -6,18 +6,10 @@
   ],
   "nome_cores": [
     [
-      "#FDC90A",
-      "#1E6FB8",
-      "#E31F52",
-      "#00A19A",
-      "#9B1B7E"
+      "#1F4392"
     ],
     [
-      "#2EAA62",
-      "#E31F52",
-      "#642580",
-      "#1E6FB8",
-      "#FDC90A"
+      "#1F4392"
     ]
   ],
   "tarja": "IMUNOFOSFO KIDS",
@@ -59,19 +51,19 @@
   "blocos_dir": [
     {
       "titulo": "Suggested use",
-      "texto": "Children 3+ years: 10 drops in the morning and 10 at night (1 mL/day), held under the tongue for 1 minute. Do not exceed the suggested amount."
+      "texto": "Children 3 years and older: 10 drops in the morning and 10 drops at night (1 mL per day). May be held under the tongue for 1 minute. Do not exceed the suggested amount."
     },
     {
       "titulo": "Warning",
-      "texto": "Consult the child's pediatrician before use if the child takes medication or has a medical condition. Keep out of reach of children."
+      "texto": "Consult the child's pediatrician before use, especially if the child takes medication or has a medical condition. Keep out of reach of children."
     },
     {
       "titulo": "Distributed by",
-      "texto": "<b>America Nutrition L.S. LLC</b><br>169 Madison Ave, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
+      "texto": "<b>America Nutrition L.S. LLC</b> · 169 Madison Avenue, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
     }
   ],
   "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
-  "faixa_centro": "TANGERINE FLAVOR · 500 mg PER mL<br>NET 1 FL OZ (30 mL)",
+  "faixa_centro": "500 mg PHOSPHOETHANOLAMINE PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
   "codigo_barras": "00199874024929",
   "validade": "12/2028",
   "lote": "10235KUS",
@@ -82,5 +74,23 @@
   "faixa_centro_dy": 78,
   "armaz_dy": 78,
   "armaz_x": 3160,
-  "armaz_w": 1190
+  "armaz_w": 1190,
+  "fontes": {
+    "factsTit": 128,
+    "facts": 64,
+    "srv": 60,
+    "corpo": 54,
+    "tit": 48,
+    "nota": 46
+  },
+  "nome_tamanho": 370,
+  "nome_y": [
+    862,
+    1162
+  ],
+  "pilula_y": 1200,
+  "codebox_y": 1320,
+  "marca_top": 420,
+  "gap": 34,
+  "marca_largura": 1500
 }
