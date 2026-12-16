@@ -195,3 +195,11 @@ UPC 00199874024929. Lote 10235KUS (portal: slug imunofosfo_kids).
 - 16/12: tabela avulsa refeita em **#6083BB** (azul do Kids original; `tabela_cor`) com o "Other ingredients" embaixo
   (`tabela_com_ingredientes`), 34,0 × 29,4 mm. Nova saída `faixa_superior_<slug>.svg`: só a faixa de cima, 115 × 1,27 mm
   (canvas cortado na altura do desenho; `faixa_sup_h`). O rótulo completo continua com a tabela em azul-marinho.
+
+## ImunoFosfo Kids — VERSÃO OFICIAL (finalizada pelo Jaderson no Illustrator, 16/12/2026)
+`oficiais/imunofosfo_kids_2026_oficial.ai` (+ `.png` de prévia). 11,5 × 4,5 cm. Base de referência para o Kids daqui em diante.
+Montagem: layout do Kids original (morros/nuvens azul bebê, crianças, nome colorido com confetes, KIDS inclinado, QR "scan for
+more info" no cartão azul à esquerda, faixa azul #6083BB embaixo) + peças geradas aqui: tabela em #6083BB com Other ingredients,
+faixa superior V7 azul bebê, coluna direita Suggested use / Warning / Distributed by, código de barras + QR do lote sem caixa.
+Conferido no arquivo: QR do lote → batch?l=10235KUS; QR esquerdo → qrco.de/befV62; UPC lê 199874024929.
+Pontos levantados (16/12): sem EXP/LOTE impresso no arquivo; "NET WEIGHT 1 OZ (30 ML)" em líquido deveria ser "NET 1 FL OZ (30 mL)".
