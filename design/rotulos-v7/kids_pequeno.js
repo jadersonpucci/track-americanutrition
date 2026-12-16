@@ -61,12 +61,13 @@ const checkOk = c => { const d = c.split('').map(Number); let s = 0; for (let i 
   const blk = (t, x) => `<div class="blk"><h4>${t}</h4><p>${x}</p></div>`;
   // código: caixa branca com barras + QR do lote + EXP/LOTE (texto vivo depois)
   const CY = P.codigo_y || 1225;
-  const bw = P.barras_largura || 820, m = bw / 95, bx = RX + 30, by = CY, bh = P.barras_h || 178, bhg = bh + 22;
+  const CXB = P.codigo_caixa ? { x: RX, y: CY - 40, w: RW, h: P.caixa_h || 330 } : null;   // caixa com borda clara (padrão Kids oficial)
+  const bw = P.barras_largura || 820, m = bw / 95, bx = RX + (CXB ? 60 : 30), by = CY, bh = P.barras_h || 178, bhg = bh + 22;
   const guard = new Set([0, 1, 2, 45, 46, 47, 48, 49, 92, 93, 94]); for (let i = 3; i < 10; i++) { guard.add(i); guard.add(i + 82); }
   let bars = ''; for (let i = 0; i < 95; i++) if (bc.bits[i] === '1') bars += `<rect x="${(bx + i * m).toFixed(2)}" y="${by}" width="${m.toFixed(3)}" height="${guard.has(i) ? bhg : bh}"/>`;
   const dy = by + bhg + 42, dig = (x, s, a) => `<text x="${x.toFixed(1)}" y="${dy}" text-anchor="${a}">${s}</text>`;
   const digits = dig(bx - 16, bc.lead, 'end') + dig(bx + 24 * m, bc.left, 'middle') + dig(bx + 70 * m, bc.right, 'middle') + dig(bx + 95 * m + 16, bc.trail, 'start');
-  const QW = P.qr_lado || 262, qx = bx + bw + 70, qy = CY - 8;
+  const QW = P.qr_lado || 262, qx = bx + bw + (CXB ? 60 : 70), qy = CY - 8;
 
   const nomeCx = W / 2;
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -122,7 +123,8 @@ ${svgAsset('assets/logo_america.svg', `position:absolute;left:${(nomeCx - 460).t
 
 <!-- coluna direita -->
 <div class="a col" style="left:${RX}px;top:${topoH + 40}px;width:${RW}px">${(P.blocos_dir || []).map(b => blk(b.titulo, b.texto)).join('')}</div>
-<!-- código: barras + QR do lote, sem caixa -->
+<!-- código: barras + QR do lote -->
+${CXB ? `<div class="a" style="left:${CXB.x}px;top:${CXB.y}px;width:${CXB.w}px;height:${CXB.h}px;background:#fff;border:6px solid ${C.LINE};border-radius:40px"></div>` : ''}
 <svg class="a" style="left:0;top:0;width:${W}px;height:${H}px" viewBox="0 0 ${W} ${H}"><g fill="#000000">${bars}</g><g fill="#000000" font-family="InterT" font-weight="600" font-size="40">${digits}</g></svg>
 ${qr(qrLote, qx, qy, QW)}
 <div class="a" style="left:${qx + QW + 34}px;top:${qy + 40}px;width:${RX + RW - (qx + QW + 34)}px;font-size:40px;font-weight:900;line-height:1.18;color:${C.NAVY}">SCAN TO<br>VERIFY YOUR<br>BATCH</div>
@@ -172,8 +174,10 @@ ${qr(qrLote, qx, qy, QW)}
   const vivos = `<g id="textos_vivos">` +
     `<text id="nome_linha_1" x="${nomeCx}" y="${NY[0]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN}">${linha(0)}</text>` +
     `<text id="nome_linha_2" x="${nomeCx}" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN}">${linha(1)}</text>` +
-    `<text id="exp" x="${RX + 30}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">EXP: ${esc(P.validade)}</text>` +
-    `<text id="lote" x="${RX + 30 + (P.lote_dx || 560)}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">LOT#: ${esc(P.lote)}</text></g>`;
+    (CXB ? `<text id="exp" x="${bx + (P.exp_x_cx || 80)}" y="${dy + 60}" ${FM} font-size="${P.exp_fonte || 50}" fill="#000000">EXP: ${esc(P.validade)}</text>` +
+      `<text id="lote" x="${bx + (P.lote_x_cx || 420)}" y="${dy + 60}" ${FM} font-size="${P.exp_fonte || 50}" fill="#000000">LOT#: ${esc(P.lote)}</text></g>`
+    : `<text id="exp" x="${RX + 30}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">EXP: ${esc(P.validade)}</text>` +
+      `<text id="lote" x="${RX + 30 + (P.lote_dx || 560)}" y="${baixoY + (P.exp_dy || 190)}" ${FM} font-size="58" fill="#FFFFFF">LOT#: ${esc(P.lote)}</text></g>`);
   const cri = fs.readFileSync(path.join(dir, P.marca_svg || 'assets/kids_criancas.svg'), 'utf8'), cvb = cri.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
   const cw = P.marca_largura || 1500, ck = cw / cvb[2], cx0 = P.marca_cx || W / 2, ch = cvb[3] * ck, cyTop = (P.marca_base || baixoY + 70) - ch;
   const CRIANCAS = `<g id="criancas_fundo" transform="translate(${(cx0 - cw / 2).toFixed(1)} ${cyTop.toFixed(1)}) scale(${ck.toFixed(4)})">${strip(cri).replace(/fill="#000000"|fill="currentColor"/g, `fill="${C.MARCA}"`)}</g>`;

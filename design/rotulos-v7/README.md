@@ -212,3 +212,5 @@ antigo dizia zinco 14 mg 200 % e B12 "3,6 mg". Uso: adultos, 20 gotas (1 mL) 3×
 Other ingredients ASSUMIDO = Kids sem o aroma (água purificada, glicerina, sorbato de potássio) — confirmar com o Jaderson.
 Removidos: logo FDA, "Seal the cells membrane integrity", "Liquid food", "Vitamin source", calorias/gordura/sódio zerados,
 "Net weight" (líquido = NET 1 FL OZ (30 mL)). UPC 00199874735573. Lote 10573IFLUS (portal: slug imunofosfo_liquid).
+- 16/12: caixa do código igual à que o Jaderson fez no Kids oficial (`codigo_caixa: true`): borda clara #C9D5EC arredondada,
+  barras + dígitos, EXP e LOT (texto vivo, preto) embaixo das barras, QR do lote + "SCAN TO VERIFY YOUR BATCH" à direita.

@@ -78,7 +78,7 @@
   "lote": "10573IFLUS",
   "qr_lote_url": "https://americanutrition.com/pages/batch?l=10573IFLUS",
   "faixa_centro_x": 2090,
-  "barras_h": 230,
+  "barras_h": 135,
   "gap_dir": 20,
   "faixa_centro_dy": 78,
   "armaz_dy": 78,
@@ -119,5 +119,10 @@
   "marca_svg": "assets/flame_vec.svg",
   "marca_base": 1545,
   "pilula_esq_html": "<svg viewBox=\"0 0 24 30\" style=\"width:58px;height:72px;margin-right:18px;flex:none\"><path d=\"M12 2C12 2 3 13.5 3 19.5a9 9 0 0 0 18 0C21 13.5 12 2 12 2z\" fill=\"#1F4392\"/><path d=\"M8 20a4.5 4.5 0 0 0 4 4.4\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><span style=\"font-weight:900;font-size:66px;letter-spacing:6px;line-height:1;color:#1F4392\">LIQUID</span>",
-  "pilula_dir": "NANO MICRONIZED"
+  "pilula_dir": "NANO MICRONIZED",
+  "codigo_caixa": true,
+  "codigo_y": 1210,
+  "barras_largura": 780,
+  "qr_lado": 250,
+  "caixa_h": 328
 }
