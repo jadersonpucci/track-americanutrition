@@ -244,3 +244,12 @@ formula", "Seal the cells membrane integrity", "All natural", "Phosphoethanolami
   `apagar_zonas` [[x0,y0,x1,y1]] apaga elementos da V7 numa área (aqui o 1º ícone + legenda) e o html_extra desenha o novo.
 - 16/12 (Jaderson): o "mg" dos cards do centro passa a usar o azul do nome do produto (`cor_mg` → `cor_nome` → PAL.NOME;
   antes era PAL.BLUE, mais claro). Vale para os próximos rótulos gerados pelo kit.
+
+## ImunoFosfo Plus 180 cápsulas (16/12/2026) — `produtos/imunofosfo_plus.json` — **21 × 7,5 cm** (2,8:1)
+V7 do ImunoFosfo 90 com 180 cápsulas / 60 porções, pílula "+PLUS (vermelho) | NANO MICRONIZED", Why "180 capsules · 60 servings".
+Fluxo: `node v7kit.js produtos/imunofosfo_plus.json` (coluna esquerda `largura_esq` 1350 — não passa do selo do logo em 1435)
+→ `LIM_L=1430 node alarga.js <v7.svg> <saida.svg> 5555.9 595.276 212.598` (novo env `DC` opcional para o deslocamento do centro)
+→ `node previa_larga.js <svg> <png> 5555.9`. `tarja_rep` 19 para a faixa de texto chegar ao fim.
+Removidos do .ai antigo: lista de alegações ("No side effects, safe for continuous use", "Immune balance…", "Enhances natural
+energy…"), logo FDA, "Encapsulated in Nulab, an FDA-certified laboratory", "patented", "Seal the cells…", "All natural",
+"Phosphoethanolamine 1950 mg". UPC 00199284665736 (todas as variantes em cápsula). Lote 10184IMFPUS (slug imunofosfo_plus).

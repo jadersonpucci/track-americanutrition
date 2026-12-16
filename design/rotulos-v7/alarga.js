@@ -9,9 +9,9 @@ const [, , ent, sai, WS, WF, HF, IDS] = process.argv;
   const W = +WS, svg = fs.readFileSync(ent, 'utf8').replace(/^<\?xml[^>]*>/, '');
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 4252, height: 1985 } });
   await pg.setContent(`<html><body style="margin:0">${svg}</body></html>`, { timeout: 180000 });
-  const r = await pg.evaluate(({ W, IDS, LIML }) => {
+  const r = await pg.evaluate(({ W, IDS, LIML, DCX }) => {
     const root = document.querySelector('svg'); root.setAttribute('width', '4251.97'); root.setAttribute('height', '1984.25');
-    const LIM_L = LIML || 1300; const W0 = 4251.97, sx = W / W0, dC = (W - W0) / 2, dR = W - W0;
+    const LIM_L = LIML || 1300; const W0 = 4251.97, sx = W / W0, dC = DCX || (W - W0) / 2, dR = W - W0;
     const desenhos = new Set((IDS || 'molecula_1,molecula_2').split(','));
     const FOLHA = new Set(['path', 'use', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'text', 'image']);
     const PULA = new Set(['defs', 'clipPath', 'mask', 'style', 'filter', 'linearGradient', 'radialGradient', 'symbol', 'title', 'metadata']);
@@ -50,7 +50,7 @@ const [, , ent, sai, WS, WF, HF, IDS] = process.argv;
     };
     for (const c of [...root.children]) aplica(c);
     return n;
-  }, { W, IDS, LIML: +process.env.LIM_L || 0 });
+  }, { W, IDS, LIML: +process.env.LIM_L || 0, DCX: +process.env.DC || 0 });
   console.log('alarga:', r);
   let out = await pg.evaluate(() => new XMLSerializer().serializeToString(document.querySelector('svg')));
   out = out.replace(/<svg([^>]*?) width="[^"]*" height="[^"]*" viewBox="[^"]*"/, `<svg$1 width="${WF}" height="${HF}" viewBox="0 0 ${W} 1984.25"`);
