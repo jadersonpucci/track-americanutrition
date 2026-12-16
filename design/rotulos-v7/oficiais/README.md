@@ -1,0 +1,34 @@
+# Rótulos oficiais (finalizados pelo Jaderson no Illustrator)
+
+Referência do que vai para impressão. Recebidos em 16/12/2026. As prévias `.png` foram renderizadas daqui
+(fontes substitutas: Condor → Barlow Condensed, Myriad → Source Sans 3; no arquivo as fontes são as originais).
+Todos têm **EXP 12/2028**, QR do lote → `americanutrition.com/pages/batch?l=<lote>` (decodificado e conferido),
+QR central → `qrco.de/befV62`, e o lote está cadastrado em `lotes` com ficha em `produtos_portal`.
+
+| Produto | Arquivo | Formato | Lote | Código de barras | Slug portal |
+|---|---|---|---|---|---|
+| ImunoFosfo 90 cápsulas | `imunofosfo_90caps_oficial.svg` | V7 150×70 | 10327US | UPC 199284665736 | imunofosfo |
+| ImunoFosfo 60 cápsulas | `imunofosfo_60caps_oficial.svg` | V7 150×70 | 10328US | UPC 199284665736 | imunofosfo60 |
+| ImunoFosfo Phase One 42 cáps (7 dias) | `imunofosfo_phase1_oficial.svg` | V7 150×70 | 10254US | UPC 199284665736 | imunofosfo_phase1 |
+| ImunoFosfo Vegan 90 cápsulas | `imunofosfo_vegan_oficial.svg` | V7 150×70 | 10223IMVUS | UPC 199284295551 | imunofosfo_vegan |
+| ImunoFosfo Kids 30 mL | `imunofosfo_kids_2026_oficial.ai` | 11,5×4,5 cm | 10235KUS | UPC 199874024929 | imunofosfo_kids |
+| ImunoFosfo Liquid 30 mL | `imunofosfo_liquid_oficial.svg` | 11,5×4,5 cm | 10573IFLUS | UPC 199874735573 | imunofosfo_liquid |
+| ImunoPet 30 mL | `imunopet_oficial.svg` | 11,5×4,5 cm | 6224IPUS | UPC 199874444666 | imunopet |
+| D3 Vitamin with K2 and A | `d3k2a_oficial.svg` | V7 150×70 | 2453DUS | UPC 199284991248 | d3k2a |
+| Life Hair 60 cápsulas | `lifehair_oficial.svg` | V7 150×70 | 3547LFUS | UPC 199874825939 | lifehair |
+| Omega 3 Fish Oil 60 softgels | `omega3_oficial.svg` | V7 150×70 | 5687US | EAN 7898670102512 | omega3 |
+| Green Propolis 60 cápsulas | `green_propolis_oficial.svg` | V7 150×70 | 8547US | UPC 199284381841 | propolis |
+| Propolis Extract 60 cápsulas | `propolis_extract_oficial.svg` | V7 150×70 | 5124PEUS | ⚠️ EAN 7898670102512 (provisório) | propolis_extract |
+
+Ainda não recebidos como oficiais: **Vitamins & Minerals Premium** (65814VMUS, `multivitamin`) e
+**ImunoFosfo Plus 180** (10184IMFPUS, `imunofosfo_plus`, 21×7,5 cm) — as versões geradas estão em `../saida`/zip.
+
+`imunofosfo_v7_original_2026-12-15.pdf` é a V7 original que serviu de base para o kit (QR antigo `/pages/lote?l=10326US`);
+fica só como referência, não é arte de impressão.
+
+## Pendências vistas na conferência (16/12/2026)
+
+- **Propolis Extract usa o mesmo código de barras do Omega 3 (7898670102512)** — era provisório; precisa de GTIN próprio antes de imprimir.
+- Omega 3 com EAN brasileiro (prefixo 789) num rótulo americano — pendente desde a geração.
+- Kids: tabela diz só "Niacin" (padrão da linha: "Niacin (vitamin B3)", como Liquid e Pet) e a faixa diz
+  "NET WEIGHT 1 OZ (30 ML)" (o correto para líquido é "NET 1 FL OZ (30 mL)", como no Liquid e no Pet).
