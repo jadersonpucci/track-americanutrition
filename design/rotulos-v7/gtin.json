@@ -11,9 +11,7 @@
   "d3_k2_a": "00199284991248",
   "life_hair": "00199874825939",
   "vitaminas_minerais_premium": "00199284974982",
-  "_sem_gtin_na_lista": {
-    "omega3": "rótulo usa 7898670102512 (prefixo 789 = Brasil) — confirmar"
-  },
+  "_sem_gtin_na_lista": {},
   "green_propolis": "00199284381841",
   "_correcao": "15/12: 00199284381841 é o GREEN PROPOLIS (na lista da GS1 estava como Life Protein — errado). GTIN do Life Protein: a confirmar.",
   "_lotes_usados": {
@@ -21,5 +19,7 @@
     "imunofosfo_liquid": "10573IFLUS (rótulo 11,5x4,5 em 16/12/2026)",
     "imunofosfo_kids": "10235KUS"
   },
-  "propolis_extract": "A CONFIRMAR — não está na lista da GS1; rótulo usa provisório 7898670102512"
+  "propolis_extract": "00199284325487",
+  "omega3": "00199877010257",
+  "_correcao_16_12": "16/12/2026: Jaderson passou Omega 3 = 199877010251 e Propolis Extract = 199284325485, mas os dois nao fecham o digito verificador; com o OK dele foi usado o ultimo digito calculado: 199877010257 e 199284325487 (conferir com a GS1)."
 }

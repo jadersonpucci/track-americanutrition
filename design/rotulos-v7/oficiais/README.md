@@ -16,11 +16,11 @@ QR central → `qrco.de/befV62`, e o lote está cadastrado em `lotes` com ficha 
 | ImunoPet 30 mL | `imunopet_oficial.svg` | 11,5×4,5 cm | 6224IPUS | UPC 199874444666 | imunopet |
 | D3 Vitamin with K2 and A | `d3k2a_oficial.svg` | V7 150×70 | 2453DUS | UPC 199284991248 | d3k2a |
 | Life Hair 60 cápsulas | `lifehair_oficial.svg` | V7 150×70 | 3547LFUS | UPC 199874825939 | lifehair |
-| Omega 3 Fish Oil 60 softgels | `omega3_oficial.svg` | V7 150×70 | 5687US | EAN 7898670102512 | omega3 |
+| Omega 3 Fish Oil 60 softgels | `omega3_oficial.svg` | V7 150×70 | 5687US | UPC 199877010257 | omega3 |
 | Green Propolis 60 cápsulas | `green_propolis_oficial.svg` | V7 150×70 | 8547US | UPC 199284381841 | propolis |
 | Vitamins & Minerals Premium 90 cáps | `multivitamin_oficial.svg` | V7 150×70 | 65814VMUS | UPC 199284974982 | multivitamin |
 | ImunoFosfo Plus 180 cápsulas | `imunofosfo_plus_oficial.svg` | **21×7,5 cm** | 10184IMFPUS | UPC 199284665736 | imunofosfo_plus |
-| Propolis Extract 60 cápsulas | `propolis_extract_oficial.svg` | V7 150×70 | 5124PEUS | ⚠️ EAN 7898670102512 (provisório) | propolis_extract |
+| Propolis Extract 60 cápsulas | `propolis_extract_oficial.svg` | V7 150×70 | 5124PEUS | UPC 199284325487 | propolis_extract |
 
 **ImunoFosfo 90:** o oficial é o PDF da V7 original (decisão do Jaderson, 16/12/2026), lote **10326US**. O QR dele usa o
 caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcionando (mesma página de verificação de
@@ -29,7 +29,8 @@ caminho antigo `americanutrition.com/pages/lote?l=10326US`, que continua funcion
 
 ## Pendências vistas na conferência (16/12/2026)
 
-- **Propolis Extract usa o mesmo código de barras do Omega 3 (7898670102512)** — era provisório; precisa de GTIN próprio antes de imprimir.
-- Omega 3 com EAN brasileiro (prefixo 789) num rótulo americano — pendente desde a geração.
+- ~~Propolis Extract e Omega 3 com o mesmo EAN brasileiro 7898670102512~~ — resolvido em 16/12: códigos GS1 US trocados direto
+  nos SVGs oficiais com `../troca_barras.js` (Omega 3 199877010257, Propolis Extract 199284325487). Os números passados
+  (…251 e …485) não fechavam o dígito verificador; usado o dígito calculado, com OK do Jaderson — **conferir na GS1**.
 - Kids: tabela diz só "Niacin" (padrão da linha: "Niacin (vitamin B3)", como Liquid e Pet) e a faixa diz
   "NET WEIGHT 1 OZ (30 ML)" (o correto para líquido é "NET 1 FL OZ (30 mL)", como no Liquid e no Pet).
