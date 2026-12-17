@@ -6,6 +6,7 @@ Ao postar: marcar **conteúdo gerado por IA** e **Sua marca**.
 
 ## Vídeo 1 — QR do lote (`tiktok_imunofosfo_qr_premium.mp4`, 29s)
 - Fala (voz Francisca, ElevenLabs): rótulo novo → QR do lote **na lateral** do frasco → página do lote (batch, validade, situação) → fabricado nos EUA, fábrica GMP → "salva pra conferir o seu".
+- Higgsfield: https://d2ol7oe51mr4n9.cloudfront.net/user_30Su4YgtusooKObryVKjG7oBgIk/84489f83-2606-427f-9d72-4310d3815bbe.mp4
 - Cortes reais: zoom no QR do lote do rótulo oficial (`rotulos-v7/oficiais/imunofosfo_90caps_oficial.png`, "SCAN TO VERIFY YOUR BATCH") e página real do lote 10326US.
 - Legenda do post (sugestão):
   O rótulo novo do ImunoFosfo tem um detalhe que faz toda a diferença: o QR code do lote, aqui do ladinho. Aponta a câmera e confere batch, validade e situação. ✨
