@@ -17,15 +17,15 @@ def ry(c): return c*3-1400
 im=cv2.imread('../lote_clean.png')[1400:3480]
 H,W=im.shape[:2]
 def ry(c): return c*3-1400
-K=[(0,ry(609)+60,1.15),(0.4,ry(609)+60,1.28),(1.45,ry(609)+60,1.28),(1.7,ry(772)+50,1.5),(2.6,ry(772)+50,1.5),
-   (2.85,ry(839)+50,1.5),(3.8,ry(839)+50,1.5),(4.1,ry(906)+50,1.5),(5.1,ry(906)+50,1.6)]
+K=[(0,ry(609)+60,1.15),(0.4,ry(609)+60,1.28),(2.2,ry(609)+60,1.28),(2.5,ry(772)+50,1.5),(3.2,ry(772)+50,1.5),
+   (3.4,ry(839)+50,1.5),(4.6,ry(839)+50,1.5),(4.85,ry(906)+50,1.5),(6.2,ry(906)+50,1.6)]
 im=cv2.imread('../lote_clean.png')[1400:3480]
 H,W=im.shape[:2]
 def ry(c): return c*3-1400
 im=cv2.imread('../lote_clean.png')[1400:3480]
 H,W=im.shape[:2]
 def ry(c): return c*3-1400
-p=writer('cutB.mp4'); D=5.1
+p=writer('cutB.mp4'); D=6.2
 for i in range(int(D*fps)):
     f,z=interp(K,i/fps); w=W/z; h=H/z
     y0=min(max(f-h/2,0),H-h); x0=min((W-w)/2,40)

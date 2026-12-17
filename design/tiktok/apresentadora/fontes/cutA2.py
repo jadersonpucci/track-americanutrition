@@ -34,7 +34,7 @@ for i in range(int(DUR*fps)):
         for sxn,syn in [(-1,-1),(1,-1),(-1,1),(1,1)]:
             px,py=sx+sxn*half,sy+syn*half
             d.line([(px,py),(px-sxn*L,py)],fill=c,width=10); d.line([(px,py),(px,py-syn*L)],fill=c,width=10)
-        if t>=3.2:
+        if t>=3.8:
             txt='americanutrition.com'; tw=d.textlength(txt,font=fontb)+120; px=min(sx-tw/2,1080-tw-30); py=sy+half+150
             d.rounded_rectangle([px,py,px+tw,py+96],radius=48,fill=(255,214,10)); d.text((px+60,py+24),txt,font=fontb,fill=(0,0,0))
         fr=cv2.cvtColor(np.array(im),cv2.COLOR_RGB2BGR)
