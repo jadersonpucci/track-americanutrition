@@ -463,3 +463,39 @@ automático: `serena_config.sentinela_reiniciar = off` (sem a linha, fica ligado
 
 Reginaldo (+55 62 8137-9595): a resposta das 11:08 ficou marcada como entregue mas não saiu (a
 Evolution já estava caindo). Reenviada pelo Inbox às 11:24 e a Serena religada na conversa.
+
+## Coleta dos grupos: o #2 voltou e os convites passaram a marcar entrada (17/12/2026)
+
+Pedido do Jaderson, depois do relatório de entradas e saídas: corrigir as duas falhas que o relatório mostrou.
+
+**1. O #2 ImunoFosfo estava fora da coleta diária desde 23/11.** A coleta (`Grupos | Coleta de Snapshot e Eventos`,
+n8n `3s7HoaAvl6vLhXfg`, 3h BRT) só pegava grupos com `linkedParent` numa das comunidades. Em 24/11 o #2 saiu da
+comunidade e sumiu do `grupos_snapshot`, do `grupos_membros` e do `grupos_unicos_dia`. Os eventos em tempo real
+(`entrou_rt`/`saiu_rt`) continuaram, então o movimento estava certo e só o tamanho estava congelado em 581.
+
+- Nova lista `SOLTOS` no nó `Snapshot Diario dos Grupos`, com o #2 (`120363307265095030@g.us`). Grupo solto grava
+  `comunidade = null`, para não entrar na conta do limite de 2.000 da comunidade no robô de convites.
+- O diff diário não gera mais `entrou` para todos os membros de um grupo que não estava na coleta anterior (senão o
+  retorno do #2 viraria 625 entradas falsas).
+- Coleta manual do #2 em 17/12: **625 membros**, 73 que entraram desde 23/11. Snapshot e `grupos_membros` gravados para
+  17/12; o `grupos_unicos_dia` de 17/12 continua sem o #2 (passa a contar a partir de 18/12, então o número de pessoas
+  únicas sobe nesse dia sem ser crescimento real).
+
+**2. Nenhum convite da Serena tinha `entrou_em`** (0 de 491 desde 02/11). O robô procura a pessoa por
+`grupos_membros.tel_norm` (DDD + 8 últimos dígitos), mas essa coluna foi preenchida uma vez só: as 1.643 linhas gravadas
+depois ficaram com `tel_norm = null`. Isso também deixava o robô convidar quem já estava em grupo (39 convites foram para
+quem já era membro).
+
+- [`grupos-membros-tel-norm.sql`](grupos-membros-tel-norm.sql): gatilho `trg_grupos_membros_tel_norm` que calcula o
+  `tel_norm` em todo insert/update (mesma regra do preenchimento antigo, conferida nas 4.539 linhas que já tinham),
+  backfill das 1.643 linhas e marcação dos convites antigos. Aplicado em 17/12.
+- Resultado: **174 de 491 convites viraram entrada (35%)**. `entrou_em` dos antigos é o dia em que a coleta viu a pessoa
+  pela primeira vez (meia-noite BRT); quem entrou no #2 entre 24/11 e 16/12 aparece com 17/12.
+
+| Grupo do convite | Enviados | Entraram em algum grupo | No grupo do convite |
+|---|---|---|---|
+| #1 ImunoFosfo | 55 | 21 | 18 |
+| #2 ImunoFosfo | 173 | 62 | 56 |
+| #3 ImunoFosfo | 180 | 70 | 67 |
+| Connect Oncológicas | 71 | 16 | 15 |
+| Diabetes (os dois) | 12 | 5 | 5 |

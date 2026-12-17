@@ -2987,6 +2987,9 @@ Pedido do Jaderson: a Serena convida para os grupos quem conversa com ela e aind
    resumo vai para o Telegram (tópico 289).
 
 Quando a pessoa aparece no `grupos_membros` depois do convite, o convite ganha `entrou_em`.
+Até 17/12/2026 isso não funcionava: o `tel_norm` do `grupos_membros` ficava vazio nas linhas novas, e nenhum convite
+ganhou `entrou_em`. Corrigido com um gatilho no banco; ver `../grupos-whatsapp/README.md` ("Coleta dos grupos: o #2
+voltou"). Com a correção, 174 de 491 convites viraram entrada (35%).
 
 **Config (`serena_config`):**
 
