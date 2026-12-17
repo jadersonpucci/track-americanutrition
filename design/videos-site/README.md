@@ -13,6 +13,7 @@ Levantamento dos vídeos em uso no site (tema + mídia de produto):
 | LP Combo Protocolo Intenso (`snippets/lp-cmb-intenso.liquid`) | `assets/cmb-intenso-sq.mp4` | `tema-cmb-intenso-sq.mp4` (e `combo-intenso-1080.mp4`) |
 
 - Feitos no Higgsfield: quadro inicial com o frasco V7 (nano banana pro, 2K) e animação com Seedance 2.5 (1080p, 5s, sem áudio).
+- Green Propolis, Propolis Extract e V&M refeitos com câmera quase parada (o zoom do 1º lote cortava a base do frasco).
 - Convertidos para H.264 (o original da IA vem em HEVC, que nem todo navegador toca).
 - Na combo Intenso entrou o ImunoFosfo **Plus 180** (é o produto da combo); no vídeo antigo era o frasco comum.
 - `quadros/`: o quadro inicial de cada vídeo. `antes-depois-videos.mp4`: comparativo lado a lado.
