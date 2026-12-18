@@ -279,3 +279,7 @@ Correções em relação ao antigo:
 - Other ingredients no padrão da cápsula. O antigo citava "colorant", mas a cápsula não tem corante (Jaderson,
   18/12), então a lista padrão está certa.
 - Advertência própria de dose alta semanal: não tomar todo dia, não somar com outra vitamina D, cuidado com anticoagulantes (vitamina K).
+- Ajustes pedidos pelo Jaderson (18/12): nome mais encorpado com `nome_contorno: 7` (traço na cor do nome; a Condor
+  Medium continua texto vivo no Illustrator); `why_gap: 11` para o "GMP-certified facility" não encostar na linha;
+  faixa própria `faixa_desenho: "d3_semana"` (`faixaD3Semana` em `d3_faixa.js`): α-tocoferol (vitamina E, cromanol
+  + cauda fitila) à esquerda e "uma por semana" (7 dias numa linha, o do meio é um sol) à direita.

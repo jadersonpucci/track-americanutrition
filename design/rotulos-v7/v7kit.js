@@ -52,9 +52,9 @@ if (P.faixa_desenho === 'cardume') {
     const re = i === 0 ? /<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/ : /<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/;
     faixaBaixoProd = faixaBaixoProd.replace(re, grupo.replace(`id="molecula_${i + 1}"`, `id="cardume_${i + 1}"`));
   });
-} else if (P.faixa_desenho === 'd3') {
-  const { faixaD3 } = require('./d3_faixa.js');
-  const gs = faixaD3(P.vagas_faixa || [[335, 900], [1118, 1640]]);
+} else if (P.faixa_desenho === 'd3' || P.faixa_desenho === 'd3_semana') {
+  const { faixaD3, faixaD3Semana } = require('./d3_faixa.js');
+  const gs = (P.faixa_desenho === 'd3' ? faixaD3 : faixaD3Semana)(P.vagas_faixa || [[335, 900], [1118, 1640]]);
   faixaBaixoProd = faixaBaixoProd.replace(/<g id="molecula_1"[\s\S]*?(?=<g id="molecula_2")/, `<g id="colecalciferol">${gs[0]}</g>`)
     .replace(/<g id="molecula_2"[\s\S]*?(?=<g id="sombra_borda")/, `<g id="sol">${gs[1]}</g>`);
 } else if (P.faixa_desenho === 'lifehair') {
@@ -200,7 +200,7 @@ html,body{width:4252px;height:1985px;background:transparent;font-family:'InterT'
 .store{display:flex;gap:12px;align-items:center;border:1px solid ${T.LINE};border-radius:12px;padding:10px 14px;background:#fff}
 .store svg{width:30px;height:30px;flex:none;fill:none;stroke:${T.BRAND};stroke-width:2.4;stroke-linecap:round}
 .store p{font-size:13.5px;line-height:1.4;color:${T.TEXT}}
-.claims ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+.claims ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:${P.why_gap ?? 18}px;margin-top:6px}
 .claims li{display:flex;gap:10px;align-items:flex-start}
 .claims li svg{width:24px;height:24px;flex:none;margin-top:1px;fill:none;stroke:${T.BLUE};stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .claims li b{display:block;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;line-height:1.2}
@@ -246,12 +246,14 @@ function textosVivos() {
   const N = PAL.NOME, L = P.nome_linhas;
   let s = `<g id="textos_vivos">`;
   const TN = P.nome_tamanho || [264.2, 264.2], NC = P.cor_nome || N;
+  // nome_contorno: traço na cor do nome para encorpar a Condor Medium (continua texto vivo no Illustrator)
+  const NOME_TRACO = P.nome_contorno ? ` stroke="${NC}" stroke-width="${P.nome_contorno}" stroke-linejoin="round"` : '';
   // nome_cores: [[cor por letra da linha 1], [linha 2]] -> uma tspan por letra (ex.: Kids, letras coloridas)
   const linhaNome = (i) => { const txt = L[i], cs = P.nome_cores && P.nome_cores[i];
     return cs ? [...txt].map((ch, j) => `<tspan fill="${cs[j % cs.length]}">${esc(ch)}</tspan>`).join('') : esc(txt); };
   const NY = P.nome_y || [778, 1013];
-  s += `<text id="nome_linha_1" x="2159" y="${NY[0]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}">${linhaNome(0)}</text>`;
-  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}">${linhaNome(1)}</text>`;
+  s += `<text id="nome_linha_1" x="2159" y="${NY[0]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[0]}" fill="${NC}"${NOME_TRACO}>${linhaNome(0)}</text>`;
+  if (L[1]) s += `<text id="nome_linha_2" x="2159" y="${NY[1]}" text-anchor="middle" font-family="Condor-Medium, Condor" font-weight="500" font-size="${TN[1]}" fill="${NC}"${NOME_TRACO}>${linhaNome(1)}</text>`;
   if (!P.pilula_html) s += `<text id="pilula_texto" x="2147" y="1155" text-anchor="middle" font-family="${P.pilula_fonte || "MyriadPro-Black, 'Myriad Pro'"}" font-weight="${P.pilula_peso || 800}" font-size="${P.pilula_tamanho || 56.9}" fill="#F2F2F2">${esc(P.pilula)}</text>`;
   const FM = `font-family="MyriadPro-Black, 'Myriad Pro Black', 'Myriad Pro', Arial" font-weight="900"`;
   s += `<text id="exp" x="${P.exp_x || 3332}" y="1528" ${FM} font-size="${P.exp_fonte || 31.3}" fill="#000000">EXP: ${esc(P.validade)}</text>`;

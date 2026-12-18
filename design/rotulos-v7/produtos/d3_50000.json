@@ -113,7 +113,7 @@
   "validade": "12/2028",
   "lote": "5845D50US",
   "qr_lote_url": "https://americanutrition.com/pages/batch?l=5845D50US",
-  "faixa_desenho": "d3",
+  "faixa_desenho": "d3_semana",
   "marca_dagua": "sol",
   "cor_marca": "#FCEEE2",
   "marca_cy": 790,
@@ -127,5 +127,7 @@
   },
   "html_extra": "<div style=\"position:absolute;left:3501px;top:1690px;width:480px;text-align:center;color:#FFFFFF\"><div style=\"font-weight:800;font-size:42px;letter-spacing:7px;line-height:1\">D3 · K2 · A · E</div><div style=\"margin:10px auto 0;width:300px;height:2px;background:#F2C3A0\"></div><div style=\"font-weight:600;font-size:21px;letter-spacing:6px;margin-top:10px;color:#FCEBDD\">SUNSHINE VITAMIN</div><div style=\"font-style:italic;font-weight:400;font-size:22px;margin-top:8px;color:#F6D6BE\">50,000 IU · one capsule a week</div></div><div style=\"position:absolute;left:3069px;top:994px;font-weight:400;font-size:27px;line-height:1;color:#805234\">Distributed by:</div>",
   "gap_esq": 14,
-  "facts_col_qtd": 150
+  "facts_col_qtd": 150,
+  "nome_contorno": 7,
+  "why_gap": 11
 }
