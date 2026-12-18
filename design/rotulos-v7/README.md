@@ -263,3 +263,19 @@ Ajustes (16/12/2026): armazenamento embaixo em largura total; moléculas da faix
 `alarga.js` agora move a rede pontilhada inteira com o centro (antes rasgava a arte vetorial em L/C/R e esticava 30% a camada
 cinza da V7 — um `<g opacity>` com `<use>` de página inteira); no `refaz_largo.js` as duas camadas recebem a mesma transformação
 e a rede se ajusta sozinha ao vão entre as colunas (`rede.margem` 150).
+
+## D3 with K2, A and E 50,000 IU (18/12/2026) — `produtos/d3_50000.json`
+Feito a partir do D3 diário (mesma cor, faixa e marca-d'água). Rótulo antigo de referência em `oficiais/d3_50000_antigo.svg`.
+Saída: `saida/d3_50000/rotulo_d3_50000_v7.svg` + `previa_d3_50000.png`. UPC 1 99874 84347 6 (GTIN 00199874843476, lista GS1),
+lote 5845D50US, EXP 12/2028. Ícone da faixa = selo "D3 VITAMIN with K2, A and E" do rótulo antigo vetorizado (`assets/d3_50000_sol_logo.svg`).
+Decisões do Jaderson: **12 cápsulas** (o antigo dizia 30; Shopify e Serena já diziam 12), vitamina E **536 mg** mantida.
+Correções em relação ao antigo:
+- "UI" → "IU"; "50.000" → "50,000". Vitamina A e E só em unidades métricas (3,000 mcg RAE; 536 mg). A FDA só aceita UI
+  opcional entre parênteses para a vitamina D.
+- Saíram o "500 mg per caps" (não fecha com 536 mg de vitamina E por cápsula), o "Higher absorption", o logo da FDA e a
+  nota "Percent Daily values are based on a 2,000 calorie diet" (só vale quando a tabela tem macronutrientes).
+- Alegações de estrutura/função com asterisco e o aviso DSHEA completo ("These statements have not been evaluated…").
+- "Distribuited by" → "Distributed by:". Telefone e e-mail no padrão dos V7: +1 (347) 222-5493, contact@americanutrition.us.
+- Other ingredients no padrão da cápsula. O antigo citava "colorant" sem dizer qual; se a cápsula tiver corante, ele
+  precisa ser nomeado.
+- Advertência própria de dose alta semanal: não tomar todo dia, não somar com outra vitamina D, cuidado com anticoagulantes (vitamina K).
