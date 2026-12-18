@@ -79,3 +79,16 @@ HPMC no Vegano). Creatina e Life Protein seguem como "veganas" (falam do própri
   dizem "Use only as recommended by the company" e o do **Liquid não tem** essa frase (incluir na próxima impressão).
 - Texto "1.950 mg de fosfoetanolamina" não mexido.
 - Script: `troca_tabelas_doses.py` (pares com assert). Antes/depois em `antes-20261216/` e `depois-20261216/`.
+
+## Doses do Liquid e idade do Kids pelos rótulos novos (18/12/2026)
+
+Decisões do Jaderson, junto com a revisão dos rótulos (`design/rotulos-v7/oficiais/AUDITORIA_2026-12-18.md`):
+- **Liquid:** manutenção = **20 gotas 2x ao dia** (era 3x). A niacina fica em 33,6 mg/dia, abaixo do limite seguro de
+  35 mg. A fase **Leve** saiu, porque era igual (20 gotas 2x). O protocolo da LP ficou com 2 cartões (Reforço e
+  Manutenção, classe `phases duas`, 2 colunas no computador e 1 no celular). O **reforço continua** (20 gotas a cada 3h
+  por 7 dias), por decisão dele. Frasco = **~15 dias** (era ~10). Kits: Avulso ~15 dias, Kit 3 frascos ~45, Kit
+  Trimestral (6) ~90, Kit 9 frascos ~135. Os nomes "Mensal/Bimestral" saíram porque não batiam mais com a duração.
+- **Kids:** "a partir de **4 anos**" (era 3) na LP, na descrição do produto e no SEO.
+- A pergunta "Quem pode tomar" do Liquid continua dizendo crianças a partir de 7 anos (não mexido).
+- Script: `doses_rotulo_novo_20261218.py` (pares com assert). Antes/depois em `antes-20261218/` e `depois-20261218/`.
+  Conferido no ar: 200, sem "Liquid error", sem "3x ao dia", "10 dias", "Rotina leve" nem "a partir de 3 anos".

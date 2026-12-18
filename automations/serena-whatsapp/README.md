@@ -3620,3 +3620,19 @@ e apontar o nó "Graph: anuncio" para ela.
 **Diagnóstico:** `[Util] Evolution: mensagens vindas de anuncio (manual)` (`vIco9JfvbdICeRTf`) lê as últimas mensagens
 recebidas no Samuel e conta de onde vieram (`entryPointConversionSource`, `externalAdReply`). De 11 a 16/12 foram:
 160 por link wa.me, 21 pela busca do WhatsApp, 2 pelo perfil e nenhuma vinda de anúncio de WhatsApp.
+
+## Doses e composição pelos rótulos novos (18/12/2026)
+
+`base-revisao/doses-rotulo-novo-20261218.sql`, aplicado em `base_treinamento`, `system_prompt` e `documentos`. Cada
+chave tem backup `<chave>_bak_20261218`. O script confere cada trecho antes de trocar: se faltar um, nada muda.
+- **Liquid:** manutenção 20 gotas **2x ao dia** (era 3x). A Preventiva deixou de ser fase à parte, porque era a mesma
+  dose. O frasco rende ~15 dias, 2 frascos por mês, e 3 meses = **Kit 6** (R$ 617). Se o frasco do cliente disser 3x
+  (rótulo antigo), a Serena orienta 2x. O reforço (20 gotas a cada 3h por 7 dias) **ficou como estava**, por decisão
+  do Jaderson.
+- **Kids:** a partir de **4 anos**. Abaixo de 4 anos, só a cápsula do ImunoFosfo aberta, com o pediatra. O Liquid na
+  tabela infantil passou a começar em 4 anos.
+- **Composição** do Liquid, do Kids e do ImunoPet líquido pelas tabelas novas: complexo 700/500 mg, niacinamida,
+  metilcobalamina e cálcio, fósforo e zinco do próprio complexo. O zinco caiu de 14 mg para 1 / 0,7 mg. Saiu o
+  "Selo FDA".
+- Ficou de fora: o ImunoPet na base diz "máx. 15 gotas por dose, fase inicial 3x/dia", e o rótulo diz "máx. 15 gotas
+  por dia".
