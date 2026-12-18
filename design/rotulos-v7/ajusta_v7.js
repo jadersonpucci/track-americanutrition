@@ -8,6 +8,19 @@ const dir = __dirname, OF = path.join(dir, 'oficiais'), OUT = path.join(OF, 'aju
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 
 const CFG = {
+  // Propolis Extract: formas comuns (Jaderson, 18/12) para os nutrientes sem origem; mcg RAE e mg NE. Valores iguais.
+  propolis_extract: { src: 'propolis_extract_oficial.svg', nav: '#2F2207', linha: '#ECE0C9', txt: '#3B301A',
+    tab: { x: [117.4, 1161.5], topo: 319.5, fundoRegras: 1038.5, f: 23.6, apagar: [100, 320.2, 1185, 1105],
+      linhas: [['Vitamin A (as retinol)', '600 mcg RAE', '67 %'], ['Vitamin C (as ascorbic acid)', '90 mg', '100 %'],
+        ['Vitamin D3 (as cholecalciferol)', '50 mcg (2,000 IU)', '250 %'], ['Vitamin E (as tocopherol)', '5 mg', '33 %'],
+        ['Thiamin (as thiamine mononitrate)', '1.2 mg', '100 %'], ['Riboflavin', '1.3 mg', '100 %'],
+        ['Niacin (as niacinamide)', '8 mg NE', '50 %'], ['Vitamin B6 (as pyridoxine)', '1.3 mg', '76 %'],
+        ['Folate (240 mcg folic acid)', '400 mcg DFE', '100 %'], ['Vitamin B12 (as cobalamin)', '2.4 mcg', '100 %'],
+        ['Biotin (as D-biotin)', '30 mcg', '100 %'], ['Pantothenic Acid (as calcium pantothenate)', '2.5 mg', '50 %'],
+        ['Zinc (as zinc bisglycinate)', '7 mg', '64 %'], ['Selenium (as sodium selenite)', '34 mcg', '62 %'],
+        ['Propolis Extract', '650 mg', '†'], ['  Total Phenolic Compounds', '100 mg', '†']],
+      nota: '† Daily Value not established.' },
+    nome: [3060, 1000, 3600, 1070], dist: 'AUTO' },
   // Green Propolis: tabela já certa (vitamina E = 10 mg de vitamina E ativa, confirmado pelo Jaderson; riboflavina é a
   // própria fonte). Só o "Distributed by:".
   green_propolis: { src: 'green_propolis_oficial.svg', nome: [3060, 1000, 3600, 1070], dist: 'AUTO' },
@@ -62,6 +75,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     const w = (t, px, peso) => { ctx.font = `${peso} ${px}px InterT`; return ctx.measureText(t).width; };
     const T = (x, y, t, px, peso, anc, cor) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="InterT" font-weight="${peso}" font-size="${px.toFixed(3)}" fill="${cor}"${anc ? ` text-anchor="${anc}"` : ''}>${t.replace(/&/g, '&amp;')}</text>`;
     let s = '';
+    let p = 0, L = [];
     if (C.tab) {
     // ---- tabela ----
     const Tb = C.tab, f = Tb.f, k = f / 30.5, fh = 25.2 * k, fn = 24 * k, cap = 0.727 * f, gap = 22 * k;
@@ -73,13 +87,13 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     const ind = 34 * k;
     const quebra = (t, max) => { if (w(t, f, 400) <= max) return [t]; const i = t.indexOf(' ('); if (i > 0 && w(t.slice(0, i), f, 400) <= max && w(t.slice(i + 1), f, 400) <= max) return [t.slice(0, i), t.slice(i + 1)];
       const ps = t.split(' '); let a = ''; const o = []; for (const p of ps) { const c = a ? a + ' ' + p : p; if (w(c, f, 400) > max && a) { o.push(a); a = p; } else a = c; } o.push(a); return o; };
-    const L = Tb.linhas.map(r => { const sub = /^\s{2}/.test(r[0]); const t = r[0].trim(); return { sub, nome: quebra(t, nomeMax - (sub ? ind : 0)), q: r[1], dv: r[2] }; });
+    L = Tb.linhas.map(r => { const sub = /^\s{2}/.test(r[0]); const t = r[0].trim(); return { sub, nome: quebra(t, nomeMax - (sub ? ind : 0)), q: r[1], dv: r[2] }; });
     const hdrB1 = y0 + 14 * k + 0.727 * fh, hdrB2 = hdrB1 + 1.15 * fh, regra1 = hdrB2 + 12 * k, regra2 = regra1 + 2.3 * k + 9 * k;
     s += T(xAm, hdrB1, 'Amount', fh, 700, 'end', C.nav) + T(xAm, hdrB2, 'Per Serving', fh, 700, 'end', C.nav);
     s += T(xDV, hdrB1, '% Daily', fh, 700, 'end', C.nav) + T(xDV, hdrB2, 'Value', fh, 700, 'end', C.nav);
     s += R(regra1, 2.3 * k, C.nav) + R(regra2, 2.3 * k, C.nav);
     const extra = L.reduce((a, r) => a + r.nome.length - 1, 0) * 1.18 * f, ini = regra2 + 2.3 * k;
-    const p = (Tb.fundoRegras - ini - extra) / L.length;
+    p = (Tb.fundoRegras - ini - extra) / L.length;
     let y = ini;
     L.forEach((r, i) => { const h = p + (r.nome.length - 1) * 1.18 * f, lh = cap + (r.nome.length - 1) * 1.18 * f, bl = y + (h - lh) / 2 + cap;
       r.nome.forEach((t, j) => { s += T(xL + 3 * k + (r.sub ? ind : 0), bl + j * 1.18 * f, t, f, 400, '', C.nav); });
@@ -98,7 +112,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     // ---- Distributed by ----
     const fd = nome.h * 0.98; s += T(nome.x, nome.y - fd * 0.55, 'Distributed by:', fd, 400, '', C.dist);
     document.getElementById('s').innerHTML = s;
-    return { p: typeof p === 'number' ? p : 0, linhasIngr: linhas.length, nomeLinhas: typeof L !== 'undefined' ? L.map(r => r.nome.length) : [] };
+    return { p, linhasIngr: linhas.length, nomeLinhas: L.map(r => r.nome.length) };
   }, { C, nome });
   const pdf = path.join(TMP, 'om.pdf'); await pc.pdf({ path: pdf, width: Math.ceil(W) + 'px', height: Math.ceil(H) + 'px', pageRanges: '1' }); await pc.close();
   const raw = pdf.replace(/\.pdf$/, '.raw.svg'); execFileSync('pdftocairo', ['-svg', pdf, raw]);
