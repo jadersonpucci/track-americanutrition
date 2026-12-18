@@ -1,0 +1,105 @@
+# Auditoria dos 14 rótulos oficiais (18/12/2026)
+
+Conferidos os arquivos desta pasta (os 14 da tabela do `README.md`), renderizados em alta resolução. Base: FDA,
+21 CFR 101.36 (Supplement Facts), 101.5 (nome do responsável) e 101.17(e) (ferro), conferida no texto da norma
+(Cornell LII). Também GS1 e FALCPA (alergênicos). Não é parecer jurídico. Os pontos de Anvisa, MAPA e do
+ingrediente principal pedem um consultor regulatório.
+
+## O que está certo em todos
+
+- %VD batem com os valores da FDA em todas as tabelas (todas as linhas recalculadas).
+- Ordem dos nutrientes no padrão FDA (A, C, D, E, tiamina... cálcio, ferro, iodo, magnésio, zinco...).
+- Dígito verificador de todos os UPC confere, e os números impressos batem com os arquivos.
+- EXP 12/2028 e lote em todos.
+- Advertência do ferro (Life Hair, Vitamins & Minerals) com o texto da 101.17(e).
+- Alergia a produtos das abelhas nas duas própolis.
+- Aviso da FDA (DSHEA) presente onde há alegação com asterisco.
+- Quantidade líquida no painel frontal.
+- Endereço e telefone nos EUA (exigido para relato de evento adverso).
+
+## A. Corrigir antes de imprimir
+
+### A1. Letra da tabela abaixo do mínimo (todos os 14)
+
+Medido no tamanho real de impressão (altura da maiúscula, margem de erro de uns 15%):
+
+| Rótulo | Tamanho real | Área aprox. | Mínimo FDA | Medido |
+|---|---|---|---|---|
+| ImunoFosfo 90/60/Phase One/Vegan, D3, Omega 3, Green Propolis | 150 × 70 mm | 16,3 pol² | 6 pt | 3,1 a 3,3 pt |
+| Life Hair (15 ingredientes), Propolis Extract (16), Vitamins & Minerals (22) | 150 × 70 mm | 16,3 pol² | 4,5 pt (mais de 8 ingredientes e menos de 20 pol²) | 2,5 a 3,0 pt |
+| ImunoFosfo Plus | 210 × 75 mm | 24,4 pol² | 6 pt | 3,9 pt |
+| Kids, Liquid, ImunoPet | 115 × 45 mm | 8,0 pol² | 4,5 pt | cerca de 4,1 pt |
+
+Regra: 101.36(e) (8 pt) e (i)(2) (pacotes pequenos). A área conta toda a superfície que pode ter rótulo; o rótulo foi
+usado como aproximação. Para chegar ao mínimo, a tabela precisa de cerca do dobro do tamanho atual nos rótulos V7.
+
+### A2. Tabela do ImunoFosfo em cápsulas (90, 60, Phase One, Vegan, Plus)
+
+- Valores **por cápsula** com porção de 3 (ou 6) cápsulas. A FDA exige "Amount Per Serving"; por cápsula só como
+  coluna extra à direita (101.36(b)(2)(i)(A) e (e)(9)(i)). Por porção de 3 cápsulas: cálcio 897,6 mg 69%,
+  fósforo 864,3 mg 69%, magnésio 165 mg 39%, zinco 23,1 mg 210%. Phase One (6 cápsulas): o dobro.
+- "Calories 0" não pode aparecer (101.36(b)(2)(i): nutriente que pode ser declarado como zero não é declarado).
+- "Proprietary blend: 650 mg per caps": vitaminas e minerais com %VD ficam fora do blend, na lista normal
+  (101.36(c)(1)). Do jeito que está, a tabela é uma lista de minerais com um título de blend.
+
+### A3. Origem dos ingredientes não declarada
+
+Cada nutriente precisa da fonte, na tabela ("as ...") ou na lista de ingredientes (101.36(d)). Faltam:
+- **Linha ImunoFosfo** (cápsulas, Kids, Liquid, Pet): de onde vêm o cálcio e o fósforo (nas líquidas também a niacina e
+  a B12). O ingrediente que fornece cálcio e fósforo não aparece em nenhum lugar do rótulo.
+- **Vitamins & Minerals:** só o folato tem fonte (ácido fólico). Os outros 21 nutrientes não têm.
+- **Life Hair:** tiamina, riboflavina, niacina, biotina, ferro, zinco, selênio, silício.
+- **Propolis Extract:** tiamina, riboflavina, niacina, biotina, zinco, selênio.
+- **Green Propolis:** riboflavina.
+
+### A4. Falta "Distributed by" (11 rótulos)
+
+Nos rótulos V7 (ImunoFosfo 90/60/Phase One/Vegan/Plus, D3, Life Hair, Omega 3, Green Propolis, Propolis Extract,
+Vitamins & Minerals) aparece só "AMERICA NUTRITION L.S. LLC". Quem não fabrica precisa da qualificação
+("Distributed by" ou "Manufactured for"), pela 101.5(c). Kids, Liquid e ImunoPet já têm.
+
+### A5. Omega 3: espécie do peixe
+
+"Contains: fish" precisa nomear a espécie (ex.: "Contains: fish (anchovy, sardine)"), pela FALCPA.
+
+### A6. Doses acima do limite seguro (UL)
+
+- **Phase One:** 6 cápsulas por dia = **46,2 mg de zinco por dia** (UL de adulto: 40 mg).
+- **Liquid:** 3 mL por dia = **50,4 mg de niacina por dia** (UL de niacina suplementar: 35 mg).
+- **Kids:** "3 anos ou mais", mas os %VD são de adulto e 4+ anos. Para quem tem 3 anos a FDA pede a coluna de
+  1 a 3 anos (101.36(b)(2)(iii)), e 12 mg de niacina passam do UL de 1 a 3 anos (10 mg). Caminho mais simples:
+  "Children 4 years and older".
+
+### A7. Mesmo código de barras para quantidades diferentes
+
+ImunoFosfo 42, 60, 90 e 180 cápsulas usam o mesmo UPC 199284665736. Pela GS1, quantidade líquida diferente pede
+GTIN diferente (o caixa e os marketplaces tratam como o mesmo item). Vegan já tem o próprio.
+
+## B. Ajustes menores
+
+- Unidades da FDA: vitamina A em **mcg RAE** (D3, Life Hair, Propolis Extract, Vitamins & Minerals); niacina em
+  **mg NE** (Life Hair, Propolis Extract, Vitamins & Minerals, Kids, Liquid).
+- Green Propolis: "10 mg vitamin E (as dl-alpha tocopheryl acetate)" dá 67% só se os 10 mg forem de alfa-tocoferol.
+  Se forem 10 mg do composto sintético, equivalem a cerca de 4,5 mg (30%). Conferir com o fornecedor.
+- Liquid: "ONCE OPENED ,CONSUME" (espaço antes da vírgula) e falta o ponto depois de "MOISTURE". O Kids também está
+  sem o ponto depois de "MOISTURE".
+- Kids: "60 DAYs." e "Niacin(Vitamin B3)" (mantidos por decisão de 16/12).
+- ImunoFosfo Plus: a fórmula é idêntica à do 90 (650 mg por cápsula, mesma tabela). "Plus" sugere fórmula reforçada.
+- Códigos do Omega 3 (199877010257) e do Propolis Extract (199284325487): o último dígito foi calculado aqui.
+  Confirmar na GS1 que esses GTINs estão cadastrados.
+- Logo MEG-3 no Omega 3: é marca de um fornecedor de óleo de peixe. Usar só se o óleo for MEG-3 e houver autorização.
+- "GMP certified", "Lab tested every batch", "Purity report for every batch", "Nano micronized/Nanotechnology",
+  "Made in USA" (regra da FTC: tudo ou quase tudo nos EUA): ter os documentos que comprovam.
+- Alegações com asterisco (D3, Life Hair, Omega 3, Green Propolis, Propolis Extract, Vitamins & Minerals): a FDA pede
+  notificação em até 30 dias depois de começar a vender (101.93).
+
+## C. Fora da arte: decisões regulatórias
+
+- **Anvisa:** os rótulos estão em inglês, no padrão americano. Para venda a partir de estoque no Brasil, a Anvisa
+  pede rótulo em português, tabela nutricional brasileira, dados do importador e só ingredientes e alegações da lista
+  permitida para suplementos. A fosfoetanolamina não está nessa lista. Isso não se resolve no desenho do rótulo.
+- **ImunoPet:** nos EUA, suplemento animal não é "dietary supplement" (DSHEA vale só para humanos) e "Pet Supplement
+  Facts" não é formato oficial (referência: NASC e AAFCO). No Brasil, produto para animais é com o MAPA.
+- **Ingrediente principal da linha ImunoFosfo:** a tabela mostra cálcio, fósforo, magnésio e zinco e não diz de que
+  ingrediente vêm cálcio e fósforo (A3). Pela FDA, todo ingrediente dietético precisa ser declarado. Se for
+  fosfoetanolamina, ela precisa aparecer, e pode exigir notificação de novo ingrediente (NDI).
