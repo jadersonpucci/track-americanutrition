@@ -33,7 +33,7 @@ const CFG = {
     mover: [{ reg: [3, 76, 52, 80], alvo: 'titulo' }],          // "— OTHER INGREDIENTS" (desce junto com a caixa)
     apagar: [[3, 81, 99, 86.5, 'texto'], [3, 88.2, 100, 97, 'armazenamento']],
     ingredientes: { x: 4, w: 94, f: 3.4, cor: '#22304F', texto: INGR(false) },
-    armaz: { x: 15, y: [106.4, 110.9], f: 2.9, cor: '#FFFFFF', sol: { cx: 9.2, cy: 108.6, r: 1.25, raio: 3.1 },
+    armaz: { x: 15, y: [108.3, 111.8], f: 2.75, cor: '#FFFFFF', sol: { cx: 9.4, cy: 109.6, r: 1.1, raio: 2.8 },
       linhas: ['STORE AWAY FROM LIGHT, HEAT AND MOISTURE.', 'ONCE OPENED, CONSUME WITHIN 60 DAYS.'] },
     troca_digito: { faixa: [224, 11, 322, 15], de_indice: 18, molde_indice: 7 },   // "3 times" -> "2 times" (copia o "2" de "20 drops")
     limite_texto: 99, ingr_topo: 81.6
