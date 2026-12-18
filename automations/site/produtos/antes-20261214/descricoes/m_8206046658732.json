@@ -1,0 +1,30 @@
+{
+ "metafields": [
+  {
+   "id": 28369461969068,
+   "namespace": "global",
+   "key": "title_tag",
+   "value": "Life Gummy - Creatina em Gomas | Mais Energia e Memória com Sabor e Praticidade",
+   "description": null,
+   "owner_id": 8206046658732,
+   "created_at": "2025-04-15T10:39:14-03:00",
+   "updated_at": "2025-04-15T10:39:14-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/28369461969068"
+  },
+  {
+   "id": 28369462001836,
+   "namespace": "global",
+   "key": "description_tag",
+   "value": "A creatina em gomas da America Nutrition é ideal para quem busca mais saúde, energia e foco, com sabor delicioso e sem complicações.",
+   "description": null,
+   "owner_id": 8206046658732,
+   "created_at": "2025-04-15T10:39:14-03:00",
+   "updated_at": "2025-04-15T10:39:14-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/28369462001836"
+  }
+ ]
+}

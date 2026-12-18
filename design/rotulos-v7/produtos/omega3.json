@@ -1,0 +1,136 @@
+{
+  "slug": "omega3",
+  "cor": {
+    "hue": 167,
+    "escurece": 0.72,
+    "satMax": 0.6
+  },
+  "nome_linhas": [
+    "ΩMEGA 3",
+    "FISH OIL"
+  ],
+  "pilula": "WITH VITAMIN E",
+  "tarja": "OMEGA 3",
+  "cards": [
+    {
+      "v": "60",
+      "u": "",
+      "k": "Softgels"
+    },
+    {
+      "v": "1,000",
+      "u": "mg",
+      "k": "Per softgel"
+    },
+    {
+      "v": "900",
+      "u": "mg",
+      "k": "EPA + DHA"
+    }
+  ],
+  "facts": {
+    "porcao": "Serving Size: 2 Softgels",
+    "porcoes": "Servings per Container: 30",
+    "cabecalho_esq": "",
+    "linhas": [
+      [
+        "Calories",
+        "20",
+        ""
+      ],
+      [
+        "Total Fat",
+        "2 g",
+        "3 %**"
+      ],
+      [
+        "Vitamin E (as [VITAMIN E FORM])",
+        "10 mg",
+        "67 %"
+      ],
+      [
+        "Fish Oil",
+        "2,000 mg",
+        "†"
+      ],
+      [
+        "  EPA (eicosapentaenoic acid)",
+        "540 mg",
+        "†"
+      ],
+      [
+        "  DHA (docosahexaenoic acid)",
+        "360 mg",
+        "†"
+      ]
+    ],
+    "notas": [
+      "** Percent Daily Values are based on a 2,000 calorie diet.  † Daily Value not established."
+    ]
+  },
+  "blocos": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "Gelatin (softgel), glycerin, purified water, enteric coating (methacrylic acid–methyl methacrylate copolymer, polyethylene glycol). <b>Contains: fish.</b> May contain crustaceans, soy, milk and pine nut."
+    },
+    {
+      "titulo": "Suggested use",
+      "texto": "Adults: take 2 softgels per day. Do not exceed the suggested amount."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "Consult your healthcare professional before taking this supplement if you are pregnant, lactating, taking any medication (especially anticoagulants) or have any medical condition. Keep out of reach of children."
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "why_titulo": "Why Omega 3",
+  "why": [
+    [
+      "EPA + DHA",
+      "900 mg per serving"
+    ],
+    [
+      "Triglycerides",
+      "Helps maintain healthy levels*"
+    ],
+    [
+      "With vitamin E",
+      "67% DV per serving"
+    ],
+    [
+      "Enteric coating",
+      "Dissolves in the intestine"
+    ],
+    [
+      "Made in the USA",
+      "GMP-certified facility"
+    ],
+    [
+      "2 softgels a day",
+      "Part of your daily routine"
+    ]
+  ],
+  "aviso": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. It should not be used as a substitute for a varied diet.",
+  "codigo_barras": "7898670102512",
+  "validade": "12/2028",
+  "lote": "5687US",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=5687US",
+  "selo_faixa": {
+    "svg": "assets/meg3_vetor.svg",
+    "largura": 400,
+    "cx": 3741,
+    "cy": 1772
+  },
+  "gap_esq": 10,
+  "moleculas": [
+    "EPA",
+    "DHA"
+  ],
+  "faixa_desenho": "cardume",
+  "nome_tamanho": [
+    237.26,
+    264.2
+  ],
+  "cor_nome": "#006050",
+  "cor_tarja": "#196655"
+}

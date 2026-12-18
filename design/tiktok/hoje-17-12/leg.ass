@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,76,&H00FFFFFF,&H00FFFFFF,&H38000000,&H38000000,-1,0,0,0,100,100,0,0,3,16,0,2,90,90,520,1
+
+Style: Top,Inter Display Black,96,&H0000D7FF,&H0000D7FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,7,3,8,70,70,230,1
+Style: Top2,Inter Display Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,6,3,8,70,70,360,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.88,Cap,,0,0,0,,{\fad(60,0)}PARA TUDO!
+Dialogue: 0,0:00:00.88,0:00:01.96,Cap,,0,0,0,,{\fad(60,0)}VOCÊ SABE SE
+Dialogue: 0,0:00:01.96,0:00:02.92,Cap,,0,0,0,,{\fad(60,0)}O SEU IMUNOFOSFO
+Dialogue: 0,0:00:02.92,0:00:03.92,Cap,,0,0,0,,{\fad(60,0)}É ORIGINAL?
+Dialogue: 0,0:00:03.92,0:00:05.12,Cap,,0,0,0,,{\fad(60,0)}FAZ ESSE TESTE:
+Dialogue: 0,0:00:05.12,0:00:05.92,Cap,,0,0,0,,{\fad(60,0)}APONTA A CÂMERA
+Dialogue: 0,0:00:05.92,0:00:06.72,Cap,,0,0,0,,{\fad(60,0)}DO CELULAR NO
+Dialogue: 0,0:00:06.72,0:00:08.28,Cap,,0,0,0,,{\fad(60,0)}QR CODE DO RÓTULO…
+Dialogue: 0,0:00:08.28,0:00:09.20,Cap,,0,0,0,,{\fad(60,0)}E PRONTO!
+Dialogue: 0,0:00:09.20,0:00:10.00,Cap,,0,0,0,,{\fad(60,0)}PRODUTO,
+Dialogue: 0,0:00:10.00,0:00:10.72,Cap,,0,0,0,,{\fad(60,0)}LOTE,
+Dialogue: 0,0:00:10.72,0:00:12.32,Cap,,0,0,0,,{\fad(60,0)}VALIDADE E SITUAÇÃO,
+Dialogue: 0,0:00:12.32,0:00:13.20,Cap,,0,0,0,,{\fad(60,0)}NA HORA.
+Dialogue: 0,0:00:13.20,0:00:14.56,Cap,,0,0,0,,{\fad(60,0)}FRASCO ORIGINAL MOSTRA
+Dialogue: 0,0:00:14.56,0:00:15.52,Cap,,0,0,0,,{\fad(60,0)}TUDO ISSO.
+Dialogue: 0,0:00:15.52,0:00:16.36,Cap,,0,0,0,,{\fad(60,0)}SALVA ESSE VÍDEO
+Dialogue: 0,0:00:16.36,0:00:16.96,Cap,,0,0,0,,{\fad(60,0)}E CONFERE O
+Dialogue: 0,0:00:16.96,0:00:17.84,Cap,,0,0,0,,{\fad(60,0)}SEU!
+Dialogue: 1,0:00:00.00,0:00:02.30,Top,,0,0,0,,{\fscx60\fscy60\t(0,180,\fscx105\fscy105)\t(180,280,\fscx100\fscy100)}TESTE DE 10 SEGUNDOS
+Dialogue: 1,0:00:00.25,0:00:02.30,Top2,,0,0,0,,{\fad(120,0)}SEU FRASCO É ORIGINAL?
+Dialogue: 1,0:00:15.45,0:00:18.00,Top,,0,0,0,,{\fscx60\fscy60\t(0,180,\fscx105\fscy105)\t(180,280,\fscx100\fscy100)}SALVA ESSE VÍDEO
+Dialogue: 1,0:00:15.70,0:00:18.00,Top2,,0,0,0,,{\fad(120,0)}E CONFERE O SEU HOJE

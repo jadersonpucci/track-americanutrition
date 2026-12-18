@@ -1,0 +1,17 @@
+{
+ "metafields": [
+  {
+   "id": 28223755321516,
+   "namespace": "global",
+   "key": "description_tag",
+   "value": "ImunoFosfo Liquid é um suplemento em versão líquida que apoia a imunidade e o bem-estar, com alta absorção e fórmula segura, produzido nos EUA",
+   "description": null,
+   "owner_id": 8006262554796,
+   "created_at": "2025-03-25T11:51:28-03:00",
+   "updated_at": "2025-03-25T11:51:28-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/28223755321516"
+  }
+ ]
+}

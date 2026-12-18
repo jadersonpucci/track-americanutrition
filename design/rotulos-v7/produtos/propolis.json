@@ -1,0 +1,161 @@
+{
+  "slug": "propolis",
+  "cor": {
+    "hue": 136,
+    "escurece": 0.72,
+    "satMax": 0.42
+  },
+  "nome_linhas": [
+    "GREEN",
+    "PROPOLIS"
+  ],
+  "nome_tamanho": [
+    264.2,
+    236.0
+  ],
+  "cor_nome": "#2F6B45",
+  "cor_tarja": "#3E7A52",
+  "pilula": "PREMIUM · VITAMINS C, E & B2",
+  "pilula_tamanho": 44,
+  "tarja": "GREEN PROPOLIS",
+  "cards": [
+    {
+      "v": "60",
+      "u": "",
+      "k": "Capsules"
+    },
+    {
+      "v": "450",
+      "u": "mg",
+      "k": "Propolis extract"
+    },
+    {
+      "v": "240",
+      "u": "mg",
+      "k": "Phenolics"
+    }
+  ],
+  "facts": {
+    "porcao": "Serving Size: 2 Capsules",
+    "porcoes": "Servings per Container: 30",
+    "cabecalho_esq": "",
+    "linhas": [
+      [
+        "Vitamin C (as ascorbic acid)",
+        "200 mg",
+        "222 %"
+      ],
+      [
+        "Vitamin E (as dl-alpha tocopheryl acetate)",
+        "10 mg",
+        "67 %"
+      ],
+      [
+        "Riboflavin (vitamin B2)",
+        "1.5 mg",
+        "115 %"
+      ],
+      [
+        "Zinc (as zinc bisglycinate)",
+        "7 mg",
+        "64 %"
+      ],
+      [
+        "Selenium (as sodium selenite)",
+        "34 mcg",
+        "62 %"
+      ],
+      [
+        "Green Propolis Extract (dry)",
+        "450 mg",
+        "†"
+      ],
+      [
+        "  Total Phenolic Compounds",
+        "240 mg",
+        "†"
+      ]
+    ],
+    "notas": [
+      "† Daily Value not established."
+    ]
+  },
+  "blocos": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "Gelatin (capsule), glycerin and microcrystalline cellulose."
+    },
+    {
+      "titulo": "Suggested use",
+      "texto": "Adults: take 2 capsules per day. Do not exceed the suggested amount."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "<b>Contains propolis (bee product).</b> Do not use if allergic to bee products. Consult your healthcare professional before use if pregnant, lactating, on medication or with a medical condition. Keep out of reach of children."
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "why_titulo": "Why Green Propolis",
+  "why": [
+    [
+      "Green propolis",
+      "450 mg extract per serving"
+    ],
+    [
+      "Phenolic compounds",
+      "240 mg per serving"
+    ],
+    [
+      "Immune support*",
+      "Vitamin C, zinc & selenium"
+    ],
+    [
+      "Antioxidants*",
+      "Vitamins C & E"
+    ],
+    [
+      "Made in the USA",
+      "GMP-certified facility"
+    ],
+    [
+      "2 capsules a day",
+      "Part of your daily routine"
+    ]
+  ],
+  "aviso": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. It should not be used as a substitute for a varied diet.",
+  "codigo_barras": "00199284381841",
+  "validade": "12/2028",
+  "lote": "8547US",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=8547US",
+  "faixa_desenho": "propolis",
+  "marca_dagua": "favo",
+  "cor_marca": "#DCE9DF",
+  "icone_faixa": {
+    "svg": "assets/abelha_favo.svg",
+    "altura": 190,
+    "cx": 220,
+    "cy": 1765,
+    "opacidade": 0.6
+  },
+  "html_extra": "<div style=\"position:absolute;left:3501px;top:1690px;width:480px;text-align:center;color:#FFFFFF\"><div style=\"font-weight:800;font-size:40px;letter-spacing:7px;line-height:1\">GREEN PROPOLIS</div><div style=\"margin:10px auto 0;width:300px;height:2px;background:#9FB3A6\"></div><div style=\"font-weight:600;font-size:21px;letter-spacing:8px;margin-top:10px;color:#E6EDE8\">EXTRACT</div><div style=\"font-style:italic;font-weight:400;font-size:22px;margin-top:8px;color:#C9D6CD\">from Baccharis dracunculifolia</div></div>",
+  "gap_esq": 12,
+  "tarja_rep": 11,
+  "pilula_largura": 690,
+  "pilula_html": "<div style=\"position:absolute;left:1797.0px;top:1094px;width:700px;height:86px;border-radius:43px;background:#1E4A30;display:flex;align-items:center;overflow:hidden;box-shadow:inset 0 0 0 3px #C9A253\">\n<div style=\"height:100%;padding:0 30px 0 38px;display:flex;align-items:center;background:linear-gradient(180deg,#F6E7B8 0%,#DDBB6E 45%,#B8893D 100%);border-radius:43px 0 0 43px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)\"><span style=\"font-weight:900;font-size:30px;letter-spacing:7px;color:#1E4A30;padding-right:22px\">PREMIUM</span></div>\n<div style=\"flex:1;text-align:center;font-weight:800;font-size:30px;letter-spacing:3px;color:#FFFFFF;padding-right:10px\">VITAMINS C, E &amp; B2</div></div>",
+  "pilula_html55": "<div style=\"position:absolute;left:64mm;top:28.7mm;width:42mm;height:4.4mm;border-radius:2.2mm;background:#1E4A30;border:0.5pt solid #C9A253;display:flex;align-items:center;overflow:hidden\"><div style=\"height:100%;padding:0 3.2mm 0 3mm;display:flex;align-items:center;background:linear-gradient(180deg,#F6E7B8 0%,#DDBB6E 45%,#B8893D 100%);clip-path:polygon(0 0,100% 0,86% 100%,0 100%)\"><span style=\"font-weight:900;font-size:6.4pt;letter-spacing:1.3pt;color:#1E4A30\">PREMIUM</span></div><div style=\"flex:1;text-align:center;font-weight:800;font-size:6.4pt;letter-spacing:0.4pt;color:#FFFFFF;padding-right:1mm;white-space:nowrap\">VITAMINS C, E &amp; B2</div></div>",
+  "r55": {
+    "vagas": [
+      [
+        130,
+        700
+      ],
+      [
+        1310,
+        1840
+      ]
+    ],
+    "netq_html": "<div class=\"netq\" style=\"left:58.6mm;width:18.4mm;top:44.6mm\"><div style=\"font-size:8pt;letter-spacing:0.2pt;white-space:nowrap\">60 CAPSULES</div><div style=\"font-size:5pt;font-weight:600;color:#D7E6DC;margin-top:0.5mm;letter-spacing:0.4pt\">500 mg EACH</div></div><div class=\"netq\" style=\"left:93.2mm;width:18.4mm;top:44.9mm\"><div style=\"font-size:6pt;letter-spacing:0.4pt;white-space:nowrap\">GREEN PROPOLIS</div><div style=\"font-size:5pt;font-weight:600;color:#D7E6DC;margin-top:0.5mm;letter-spacing:0.5pt;white-space:nowrap\">EXTRACT · 450 mg</div></div>",
+    "tarja_rep": 9
+  },
+  "faixa_vaga2": "favo_mel"
+}

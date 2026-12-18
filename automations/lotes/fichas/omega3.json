@@ -1,0 +1,36 @@
+{
+  "slug": "omega3",
+  "nome": "Omega 3 Fish Oil",
+  "subtitulo": "Com vitamina E · 60 cápsulas softgel",
+  "descricao": "Óleo de peixe concentrado, fonte dos ácidos graxos ômega-3 EPA e DHA, com vitamina E. Cápsulas softgel com revestimento entérico, fabricadas nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/Mockup---Omega3-2025.jpg?v=1750164299",
+  "loja": "https://www.americanutrition.com/products/omega-3-meg3",
+  "cor": "#1F5D4F",
+  "tabela": {
+    "porcao": "Porção: 2 cápsulas softgel · Porções por embalagem: 30",
+    "colunas": ["Quantidade por porção", "% VD"],
+    "linhas": [
+      ["Calorias", "20 kcal", ""],
+      ["Gorduras totais", "2 g", "3 %**"],
+      ["Vitamina E", "10 mg", "67 %"],
+      ["Óleo de peixe", "2.000 mg", "†"],
+      ["  EPA (ácido eicosapentaenoico)", "540 mg", "†"],
+      ["  DHA (ácido docosahexaenoico)", "360 mg", "†"]
+    ],
+    "notas": ["** Percentual de valores diários com base em uma dieta de 2.000 kcal.", "† Valor diário não estabelecido."]
+  },
+  "destaques": [
+    ["EPA + DHA", "900 mg de ômega-3 por porção."],
+    ["Triglicerídeos", "O consumo de ácidos graxos ômega-3 auxilia na manutenção de níveis saudáveis de triglicerídeos, desde que associado a uma alimentação equilibrada e hábitos de vida saudáveis."],
+    ["Vitamina E", "67% do valor diário por porção."],
+    ["Revestimento entérico", "Cápsula feita para se dissolver no intestino."],
+    ["Fabricado nos EUA", "Em fábrica com certificação GMP."],
+    ["2 cápsulas ao dia", "Parte da sua rotina."]
+  ],
+  "ingredientes": "Óleo de peixe, gelatina (cápsula), glicerina, água purificada, vitamina E, revestimento entérico (copolímero de ácido metacrílico e metacrilato de metila, polietilenoglicol).",
+  "alergenicos": "ALÉRGICOS: CONTÉM PEIXE. PODE CONTER CRUSTÁCEOS, SOJA, LEITE E PINOLI.",
+  "uso": "Adultos: 2 cápsulas softgel por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos (principalmente anticoagulantes) ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}

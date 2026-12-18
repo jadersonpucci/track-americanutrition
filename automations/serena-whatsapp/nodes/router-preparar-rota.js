@@ -20,7 +20,13 @@ const ROTAS = {
   consultar_memoria: 'serena-memoria-consultar',
   gerar_boleto: 'serena-gerar-boleto',
   gerar_pix: 'serena-gerar-pix',
-  gerenciar_assinatura: 'serena-assinatura'
+  gerenciar_assinatura: 'serena-assinatura',
+  consultar_estrelas: 'serena-estrelas',
+  resgatar_estrelas: 'serena-resgatar-estrelas',
+  // 30/11/2026: pedido simples do cliente vira nota no pedido, sem passar para a equipe ([Serena Tool] Anotar Pedido)
+  anotar_pedido: 'serena-anotar-pedido',
+  // 12/12/2026: data combinada com o cliente vira retorno agendado ([Serena Tool] Agendar Retorno, XMRwzcay456cJS6Q)
+  agendar_retorno: 'serena-agendar-retorno'
 };
 
 const acao = (body.acao || '').toString().trim().toLowerCase();
@@ -42,7 +48,7 @@ if (dadosRaw) {
 
 // Compatibilidade: se vierem campos soltos no body (sem usar 'dados'), aproveita.
 // 'canal' (whatsapp/instagram/messenger) vem do Core e define a tag do pedido na Shopify (WPP etc.).
-const camposSoltos = ['nome_produto','cep','itens_str','numero_pedido','telefone','email','desconto_percentual','rua','numero','bairro','cidade','estado','complemento','rastreio','codigo_rastreio','servico','nome','contact_id','first_name','action','produtos','tipo','nome_cliente','motivo','tentado','cpf','documento','uf','canal'];
+const camposSoltos = ['nome_produto','cep','itens_str','numero_pedido','telefone','email','desconto_percentual','rua','numero','bairro','cidade','estado','complemento','rastreio','codigo_rastreio','servico','nome','contact_id','first_name','action','produtos','tipo','nome_cliente','motivo','tentado','cpf','documento','uf','canal','whatsapp','pct','confirmado','observacao'];
 for (const c of camposSoltos) {
   if (body[c] !== undefined && payload[c] === undefined) {
     payload[c] = body[c];

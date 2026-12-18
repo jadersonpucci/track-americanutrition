@@ -1,0 +1,133 @@
+{
+  "slug": "propolis_extract",
+  "nome": "Propolis Extract",
+  "subtitulo": "Extrato de própolis com complexo B, A, C, D e E · 60 cápsulas",
+  "descricao": "Extrato de própolis, a resina que as abelhas recolhem das plantas para proteger a colmeia, fonte de compostos fenólicos. Combinado com vitaminas do complexo B, vitaminas A, C, D3 e E, zinco e selênio. Fabricado nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/PROPOLIS-MICK.jpg?v=1736989296",
+  "loja": "https://www.americanutrition.com/products/propolis-extract",
+  "cor": "#9A6206",
+  "tabela": {
+    "porcao": "Porção: 2 cápsulas · Porções por embalagem: 30",
+    "colunas": [
+      "Quantidade por porção",
+      "% VD"
+    ],
+    "linhas": [
+      [
+        "Vitamina A (retinol)",
+        "600 mcg",
+        "67 %"
+      ],
+      [
+        "Vitamina C (ácido ascórbico)",
+        "90 mg",
+        "100 %"
+      ],
+      [
+        "Vitamina D3 (colecalciferol)",
+        "50 mcg (2.000 UI)",
+        "250 %"
+      ],
+      [
+        "Vitamina E (tocoferol)",
+        "5 mg",
+        "33 %"
+      ],
+      [
+        "Tiamina (vitamina B1)",
+        "1,2 mg",
+        "100 %"
+      ],
+      [
+        "Riboflavina (vitamina B2)",
+        "1,3 mg",
+        "100 %"
+      ],
+      [
+        "Niacina (vitamina B3)",
+        "8 mg",
+        "50 %"
+      ],
+      [
+        "Vitamina B6 (piridoxina)",
+        "1,3 mg",
+        "76 %"
+      ],
+      [
+        "Folato (240 mcg de ácido fólico)",
+        "400 mcg DFE",
+        "100 %"
+      ],
+      [
+        "Vitamina B12 (cobalamina)",
+        "2,4 mcg",
+        "100 %"
+      ],
+      [
+        "Biotina",
+        "30 mcg",
+        "100 %"
+      ],
+      [
+        "Ácido pantotênico (pantotenato de cálcio)",
+        "2,5 mg",
+        "50 %"
+      ],
+      [
+        "Zinco",
+        "7 mg",
+        "64 %"
+      ],
+      [
+        "Selênio",
+        "34 mcg",
+        "62 %"
+      ],
+      [
+        "Extrato de própolis",
+        "650 mg",
+        "†"
+      ],
+      [
+        "  Compostos fenólicos totais",
+        "100 mg",
+        "†"
+      ]
+    ],
+    "notas": [
+      "† Valor diário não estabelecido."
+    ]
+  },
+  "destaques": [
+    [
+      "Extrato de própolis",
+      "650 mg por porção."
+    ],
+    [
+      "Compostos fenólicos",
+      "100 mg por porção."
+    ],
+    [
+      "Sistema imune",
+      "As vitaminas C e D, o zinco e o selênio auxiliam no funcionamento do sistema imune."
+    ],
+    [
+      "Antioxidantes",
+      "As vitaminas A, C e E auxiliam na proteção dos danos causados pelos radicais livres."
+    ],
+    [
+      "Fabricado nos EUA",
+      "Em fábrica com certificação GMP."
+    ],
+    [
+      "2 cápsulas ao dia",
+      "Parte da sua rotina."
+    ]
+  ],
+  "ingredientes": "Extrato de própolis, vitamina C (ácido ascórbico), niacina, vitamina E (tocoferol), zinco, pantotenato de cálcio, riboflavina, tiamina, piridoxina, vitamina A (retinol), ácido fólico, selênio, biotina, vitamina D3 (colecalciferol), vitamina B12 (cobalamina), celulose microcristalina (estabilizante), gelatina (cápsula) e dióxido de silício (antiumectante).",
+  "alergenicos": "CONTÉM PRÓPOLIS (PRODUTO DAS ABELHAS). NÃO USE SE TIVER ALERGIA A PRODUTOS DAS ABELHAS (PRÓPOLIS, MEL, PÓLEN).",
+  "uso": "Adultos: 2 cápsulas por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}

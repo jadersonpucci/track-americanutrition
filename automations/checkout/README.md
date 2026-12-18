@@ -311,3 +311,14 @@ for um erro óbvio de um provedor conhecido (gamil.vom, hormail.com, gmail.comm,
 motivou: `vitalinarocha67@gamil.vom` (bounce no email de carrinho); ~2% dos e-mails do checkout têm esse erro.
 Publicado em 10/11 (backup automático: versão de 09/11 23:57). Conferido no checkout real: sugere nos casos
 errados, não sugere em `@gmail.com`, o botão corrige o campo, sem erro de JS.
+
+### DDD-55-FIX 2 (04/12/2026)
+
+A mascara de 16/10 resolve quem cola o numero inteiro, mas a validacao (`validarTel`) so olhava o tamanho (10 ou
+11 digitos). Ainda entravam carrinhos com o 55 do pais no lugar do DDD e o numero cortado (ex.: `(55) 21999-2308`),
+e 3 assinaturas de jul-set tinham ficado assim (WhatsApp corrigido a mao em 04/12, uma delas foi cobrada depois de
+pedir para cancelar porque a Serena nao achava a assinatura pelo telefone).
+
+`validarTel` agora exige DDD sem zero e, com 11 digitos, o 9 logo depois do DDD (celular). O numero cortado vira
+`(55) 2199...`, sem o 9 na terceira posicao, e cai em "Telefone invalido". Testado no navegador headless antes de
+publicar; backup automatico da versao de 10/11 no `html_prev` (`{"action":"rollback"}` volta).

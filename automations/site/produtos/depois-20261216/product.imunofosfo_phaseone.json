@@ -1,0 +1,1880 @@
+{
+  "sections": {
+    "slideshow_MHkVjW": {
+      "type": "slideshow",
+      "blocks": {
+        "video_4kq6wG": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Horizontal - ImunoFosfo Phase One [América Nutrition - 1920x1080].mp4",
+            "video_url": "",
+            "description": "",
+            "video_mobile": "shopify://files/videos/Vertical - ImunoFosfo Phase One [América Nutrition - 1080x1920].mp4",
+            "video_url_mobile": "",
+            "heading": "",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "primary",
+            "button_external": false,
+            "button_icon": false
+          }
+        }
+      },
+      "block_order": [
+        "video_4kq6wG"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 9,
+        "show_navigation": true,
+        "image_height": "adapt",
+        "content_width": "small",
+        "image_height_mobile": "500px",
+        "accessibility_info": "Slideshow about our brand",
+        "color_text": "#ffffff",
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "overlay_opacity": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": false,
+        "parallax_direction": "vertical"
+      }
+    },
+    "image_with_text_i4cVii": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_AiRmd6": {
+          "type": "heading",
+          "settings": {
+            "heading": "CHEGA DE VIVER NO <em>LIMITE</em>!",
+            "heading_size": "title-sm",
+            "heading_tag": "h2",
+            "highlighted_text": "scribble",
+            "highlighted_scribble": "basic-underline"
+          }
+        },
+        "heading_cGKdXD": {
+          "type": "heading",
+          "settings": {
+            "heading": "A FÓRMULA ORIGINAL, PRODUZIDA NOS EUA",
+            "heading_size": "title-sm",
+            "heading_tag": "h1",
+            "highlighted_text": "scribble",
+            "highlighted_scribble": "basic-underline"
+          }
+        },
+        "text_UEFwVx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Fosfoetanolamina sintética bioidêntica, com laudo de pureza em cada lote.</p>",
+            "text_font": "body",
+            "text_size": "subtext-sm",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "text_ie3zGU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>▶️ <strong>Fosfoetanolamina bioidêntica micronizada</strong><br/>▶️ <strong>A fórmula original</strong><br/>▶️ <strong>650 mg por cápsula</strong><br/>▶️ <strong>Produzido nos EUA, com certificação GMP</strong><br/>▶️ <strong>Opção vegana, livre de corantes e aditivos</strong></p>",
+            "text_font": "body",
+            "text_size": "subtext-sm",
+            "text_max_size": 44,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "liquid_4hGmkN": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class = \"message-under-cart\">\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25\" viewBox=\"0 0 7410 3900\">\n\t<title>Flag of USA — black &amp; white</title>\n\t<defs>\n\t\t<pattern patternUnits=\"userSpaceOnUse\" width=\"494\" height=\"420\" id=\"s\">\n\t\t\t<path fill=\"#fff\" d=\"m247 90 70.53 217.08-184.66-134.16h228.26L176.47 307.08z\"/>\n\t\t</pattern>\n\t</defs>\n\t<path fill=\"#fff\" d=\"m0 0h7410v3900H0z\"/>\n\t<path stroke=\"#676767\" stroke-width=\"7410\" stroke-dasharray=\"300\" d=\"m3705 0v3900\"/>\n\t<path fill=\"#676767\" d=\"m0 0h2964v2100H0z\"/>\n\t<g fill=\"url(#s)\">\n\t\t<path d=\"m0 0h2964v2100H0z\"/>\n\t\t<path transform=\"translate(247,210)\" d=\"m0 0h2470v1680H0z\"/>\n\t</g>\n</svg>\nProduzido nos EUA\n</div>\n\n<style>\n.message-under-cart {\n    display: flex;\n    justify-content: center;\n    gap: 10px;\n    font-size: 12px;\n    background: #f2f2f2;\n    border-radius: 8px;\n    width: max-content;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 0px 20px;\n    font-weight: 600;\n    color: #676767;\n}\n</style>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_AiRmd6",
+        "heading_cGKdXD",
+        "text_UEFwVx",
+        "text_ie3zGU",
+        "liquid_4hGmkN"
+      ],
+      "disabled": true,
+      "settings": {
+        "image_height": "adapt",
+        "image_width": "small",
+        "layout": "image_first",
+        "text_alignment": "left",
+        "content_position": "align-self-center",
+        "image_height_mobile": "adapt",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_background": "#07388e",
+        "gradient_background": "",
+        "color_background_2": "rgba(0,0,0,0)",
+        "gradient_background_2": "",
+        "color_highlight": "#ffffff",
+        "gradient_highlight": "",
+        "color_button_text": "#07388e",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "padding_top": 20,
+        "padding_bottom": 28,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "zoom"
+      }
+    },
+    "rich_text_EqB9fT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FdyLFW": {
+          "type": "heading",
+          "settings": {
+            "heading": "Imunofosfo + Protocolo Phase One <em>GRÁTIS!</em>",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "highlighted_text": "scribble",
+            "highlighted_scribble": "squiggle-underline"
+          }
+        },
+        "text_qKEWfx": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>O que é o Protocolo Phase One?</strong><br/><br/>É um <strong>Kit ImunoFosfo Phase One + eBook</strong>, com o passo a passo da <strong>Fase de Reforço</strong>: 7 dias de uso mais intenso do ImunoFosfo, para quando você precisa de um reforço na rotina.<br/><br/>Depois dos 7 dias, você segue na manutenção.</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "text_HPAez7": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>7 dias de reforço, com orientação passo a passo.</strong><br/><br/>➜ Kit completo: ImunoFosfo Phase One + guia da Fase de Reforço<br/>➜ Fórmula original: fosfoetanolamina sintética bioidêntica<br/>➜ Ultra-micronizada<br/>➜ eBook exclusivo com o passo a passo<br/>➜ Fase de Reforço: 6 cápsulas por dia, por 7 dias, com ao menos 3 horas entre as doses<br/>➜ Produzido nos EUA, com certificação GMP e laudo de pureza em cada lote<br/>➜ Sem fórmulas modificadas</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "button_EtFRic": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style": "primary",
+            "button_size": "md",
+            "button_external": false,
+            "button_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_FdyLFW",
+        "text_qKEWfx",
+        "text_HPAez7",
+        "button_EtFRic"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_alignment": "left",
+        "text_alignment_mobile": "left",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_width": "small",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "scribble",
+        "highlighted_scribble": "squiggle-underline-2",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#07388e",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 24,
+        "padding_bottom": 4,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "rich_text_RLGHJC": {
+      "type": "rich-text",
+      "blocks": {
+        "button_WJ8BLy": {
+          "type": "button",
+          "settings": {
+            "button_label": "GARANTIR IMUNOFOSFO + PROTOCOLO",
+            "button_link": "#comprar",
+            "button_style": "primary",
+            "button_size": "md",
+            "button_external": false,
+            "button_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "button_WJ8BLy"
+      ],
+      "settings": {
+        "text_alignment": "center",
+        "text_alignment_mobile": "center",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_width": "small",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "#ffffff",
+        "color_background": "#ffffff",
+        "gradient_background": "",
+        "color_highlight": "#b63737",
+        "gradient_highlight": "",
+        "color_button_text": "#ffffff",
+        "color_button_background": "#07388e",
+        "color_button_gradient": "",
+        "padding_top": 16,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "rich_text_y69BhM": {
+      "type": "rich-text",
+      "blocks": {
+        "text_krhWHJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Garanta o seu Imunofosfo por apenas R$297,00 e receba o Kit Protocolo Phase One </em>Grátis</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "text_krhWHJ"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "text_alignment": "center",
+        "text_alignment_mobile": "center",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-center md:items-center",
+        "heading_width": "medium",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 4,
+        "padding_bottom": 8,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "rich_text_JUmyPi": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_FFxdgB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Fosfoetanolamina sintética bioidêntica, com laudo de pureza em cada lote.",
+            "heading_size": "title-sm",
+            "heading_tag": "h2",
+            "highlighted_text": "scribble",
+            "highlighted_scribble": "squiggle-underline"
+          }
+        },
+        "text_cJeULz": {
+          "type": "text",
+          "settings": {
+            "text": "<p>➜ Fosfoetanolamina sintética bioidêntica<br/>➜ Ultra-micronizada<br/>➜ A síntese <em><strong>ORIGINAL</strong></em><br/>➜ Laudo de pureza em cada lote<br/>➜ Mais de 10 mil clientes<br/>➜ Produzido nos EUA, com certificação GMP<br/></p>",
+            "text_font": "body",
+            "text_size": "subtext-sm",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": true,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "heading_FFxdgB",
+        "text_cJeULz"
+      ],
+      "settings": {
+        "text_alignment": "left",
+        "text_alignment_mobile": "left",
+        "heading": "Chega de viver no <em>limite!</em>",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_width": "small",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>A fosfoetanolamina original, para a sua rotina.</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "underline",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 20,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "highlight_text_UbXE9x": {
+      "type": "highlight-text",
+      "blocks": {
+        "heading_PEzC3K": {
+          "type": "heading",
+          "settings": {
+            "heading": "<em>SOBRE A FOSFOETANOLAMINA</em>",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "heading_PEzC3K"
+      ],
+      "settings": {
+        "text_alignment": "center",
+        "text_alignment_mobile": "center",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#07388e",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 20,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "video_with_text_MThkfU": {
+      "type": "video-with-text",
+      "blocks": {
+        "text_mPyhYw": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A <strong>fosfoetanolamina</strong> é uma molécula naturalmente presente no organismo dos mamíferos, incluindo os humanos. Ela faz parte das membranas das células e é produzida pelo próprio corpo. O ImunoFosfo entrega essa molécula na forma sintética bioidêntica, como suplemento alimentar.</p><p><em>Assista ao vídeo sobre a história da fosfoetanolamina, no botão abaixo.</em></p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "button_qhTieN": {
+          "type": "button",
+          "settings": {
+            "button_label": "Assistir Vídeo",
+            "button_link": "https://youtu.be/Sl3Hnvkfr4A?si=Oh8kH2pLIl2Aul8K",
+            "button_style": "secondary",
+            "button_size": "md",
+            "button_external": true,
+            "button_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "text_mPyhYw",
+        "button_qhTieN"
+      ],
+      "settings": {
+        "video": "shopify://files/videos/IMUNO720.mp4",
+        "video_url": "",
+        "description": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "image_height": "adapt",
+        "video_width": "medium",
+        "layout": "text_first",
+        "text_alignment": "left",
+        "content_position": "align-self-center",
+        "video_url_mobile": "",
+        "image_height_mobile": "auto",
+        "text_alignment_mobile": "left",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_background_2": "",
+        "gradient_background_2": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 48,
+        "padding_bottom": 32,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": false,
+        "parallax_direction": "vertical"
+      }
+    },
+    "help-drawer": {
+      "type": "help-drawer",
+      "blocks": {
+        "content-1": {
+          "type": "content",
+          "settings": {
+            "icon": "rocket",
+            "heading": "Infomações do frete",
+            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#b45309",
+            "color_background": "#fffbeb",
+            "gradient_background": "",
+            "color_highlight": "#ffddbf",
+            "gradient_highlight": ""
+          }
+        },
+        "content-2": {
+          "type": "content",
+          "settings": {
+            "icon": "headphone",
+            "heading": "Customer Support",
+            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#0369a1",
+            "color_background": "#f0f9ff",
+            "gradient_background": "",
+            "color_highlight": "#ffddbf",
+            "gradient_highlight": ""
+          }
+        },
+        "content-3": {
+          "type": "content",
+          "settings": {
+            "icon": "chat_bubble",
+            "heading": "FAQ’s",
+            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#be123c",
+            "color_background": "#fff1f2",
+            "gradient_background": "",
+            "color_highlight": "#ffddbf",
+            "gradient_highlight": ""
+          }
+        },
+        "content-4": {
+          "type": "content",
+          "settings": {
+            "icon": "phone",
+            "heading": "Contact Us",
+            "text": "<p>Use this text to answer questions in as much detail as possible for your customers.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "color_text": "#4d7c0f",
+            "color_background": "#f7fee7",
+            "gradient_background": "",
+            "color_highlight": "#ffddbf",
+            "gradient_highlight": ""
+          }
+        }
+      },
+      "block_order": [
+        "content-1",
+        "content-2",
+        "content-3",
+        "content-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Need help?",
+        "description": "<p>If you have any questions, you are always welcome to contact us. We'll get back to you as soon as possible, within 24 hours on weekdays.</p>"
+      }
+    },
+    "multicolumn_with_icons_3jjVJq": {
+      "type": "multicolumn-with-icons",
+      "blocks": {
+        "column_kfCT69": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 13H4V11H12V4L20 12L12 20V13Z\"></path></svg>",
+            "heading": "<strong>FOSFOETANOLAMINA</strong>",
+            "text": "<p>Ao lado, os componentes chave para a sintetização perfeita da fosfoetanolamina</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_beUp8g": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "alert",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.7786 4.22184C22.1217 6.56498 22.1217 10.364 19.7786 12.7071L12.7075 19.7782C10.3643 22.1213 6.56535 22.1213 4.2222 19.7782C1.87906 17.435 1.87906 13.6361 4.2222 11.2929L11.2933 4.22184C13.6364 1.87869 17.4354 1.87869 19.7786 4.22184ZM14.1224 15.5348L8.46555 9.87798L5.63642 12.7071C4.07432 14.2692 4.07432 16.8019 5.63642 18.364C7.19851 19.9261 9.73117 19.9261 11.2933 18.364L14.1224 15.5348ZM18.3643 5.63605C16.8022 4.07395 14.2696 4.07395 12.7075 5.63605L9.87976 8.46377L15.5366 14.1206L18.3643 11.2929C19.9264 9.73081 19.9264 7.19815 18.3643 5.63605Z\"></path></svg>",
+            "heading": "<strong>FÓSFORO</strong>",
+            "text": "<p>Ajuda na produção e ativação das células imunológicas, promovendo a defesa do corpo contra infecções.​</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_HBEWVz": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "box",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18 1C18 1.71561 17.9359 2.37948 17.8155 3H8.23193C8.41382 3.72694 8.69997 4.38283 9.08066 5H17.1807C16.132 7.31672 14.1871 8.99371 12 10.7267C8.72906 8.13494 6 5.66845 6 1H4C4 6.46624 7.21013 9.46355 10.3863 12C7.21013 14.5365 4 17.5338 4 23H6C6 18.0404 9.08011 15.566 12.6178 12.7863L12.7096 12.7142C16.149 10.0123 20 6.98705 20 1H18ZM17.8155 21.0002H8.23193C8.41382 20.2733 8.69997 19.6174 9.08066 19.0002H17.1807C16.3939 17.262 15.1026 15.8839 13.583 14.5721C14.1162 14.1516 14.6526 13.7351 15.1811 13.3086C17.7659 15.5981 20 18.44 20 23.0002H18C18 22.2846 17.9359 21.6207 17.8155 21.0002Z\"></path></svg>",
+            "heading": "<strong>CÁLCIO</strong>",
+            "text": "<p>Além de fortalecer os ossos, regula a comunicação entre células imunes, contribuindo para uma resposta imunológica eficaz.​</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_nenqt8": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "custom_icon": "",
+            "heading": "Example title",
+            "text": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions about your products.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_FaLQyr": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.0003 13V14C17.0003 16.7696 16.3364 19.445 15.0853 21.8455L14.8585 22.2663L13.1116 21.2924C14.2716 19.2115 14.9211 16.8817 14.9935 14.4559L15.0003 14V13H17.0003ZM11.0003 10H13.0003V14L12.9948 14.3787C12.9153 17.1495 11.9645 19.7731 10.3038 21.928L10.073 22.2189L8.52406 20.9536C10.0408 19.0969 10.9145 16.8017 10.9943 14.3663L11.0003 14V10ZM12.0003 6C14.7617 6 17.0003 8.23858 17.0003 11H15.0003C15.0003 9.34315 13.6571 8 12.0003 8C10.3434 8 9.00025 9.34315 9.00025 11V14C9.00025 16.2354 8.1806 18.3444 6.72928 19.9768L6.51767 20.2067L5.06955 18.8273C6.23328 17.6056 6.92099 16.0118 6.99381 14.3027L7.00025 14V11C7.00025 8.23858 9.23883 6 12.0003 6ZM12.0003 2C16.9708 2 21.0003 6.02944 21.0003 11V14C21.0003 15.6979 20.7985 17.3699 20.4035 18.9903L20.2647 19.5285L18.3349 19.0032C18.726 17.5662 18.9475 16.0808 18.9919 14.5684L19.0003 14V11C19.0003 7.13401 15.8662 4 12.0003 4C10.4279 4 8.97663 4.51841 7.80805 5.39364L6.38308 3.96769C7.92267 2.73631 9.87547 2 12.0003 2ZM4.96794 5.38282L6.39389 6.8078C5.5635 7.91652 5.0543 9.27971 5.00431 10.7593L4.99961 10.999L5.00378 13C5.00378 14.1195 4.73991 15.2026 4.24263 16.1772L4.08648 16.4663L2.34961 15.4747C2.72889 14.8103 2.95077 14.0681 2.99539 13.2924L3.00378 13L3.00361 11C3.00025 8.87522 3.73656 6.92242 4.96794 5.38282Z\"></path></svg>",
+            "heading": "<strong>ZINCO</strong>",
+            "text": "<p>Essencial para o desenvolvimento das células imunes, atua como antioxidante, combatendo o estresse oxidativo que pode prejudicar a imunidade.​</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_4FebVb": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.0007 1.20825 18.3195 3.68108 20.7923 4.99992 18.3195 6.31876 17.0007 8.79159 15.6818 6.31876 13.209 4.99992 15.6818 3.68108 17.0007 1.20825ZM10.6673 9.33325 15.6673 11.9999 10.6673 14.6666 8.00065 19.6666 5.33398 14.6666.333984 11.9999 5.33398 9.33325 8.00065 4.33325 10.6673 9.33325ZM11.4173 11.9999 9.18905 10.8115 8.00065 8.58325 6.81224 10.8115 4.58398 11.9999 6.81224 13.1883 8.00065 15.4166 9.18905 13.1883 11.4173 11.9999ZM19.6673 16.3333 18.0007 13.2083 16.334 16.3333 13.209 17.9999 16.334 19.6666 18.0007 22.7916 19.6673 19.6666 22.7923 17.9999 19.6673 16.3333Z\"></path></svg>",
+            "heading": "<strong>MAGNÉSIO</strong>",
+            "text": "<p>Modula a resposta imunológica, ativando e regulando células imunes para uma melhor função do sistema imunológico.​</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_HnbXXa": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "icon": "none",
+            "custom_icon": "",
+            "heading": "Example title",
+            "text": "<p>Use this section to explain a set of product features, to link to a series of pages, or to answer common questions about your products.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "column_kfCT69",
+        "column_beUp8g",
+        "column_HBEWVz",
+        "column_nenqt8",
+        "column_FaLQyr",
+        "column_4FebVb",
+        "column_HnbXXa"
+      ],
+      "settings": {
+        "style": "with-border",
+        "columns": 2,
+        "text_alignment": "center",
+        "heading": "A COMBINAÇÃO DA FÓRMULA ORIGINAL",
+        "heading_size": "title-sm",
+        "heading_alignment": "text-center md:items-center",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": false,
+        "highlighted_text": "text",
+        "highlighted_scribble": "circle",
+        "color_text": "rgba(0,0,0,0)",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "radial-gradient(rgba(89, 113, 214, 1) 48%, rgba(7, 56, 142, 1) 100%)",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 48,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "image_with_text_overlay_babFbC": {
+      "type": "image-with-text-overlay",
+      "disabled": true,
+      "settings": {
+        "transparent_header": false,
+        "image": "shopify://shop_images/imuno_329d59b5-44b1-49f0-82bb-94d5a30994c8.jpg",
+        "image_height": "400px",
+        "content_width": "small",
+        "content_position": "md:items-end md:justify-start",
+        "text_alignment": "left",
+        "image_height_mobile": "auto",
+        "content_position_mobile": "items-end justify-start",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "overlay_opacity": 40,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "multicolumn_with_icons_UkVcri": {
+      "type": "multicolumn-with-icons",
+      "blocks": {
+        "column_N6fJ9n": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 13H4V11H12V4L20 12L12 20V13Z\"></path></svg>",
+            "heading": "<strong>FOSFOETANOLAMINA</strong>",
+            "text": "<p>Ao lado, os componentes chave para a sintetização perfeita da fosfoetanolamina</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_pk637A": {
+          "type": "column",
+          "settings": {
+            "icon": "alert",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.7786 4.22184C22.1217 6.56498 22.1217 10.364 19.7786 12.7071L12.7075 19.7782C10.3643 22.1213 6.56535 22.1213 4.2222 19.7782C1.87906 17.435 1.87906 13.6361 4.2222 11.2929L11.2933 4.22184C13.6364 1.87869 17.4354 1.87869 19.7786 4.22184ZM14.1224 15.5348L8.46555 9.87798L5.63642 12.7071C4.07432 14.2692 4.07432 16.8019 5.63642 18.364C7.19851 19.9261 9.73117 19.9261 11.2933 18.364L14.1224 15.5348ZM18.3643 5.63605C16.8022 4.07395 14.2696 4.07395 12.7075 5.63605L9.87976 8.46377L15.5366 14.1206L18.3643 11.2929C19.9264 9.73081 19.9264 7.19815 18.3643 5.63605Z\"></path></svg>",
+            "heading": "<strong>FÓSFORO</strong>",
+            "text": "<p>Mineral presente em todas as células e parte da estrutura da fosfoetanolamina.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_xrxVj7": {
+          "type": "column",
+          "settings": {
+            "icon": "box",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M18 1C18 1.71561 17.9359 2.37948 17.8155 3H8.23193C8.41382 3.72694 8.69997 4.38283 9.08066 5H17.1807C16.132 7.31672 14.1871 8.99371 12 10.7267C8.72906 8.13494 6 5.66845 6 1H4C4 6.46624 7.21013 9.46355 10.3863 12C7.21013 14.5365 4 17.5338 4 23H6C6 18.0404 9.08011 15.566 12.6178 12.7863L12.7096 12.7142C16.149 10.0123 20 6.98705 20 1H18ZM17.8155 21.0002H8.23193C8.41382 20.2733 8.69997 19.6174 9.08066 19.0002H17.1807C16.3939 17.262 15.1026 15.8839 13.583 14.5721C14.1162 14.1516 14.6526 13.7351 15.1811 13.3086C17.7659 15.5981 20 18.44 20 23.0002H18C18 22.2846 17.9359 21.6207 17.8155 21.0002Z\"></path></svg>",
+            "heading": "<strong>CÁLCIO</strong>",
+            "text": "<p>Contribui para a manutenção de ossos e dentes.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_MxXFn8": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.0003 13V14C17.0003 16.7696 16.3364 19.445 15.0853 21.8455L14.8585 22.2663L13.1116 21.2924C14.2716 19.2115 14.9211 16.8817 14.9935 14.4559L15.0003 14V13H17.0003ZM11.0003 10H13.0003V14L12.9948 14.3787C12.9153 17.1495 11.9645 19.7731 10.3038 21.928L10.073 22.2189L8.52406 20.9536C10.0408 19.0969 10.9145 16.8017 10.9943 14.3663L11.0003 14V10ZM12.0003 6C14.7617 6 17.0003 8.23858 17.0003 11H15.0003C15.0003 9.34315 13.6571 8 12.0003 8C10.3434 8 9.00025 9.34315 9.00025 11V14C9.00025 16.2354 8.1806 18.3444 6.72928 19.9768L6.51767 20.2067L5.06955 18.8273C6.23328 17.6056 6.92099 16.0118 6.99381 14.3027L7.00025 14V11C7.00025 8.23858 9.23883 6 12.0003 6ZM12.0003 2C16.9708 2 21.0003 6.02944 21.0003 11V14C21.0003 15.6979 20.7985 17.3699 20.4035 18.9903L20.2647 19.5285L18.3349 19.0032C18.726 17.5662 18.9475 16.0808 18.9919 14.5684L19.0003 14V11C19.0003 7.13401 15.8662 4 12.0003 4C10.4279 4 8.97663 4.51841 7.80805 5.39364L6.38308 3.96769C7.92267 2.73631 9.87547 2 12.0003 2ZM4.96794 5.38282L6.39389 6.8078C5.5635 7.91652 5.0543 9.27971 5.00431 10.7593L4.99961 10.999L5.00378 13C5.00378 14.1195 4.73991 15.2026 4.24263 16.1772L4.08648 16.4663L2.34961 15.4747C2.72889 14.8103 2.95077 14.0681 2.99539 13.2924L3.00378 13L3.00361 11C3.00025 8.87522 3.73656 6.92242 4.96794 5.38282Z\"></path></svg>",
+            "heading": "<strong>ZINCO</strong>",
+            "text": "<p>Auxilia na proteção dos danos causados pelos radicais livres e no funcionamento normal do sistema imune.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_bHXgFB": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M17.0007 1.20825 18.3195 3.68108 20.7923 4.99992 18.3195 6.31876 17.0007 8.79159 15.6818 6.31876 13.209 4.99992 15.6818 3.68108 17.0007 1.20825ZM10.6673 9.33325 15.6673 11.9999 10.6673 14.6666 8.00065 19.6666 5.33398 14.6666.333984 11.9999 5.33398 9.33325 8.00065 4.33325 10.6673 9.33325ZM11.4173 11.9999 9.18905 10.8115 8.00065 8.58325 6.81224 10.8115 4.58398 11.9999 6.81224 13.1883 8.00065 15.4166 9.18905 13.1883 11.4173 11.9999ZM19.6673 16.3333 18.0007 13.2083 16.334 16.3333 13.209 17.9999 16.334 19.6666 18.0007 22.7916 19.6673 19.6666 22.7923 17.9999 19.6673 16.3333Z\"></path></svg>",
+            "heading": "<strong>MAGNÉSIO</strong>",
+            "text": "<p>Auxilia no metabolismo energético e no funcionamento normal dos músculos.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "column_yyXPjV": {
+          "type": "column",
+          "settings": {
+            "icon": "shield",
+            "custom_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20 20C20 20.5523 19.5523 21 19 21H5C4.44772 21 4 20.5523 4 20V11H1L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11H20V20ZM18 19V9.15745L12 3.7029L6 9.15745V19H18ZM12 17L8.64124 13.6412C7.76256 12.7625 7.76256 11.3379 8.64124 10.4592C9.51992 9.58056 10.9445 9.58056 11.8232 10.4592L12 10.636L12.1768 10.4592C13.0555 9.58056 14.4801 9.58056 15.3588 10.4592C16.2374 11.3379 16.2374 12.7625 15.3588 13.6412L12 17Z\"></path></svg>",
+            "heading": "<strong>IMUNOFOSFO</strong>",
+            "text": "<p>A fosfoetanolamina original, sintética bioidêntica, com laudo de pureza em cada lote.</p>",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "column_N6fJ9n",
+        "column_pk637A",
+        "column_xrxVj7",
+        "column_MxXFn8",
+        "column_bHXgFB",
+        "column_yyXPjV"
+      ],
+      "settings": {
+        "style": "with-border",
+        "columns": 3,
+        "text_alignment": "center",
+        "heading": "",
+        "heading_size": "title-sm",
+        "heading_alignment": "text-center md:items-center",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": false,
+        "highlighted_text": "text",
+        "highlighted_scribble": "circle",
+        "color_text": "rgba(0,0,0,0)",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "radial-gradient(rgba(89, 113, 214, 1) 48%, rgba(7, 56, 142, 1) 100%)",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 48,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "custom_liquid_nJUEHh": {
+      "type": "custom-liquid",
+      "settings": {
+        "liquid": "<div id=\"comprar\">COMPRAR</DIV>",
+        "color_text": "#ffffff",
+        "color_background": "",
+        "gradient_background": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "main-product": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "disabled": true,
+          "settings": {
+            "title_size": "product-title-md",
+            "title_size_mobile": "product-title-md",
+            "show_price": true,
+            "show_rating": true
+          }
+        },
+        "liquid_3GLty3": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class = \"message-under-cart\">\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"25\" viewBox=\"0 0 7410 3900\">\n\t<title>Flag of USA — black &amp; white</title>\n\t<defs>\n\t\t<pattern patternUnits=\"userSpaceOnUse\" width=\"494\" height=\"420\" id=\"s\">\n\t\t\t<path fill=\"#fff\" d=\"m247 90 70.53 217.08-184.66-134.16h228.26L176.47 307.08z\"/>\n\t\t</pattern>\n\t</defs>\n\t<path fill=\"#fff\" d=\"m0 0h7410v3900H0z\"/>\n\t<path stroke=\"#676767\" stroke-width=\"7410\" stroke-dasharray=\"300\" d=\"m3705 0v3900\"/>\n\t<path fill=\"#676767\" d=\"m0 0h2964v2100H0z\"/>\n\t<g fill=\"url(#s)\">\n\t\t<path d=\"m0 0h2964v2100H0z\"/>\n\t\t<path transform=\"translate(247,210)\" d=\"m0 0h2470v1680H0z\"/>\n\t</g>\n</svg>\nVendido e entregue por America Nutrition\n</div>\n\n<style>\n.message-under-cart {\n    display: flex;\n    justify-content: center;\n    gap: 10px;\n    font-size: 12px;\n    background: #07388E;\n    border-radius: 8px;\n    width: max-content;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 0px 20px;\n    font-weight: 600;\n    color: #FFFFFF;\n}\n</style>"
+          }
+        },
+        "rating_QxbTfF": {
+          "type": "rating",
+          "settings": {}
+        },
+        "text_wEyQkj": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "iwidth": "fit",
+            "icon_width": 40,
+            "text": "<strong>Kit ImunoFosfo + Phase One + eBook</strong>",
+            "text_size": "text-base lg:text-xl"
+          }
+        },
+        "price_Y8QJtR": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "text_ATCqLC": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "iwidth": "custom",
+            "icon_width": 20,
+            "text": "<strong>Kit ImunoFosfo + Phase One + eBook</strong>, com o passo a passo da Fase de Reforço. <em><strong>Neste KIT você garante Phase One + eBook + Frete GRÁTIS</strong></em>",
+            "text_size": "text-base"
+          }
+        },
+        "text_fxkHT6": {
+          "type": "text",
+          "settings": {
+            "icon": "none",
+            "iwidth": "custom",
+            "icon_width": 20,
+            "text": "Fórmula original - <strong>fosfoetanolamina sintética bioidêntica</strong>, produzida nos EUA com laudo de pureza em cada lote.",
+            "text_size": "text-base"
+          }
+        },
+        "countdown": {
+          "type": "countdown",
+          "settings": {
+            "heading": "Hurry up!",
+            "subheading": "Sale end in:",
+            "color_text": "#e11d48",
+            "color_background": "#fff1f2",
+            "gradient_background": ""
+          },
+          "disabled": true
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "disabled": true,
+          "settings": {
+            "show_variant_labels": true,
+            "picker_type": "button",
+            "enable_color_swatches": false,
+            "color_swatch_type": "color",
+            "size_chart": ""
+          }
+        },
+        "inventory_Lb6Enz": {
+          "type": "inventory",
+          "settings": {
+            "inventory_threshold": 20,
+            "show_inventory_transfer": true,
+            "show_inventory_quantity": "low",
+            "color_scheme": "accent-1"
+          }
+        },
+        "text_3DRpUR": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "icon": "truck",
+            "iwidth": "custom",
+            "icon_width": 24,
+            "text": "<strong>FRETE GRÁTIS</strong>",
+            "text_size": "text-sm"
+          }
+        },
+        "liquid_YbqkQt": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div style=\"text-align:center;\">\n  <a\n    class=\"button button--secondary\"\n    href=\"{{ shop.url }}/cart/44436756234412:1,44513798127788:1?&discount=PHASEONEGRATIS\"\n  >\n    Comprar <br>1x ImunoFosfo + 1x Phase One Grátis\n  </a>\n</div>"
+          }
+        },
+        "liquid_gDjECP": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div style=\"text-align:center;\">\n  <a\n    class=\"button button--secondary\"\n    href=\"{{ shop.url }}/cart/44436756234412:2,44513798127788:1?&discount=PHASEONEGRATIS\"\n  >\n    Comprar <br>2x ImunoFosfo + 1x Phase One Grátis\n  </a>\n</div>"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_quantity_selector": false,
+            "show_price": false,
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "enable_back_in_stock": false,
+            "show_back_in_stock_name": false,
+            "show_back_in_stock_phone": false
+          }
+        },
+        "liquid_HRdFED": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<!DOCTYPE html>\n<html lang=\"pt\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Pessoas comprando</title>\n</head>\n<body>\n    <div id=\"checkout-message\"><strong class=\"changing-number\">469</strong> pessoas comprando agora</div>\n    \n    <script>\n        let currentCount = 125;\n        const minCount = 305;\n        const maxCount = 687; // Set max limit if needed\n        \n        function updateCheckoutMessage() {\n            const changeFactor = Math.random() < 0.5 ? -1 : 1;\n            const changeValue = Math.floor(Math.random() * 2) + 1;\n            \n            currentCount += changeFactor * changeValue;\n            \n            if (currentCount < minCount) {\n                currentCount = minCount;\n            } else if (currentCount > maxCount) {\n                currentCount = maxCount;\n            }\n            \n            document.getElementById('checkout-message').innerHTML = `<strong class=\"changing-number\">${currentCount}</strong> pessoas comprando agora`;\n        }\n        \n        setInterval(updateCheckoutMessage, 10000); // Update every 10 seconds\n    </script>\n</body>\n</html>\n\n<style>\n#checkout-message {\n    font-size: 13px;\n    text-align: center;\n    background: #07388E;\n    border-radius: 5px;\n    width: max-content;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 1px 8px;\n    color: #D2D2D2;\n    line-height: 22px;\n}\n.changing-number{\nfont-size: 14px;\nfont-weight: 800;\n}\n</style>"
+          },
+          "disabled": true
+        },
+        "pickup_availability": {
+          "type": "pickup_availability",
+          "settings": {}
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Compartilhe",
+            "show_help_desk": true,
+            "help_label": "Precisa ajuda?",
+            "help_type": "drawer",
+            "help_page": "contact",
+            "help_page_external": false
+          }
+        },
+        "complementary": {
+          "type": "complementary",
+          "settings": {
+            "heading": "Combina com...",
+            "product_limit": 4,
+            "show_vendor": false,
+            "show_price": true
+          }
+        },
+        "sticky_buy_button": {
+          "type": "sticky_buy_button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "liquid_3GLty3",
+        "rating_QxbTfF",
+        "text_wEyQkj",
+        "price_Y8QJtR",
+        "text_ATCqLC",
+        "text_fxkHT6",
+        "countdown",
+        "variant_picker",
+        "inventory_Lb6Enz",
+        "text_3DRpUR",
+        "liquid_YbqkQt",
+        "liquid_gDjECP",
+        "buy_buttons",
+        "liquid_HRdFED",
+        "pickup_availability",
+        "share",
+        "complementary",
+        "sticky_buy_button"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "media_size": 66,
+        "gallery_layout": "scroll",
+        "thumbnail_position": "beside",
+        "image_ratio": "adapt_first",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "mobile_layout": "full_width",
+        "image_ratio_mobile": "adapt_first",
+        "mobile_thumbnail": true,
+        "padding_top": 32,
+        "padding_bottom": 60,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "logo_list_zA9iFd": {
+      "type": "logo-list",
+      "blocks": {
+        "logo_3WDjMg": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/650.jpg",
+            "height": 84,
+            "link": ""
+          }
+        },
+        "logo_bygt4D": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/ENTREGA.png",
+            "height": 84,
+            "link": ""
+          }
+        },
+        "logo_6NRHYr": {
+          "type": "logo",
+          "settings": {
+            "image": "shopify://shop_images/SATISFACAO.jpg",
+            "height": 84,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "logo_3WDjMg",
+        "logo_bygt4D",
+        "logo_6NRHYr"
+      ],
+      "settings": {
+        "layout": "default",
+        "grid_horizontal": 50,
+        "direction": "left",
+        "speed": 5,
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-center md:items-center",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "#07388e",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 16,
+        "padding_bottom": 24,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "1750774616a02d3376": {
+      "type": "apps",
+      "settings": {
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 28,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "rich_text_WQxh74": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dVzLap": {
+          "type": "heading",
+          "settings": {
+            "heading": "<em>Tabela Nutricional</em>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "underline",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "text_Yg8rMh": {
+          "type": "text",
+          "settings": {
+            "text": "<p>O <strong>ImunoFosfo</strong> é formulado com <strong>fosfoetanolamina</strong> pura, seguindo a <strong>fórmula original</strong>, com laudo de pureza em cada lote. Cada cápsula contém <strong>650 mg</strong> do ativo.</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "image_XGDyR6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2025-06-24_at_11.21.08.png",
+            "image_width": "custom",
+            "image_max_width": 510,
+            "image_max_width_mobile": 600
+          }
+        }
+      },
+      "block_order": [
+        "heading_dVzLap",
+        "text_Yg8rMh",
+        "image_XGDyR6"
+      ],
+      "settings": {
+        "text_alignment": "center",
+        "text_alignment_mobile": "left",
+        "heading": "",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_width": "small",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#07388e",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 36,
+        "padding_bottom": 40,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "images_with_text_3z4nKN": {
+      "type": "images-with-text",
+      "blocks": {
+        "heading_ix9npT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Comunidade no <em>WhatsApp</em>",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "highlighted_text": "scribble",
+            "highlighted_scribble": "squiggle-underline"
+          }
+        },
+        "text_4VFMw6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Temos um canal direto no WhatsApp, sempre aberto para troca de informações e esclarecimento de dúvidas. Priorizamos um atendimento humanizado e acessível, para você ter suporte sempre que precisar.</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "button_Ug4Kmc": {
+          "type": "button",
+          "settings": {
+            "button_label": "Acessar Comunidade",
+            "button_link": "https://grupo.americanutrition.com",
+            "button_style": "primary",
+            "button_size": "md",
+            "button_external": false,
+            "button_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_ix9npT",
+        "text_4VFMw6",
+        "button_Ug4Kmc"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/IMG_0732C91B6C94-1.jpg",
+        "image_2": "shopify://shop_images/Logo_Whatsapp_3.png",
+        "image_ratio": "wide",
+        "image_width": "small",
+        "layout": "image_first",
+        "text_alignment": "left",
+        "text_alignment_mobile": "center",
+        "color_text": "#ffffff",
+        "color_background": "#13a329",
+        "gradient_background": "",
+        "color_highlight": "#171717",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "padding_top": 48,
+        "padding_bottom": 92,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true
+      }
+    },
+    "1739986729411cff72": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "video-hero": {
+      "type": "video-hero",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "heading": "<em>ImunoFosfo</em>, fosfoetanolamina sintética bioidêntica",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "text",
+            "highlighted_scribble": "squiggle-underline"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "heading": "a fórmula original, na sua rotina",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "text",
+            "highlighted_scribble": "squiggle-underline"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "heading": "com laudo de pureza em cada lote",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "slide-4": {
+          "type": "slide",
+          "settings": {
+            "heading": "Pureza que você pode comprovar",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "text",
+            "highlighted_scribble": "sketch-underline"
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "slide-2",
+        "slide-3",
+        "slide-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "transparent_header": false,
+        "video": "shopify://files/videos/pilulas.mp4",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "description": "",
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "content_width": "medium",
+        "video_url_mobile": "",
+        "color_text": "#ffffff",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#f59e0b",
+        "gradient_highlight": "linear-gradient(133deg, rgba(138, 161, 193, 1) 6%, rgba(11, 97, 205, 1) 48%, rgba(138, 161, 193, 1) 98%)",
+        "color_overlay": "#171717",
+        "overlay_opacity": 71,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false
+      }
+    },
+    "collage": {
+      "type": "collage",
+      "blocks": {
+        "image-1": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "heading": "Fórmula original",
+            "link": "",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/antiinfl.jpg",
+            "image_ratio": "landscape",
+            "content_position": "md:items-end md:justify-center",
+            "text_alignment": "center",
+            "image_ratio_mobile": "landscape",
+            "content_position_mobile": "items-end justify-center",
+            "text_alignment_mobile": "center",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "#a8e8e2",
+            "gradient_highlight": "",
+            "color_overlay": "#000000",
+            "overlay_opacity": 100
+          }
+        },
+        "image-2": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "heading": "Laudo por lote",
+            "link": "",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/imun.jpg",
+            "image_ratio": "portrait",
+            "content_position": "md:items-end md:justify-start",
+            "text_alignment": "left",
+            "image_ratio_mobile": "portrait",
+            "content_position_mobile": "items-end justify-start",
+            "text_alignment_mobile": "left",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "#fde047",
+            "gradient_highlight": "",
+            "color_overlay": "#000000",
+            "overlay_opacity": 100
+          }
+        },
+        "image-3": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "heading": "Alta pureza",
+            "link": "",
+            "invert_subheading_heading": false,
+            "image": "shopify://shop_images/alecrim.jpg",
+            "image_ratio": "portrait",
+            "content_position": "md:items-end md:justify-end",
+            "text_alignment": "right",
+            "image_ratio_mobile": "portrait",
+            "content_position_mobile": "items-start justify-end",
+            "text_alignment_mobile": "right",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "#fde047",
+            "gradient_highlight": "",
+            "color_overlay": "#000000",
+            "overlay_opacity": 86
+          }
+        },
+        "image-4": {
+          "type": "image",
+          "settings": {
+            "subheading": "",
+            "heading": "Produzido nos EUA",
+            "link": "",
+            "invert_subheading_heading": true,
+            "image": "shopify://shop_images/celular.jpg",
+            "image_ratio": "landscape",
+            "content_position": "md:items-end md:justify-end",
+            "text_alignment": "right",
+            "image_ratio_mobile": "landscape",
+            "content_position_mobile": "items-end justify-end",
+            "text_alignment_mobile": "right",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle",
+            "color_text": "#ffffff",
+            "color_highlight": "#fde047",
+            "gradient_highlight": "",
+            "color_overlay": "#000000",
+            "overlay_opacity": 100
+          }
+        }
+      },
+      "block_order": [
+        "image-1",
+        "image-2",
+        "image-3",
+        "image-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "ImunoFosfo: a fórmula original",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>A <strong>fosfoetanolamina sintética bioidêntica</strong> com a <strong>fórmula ORIGINAL</strong>, ultra-micronizada, produzida nos EUA com certificação GMP e <strong>laudo de pureza em cada lote</strong>. <em>(COA disponível)</em></p>",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "text",
+        "highlighted_scribble": "squiggle-underline",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#077469",
+        "gradient_highlight": "linear-gradient(133deg, rgba(138, 161, 193, 1) 5%, rgba(11, 97, 205, 1) 50%, rgba(138, 161, 193, 1) 99%)",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 28,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true
+      }
+    },
+    "compact_product_bundle_8mk3aD": {
+      "type": "compact-product-bundle",
+      "blocks": {
+        "heading_dExrB4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Combo",
+            "heading_size": "title-md",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "text_TR4Mxg": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dExrB4",
+        "text_TR4Mxg"
+      ],
+      "disabled": true,
+      "settings": {
+        "collection": "",
+        "products": [
+          "imunofosfo-fosfoetanolamina-phospho",
+          "omega-3-meg3"
+        ],
+        "product_limit": 2,
+        "image": "shopify://shop_images/Screenshot_2025-02-13_at_10.04.24.png",
+        "layout": "image_first",
+        "content_position": "md:items-center",
+        "text_alignment": "center",
+        "image_height_mobile": "adapt",
+        "content_position_mobile": "items-center",
+        "text_alignment_mobile": "center",
+        "swipe_on_mobile": true,
+        "show_variant_labels": true,
+        "picker_type": "button",
+        "enable_color_swatches": true,
+        "color_swatch_type": "color",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "overlay_opacity": 71,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "173949620745bd02ba": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_CdAkWP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_CdAkWP"
+      ],
+      "settings": {
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "full_width": false,
+        "rounded": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "title": "O que é o <em>ImunoFosfo</em>?",
+            "text": "<p>O ImunoFosfo é um suplemento alimentar com fosfoetanolamina sintética bioidêntica, uma molécula presente nas membranas de todas as células do corpo. Cada frasco tem 90 cápsulas de 650 mg.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "title": "Quem pode tomar o <em>ImunoFosfo</em>?",
+            "text": "<p>Adultos e crianças a partir de 7 anos que buscam incluir a suplementação na rotina de bem-estar.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "title": "O que é a fosfoetanolamina?",
+            "text": "<p>A fosfoetanolamina é um componente natural das membranas celulares, que o próprio corpo produz. O ImunoFosfo entrega essa molécula na forma bioidêntica e pura, como suplemento alimentar para a sua rotina.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "title": "Como devo tomar o <em>ImunoFosfo</em>?",
+            "text": "<p>A dose do dia a dia é de 3 cápsulas, de preferência junto das refeições, com ao menos 3 horas entre as doses. Na Fase de Reforço do Phase One, são 6 cápsulas por dia durante 7 dias; depois, siga na manutenção.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "title": "O ImunoFosfo é seguro?",
+            "text": "<p>O ImunoFosfo é um suplemento alimentar produzido nos EUA com certificação GMP e laudo de pureza em cada lote. Se você está grávida, amamentando, faz algum tratamento ou usa medicamentos, converse com um profissional de saúde antes de começar.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_GXtCCJ": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> pode ser tomado por tempo indeterminado?",
+            "text": "<p>Sim, ele pode ser utilizado continuamente, desde que dentro da dosagem recomendada.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_ChJGt4": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> pode substituir tratamentos médicos?",
+            "text": "<p>Não. O ImunoFosfo é um suplemento alimentar e não substitui tratamentos médicos. Ele complementa a sua rotina de cuidados.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_jCLAHk": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> tem contraindicações?",
+            "text": "<p>Recomenda-se que gestantes, lactantes e pessoas em tratamento médico consultem um profissional de saúde antes de iniciar o uso.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_UzGFFd": {
+          "type": "question",
+          "settings": {
+            "title": "Posso tomar o ImunoFosfo com Ômega 3?",
+            "text": "<p>Sim. Muitos clientes tomam os dois juntos, e o Ômega 3 ainda é a gordura saudável que recomendamos junto das cápsulas.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_hRHxzL": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> pode ser utilizado por atletas?",
+            "text": "<p>Sim! O ImunoFosfo não contém substâncias proibidas e pode fazer parte da rotina de suplementação de atletas e praticantes de atividades físicas intensas.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_DCdAFg": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> tem glúten ou lactose?",
+            "text": "<p>Não. O ImunoFosfo não contém glúten nem lactose. As cápsulas tradicionais são de gelatina, de origem animal. Para quem segue uma alimentação vegana, temos o ImunoFosfo em cápsulas veganas.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_68pJHc": {
+          "type": "question",
+          "settings": {
+            "title": "Quanto tempo demora para sentir os efeitos do <em>ImunoFosfo</em>?",
+            "text": "<p>Cada organismo responde de um jeito, conforme alimentação, estilo de vida e metabolismo. O mais importante é a constância: o ImunoFosfo foi pensado para uso diário e contínuo.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "question_jpKYyU": {
+          "type": "question",
+          "settings": {
+            "title": "O <em>ImunoFosfo</em> pode ser combinado com outros suplementos?",
+            "text": "<p>Sim! Ele pode ser combinado com outros suplementos, como Ômega 3, Vitamina D3 com K2 e Própolis, que também fazem parte da linha America Nutrition.</p>",
+            "highlighted_text": "text",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "contact": {
+          "type": "contact",
+          "settings": {
+            "heading": "Ainda com dúvidas?",
+            "text": "<p>Entre em contato conosco...</p>",
+            "show_phone": false,
+            "avatar_height": 40,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question_GXtCCJ",
+        "question_ChJGt4",
+        "question_jCLAHk",
+        "question_UzGFFd",
+        "question_hRHxzL",
+        "question_DCdAFg",
+        "question_68pJHc",
+        "question_jpKYyU",
+        "contact"
+      ],
+      "settings": {
+        "style": "with-background",
+        "heading": "Dúvidas",
+        "heading_size": "title-lg tracking-heading",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "<p>Principais dúvidas de nossos clientes</p>",
+        "button_label": "",
+        "button_link": "",
+        "button_external": false,
+        "button_icon": true,
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "#ffffff",
+        "color_background": "#07388e",
+        "gradient_background": "",
+        "color_highlight": "#abc8ec",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#ffffff",
+        "overlay_opacity": 4,
+        "padding_top": 48,
+        "padding_bottom": 44,
+        "divider": false,
+        "narrow": false,
+        "rounded": false
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "product_limit": 6,
+        "columns": 4,
+        "carousel_on_desktop": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "heading": "Você pode gostar...",
+        "heading_size": "title-md",
+        "heading_alignment": "text-left md:items-end md:flex-row",
+        "heading_tag": "h2",
+        "subheading": "",
+        "description": "",
+        "highlighted_text": "none",
+        "highlighted_scribble": "circle",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 12,
+        "padding_bottom": 16,
+        "divider": false,
+        "full_width": false,
+        "rounded": true
+      }
+    }
+  },
+  "order": [
+    "slideshow_MHkVjW",
+    "image_with_text_i4cVii",
+    "rich_text_EqB9fT",
+    "rich_text_RLGHJC",
+    "rich_text_y69BhM",
+    "rich_text_JUmyPi",
+    "highlight_text_UbXE9x",
+    "video_with_text_MThkfU",
+    "help-drawer",
+    "multicolumn_with_icons_3jjVJq",
+    "image_with_text_overlay_babFbC",
+    "multicolumn_with_icons_UkVcri",
+    "custom_liquid_nJUEHh",
+    "main-product",
+    "logo_list_zA9iFd",
+    "1750774616a02d3376",
+    "rich_text_WQxh74",
+    "images_with_text_3z4nKN",
+    "1739986729411cff72",
+    "video-hero",
+    "collage",
+    "compact_product_bundle_8mk3aD",
+    "173949620745bd02ba",
+    "faq",
+    "product-recommendations"
+  ]
+}

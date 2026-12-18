@@ -36,3 +36,9 @@ group by 1, 2 order by 1, 2;
 ```sql
 select dia::text as dia, unicos::int as pessoas, inscricoes::int as participacoes from grupos_unicos_dia order by dia
 ```
+
+## Atualização de 17/12/2026
+
+Dados reenviados até 17/12. A tabela mostra "Fora de comunidade" para o #2 ImunoFosfo (`comunidade` nula desde que
+saiu da comunidade em 24/11), e o gráfico de pessoas explica que o #2 ficou fora da contagem de 24/11 a 17/12 (ver
+`README.md`, "Coleta dos grupos: o #2 voltou").

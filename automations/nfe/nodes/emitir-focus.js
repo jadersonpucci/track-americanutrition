@@ -214,8 +214,14 @@ async function montar(o) {
   const tagPag = ((o.tags || []).find((t) => /^pagamento:/i.test(String(t))) || '').replace(/^pagamento:/i, '');
   const pag = limpa(attr(o, 'Pagamento') || tagPag).toLowerCase();
   const parcelas = Number(dig(attr(o, 'Parcelas')) || 1);
+  // 07/12/2026: pedido do TikTok Shop (canal tiktok, gateway tiktok_shop) chega sem forma de pagamento; o cliente pagou
+  // dentro do TikTok. Vai como 99 (Outros) com a descricao obrigatoria. Sem intermediador, por decisao do Jaderson
+  // (07/12/2026; codigo da loja no TikTok: serena_config.nfe_tiktok_shop_code, guardado para uso futuro).
+  const tiktokId = ((o.tags || []).find((t) => /^TikTokOrderID:/i.test(String(t))) || '').replace(/^TikTokOrderID:/i, '').trim();
+  const tiktok = String(o.sourceName || '').toLowerCase() === 'tiktok' || (o.paymentGatewayNames || []).some((g) => /tiktok/i.test(String(g))) || !!tiktokId;
   let fp = { indicador_pagamento: 0, forma_pagamento: '17', valor_pagamento: total };
-  if (/cart/.test(pag) && /d[eé]bito/.test(pag)) fp = { indicador_pagamento: 0, forma_pagamento: '04', valor_pagamento: total, tipo_integracao: 2 };
+  if (tiktok && !bonif) fp = { indicador_pagamento: 0, forma_pagamento: '99', descricao_pagamento: 'TikTok Shop', valor_pagamento: total };
+  else if (/cart/.test(pag) && /d[eé]bito/.test(pag)) fp = { indicador_pagamento: 0, forma_pagamento: '04', valor_pagamento: total, tipo_integracao: 2 };
   else if (/cart/.test(pag)) fp = { indicador_pagamento: parcelas > 1 ? 1 : 0, forma_pagamento: '03', valor_pagamento: total, tipo_integracao: 2 };
   else if (/boleto/.test(pag)) fp = { indicador_pagamento: 0, forma_pagamento: '15', valor_pagamento: total };
   else if (!/pix/.test(pag) && !bonif) probs.push('forma de pagamento nao reconhecida: ' + (pag || 'vazia'));
@@ -223,6 +229,7 @@ async function montar(o) {
 
   const info = ['Pedido ' + o.name + '.'];
   if (bonif) info.push('Remessa em bonificacao, sem cobranca do destinatario.');
+  if (tiktok && !bonif) info.push('Venda pelo TikTok Shop' + (tiktokId ? ', pedido TikTok ' + tiktokId : '') + '.');
   const brl = (v) => r2(v).toFixed(2).replace('.', ',');
   if (!interna) info.push('ICMS DIFAL para a UF de destino (' + uf + '): R$ ' + brl(totDifal) + (totFcp > 0 ? ' + FCP R$ ' + brl(totFcp) : '') + '.');
   const totEst = totIcms + totDifal + totFcp;
@@ -353,7 +360,7 @@ const filtro = pedidoUnico ? ('name:' + pedidoUnico) : ("created_at:>='" + desde
 // busca o pedido direto pelo id. (2) A rede de seguranca pegava os 40 MAIS ANTIGOS pagos e nao enviados desde nfe_desde;
 // com mais de 40 pedidos ainda nao marcados como enviados na Shopify, os novos nunca entravam. Agora vem do mais novo para o
 // mais antigo, ate 100.
-const CAMPOS = 'id name createdAt displayFinancialStatus displayFulfillmentStatus cancelledAt email phone customAttributes{ key value }'
+const CAMPOS = 'id name createdAt displayFinancialStatus displayFulfillmentStatus cancelledAt email phone customAttributes{ key value } sourceName paymentGatewayNames'
   + ' localizationExtensions(first:5){ nodes{ purpose title value } } currentTotalPriceSet{ shopMoney{ amount } }'
   + ' ieMf: metafield(namespace:"an_fiscal", key:"ie"){ value }'
   + ' tags shippingAddress{ name firstName lastName address1 address2 city provinceCode zip phone countryCodeV2 }'

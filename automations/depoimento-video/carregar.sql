@@ -1,0 +1,12 @@
+-- [Serena] Video premiado (aprovar) · no "Carregar e Travar". $1 = id, $2 = token, $3 = acao.
+-- Para 'aprovar', trava a linha (pendente -> processando) na mesma consulta: dois cliques no link nao criam dois brindes.
+with alvo as (select * from depoimento_video_premio where id = $1::bigint and token = $2),
+trava as (update depoimento_video_premio d set status = 'processando'
+            from alvo where d.id = alvo.id and alvo.status = 'pendente' and $3 = 'aprovar' returning d.id)
+select coalesce((select jsonb_build_object(
+  'row', to_jsonb(a) - 'token',
+  'travou', exists (select 1 from trava),
+  'pedidos', (select ps.pedidos from serena_pedidos_status ps where ps.contato_id = a.contato_id),
+  'ja_premiado', exists (select 1 from depoimento_video_premio d2 where d2.status = 'aprovado' and d2.id <> a.id
+                           and (d2.telefone = a.telefone or (a.email is not null and d2.email = a.email))))
+  from alvo a), '{}'::jsonb) as r

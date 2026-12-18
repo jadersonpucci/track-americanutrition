@@ -1,4 +1,6 @@
-// [Serena WhatsApp] Lembrete de pagamento (2h e 24h) - 11/11/2026
+// [Serena WhatsApp] Lembrete de pagamento (2h e 24h) - 11/11/2026 · id WRSLtOLFFYsxB3Vy
+// 12/12/2026: texto personalizado com o produto (link: nome pelos itens do checkout; Pix: itens e valor exatos)
+// e oferta de PIX na conversa. Preco do link nao entra: a tabela produtos tem precos desatualizados.
 // Substitui os dois follow-ups antigos ("Link nao aberto", oL5sdxV2bQWGzUeC, e "Link aberto sem pagamento",
 // S9dhrGnafRbKMgOI), que juntos lembraram so 14 de 221 pessoas que receberam link e nao pagaram (out-nov/2026).
 //
@@ -53,11 +55,11 @@ const L = [];
 L.push("with ult as (select distinct on (m.contato_id) m.contato_id, m.id, m.criado_em as t, (regexp_match(m.texto, 'seguro[.]americanutrition[.]com/([A-Za-z0-9]+)'))[1] as slug");
 L.push(" from serena_mensagens m where m.papel in ('serena','humano') and m.canal = 'whatsapp' and (m.autor is null or m.autor = 'reprocessado')");
 L.push(" and m.texto ~ 'seguro[.]americanutrition[.]com/[A-Za-z0-9]+' and m.criado_em > now() - interval '46 hours' order by m.contato_id, m.criado_em desc),");
-L.push("lk as (select 'msg:' || u.id as ref, u.contato_id, u.t, null::text as pix_token, null::timestamptz as pix_expira,");
+L.push("lk as (select 'msg:' || u.id as ref, u.contato_id, u.t, null::text as pix_token, null::timestamptz as pix_expira, l.destino, null::text as pix_itens, null::numeric as pix_total,");
 L.push(" (select min(k.ts) from anl_clicks k where k.link_id = l.id and k.ts >= u.t - interval '1 minute' and anl_click_humano(k.ua)) as clique");
 L.push(" from ult u join anl_links l on l.slug = u.slug and l.dominio = 'seguro.americanutrition.com' where l.destino ilike '%checkout.americanutrition.com%'),");
 // Pix gerado na conversa e nao pago
-L.push("px as (select 'pix:' || p.token as ref, c.id as contato_id, p.criado_em as t, p.token as pix_token, p.expira_em as pix_expira, null::timestamptz as clique");
+L.push("px as (select 'pix:' || p.token as ref, c.id as contato_id, p.criado_em as t, p.token as pix_token, p.expira_em as pix_expira, null::text as destino, p.itens as pix_itens, p.total_reais as pix_total, null::timestamptz as clique");
 L.push(" from serena_pix_links p join lateral (select c.id from serena_contatos c where serena_tel_canon(c.telefone) = serena_tel_canon(p.telefone) order by c.atualizado_em desc nulls last limit 1) c on true");
 L.push(" where p.criado_em > now() - interval '46 hours' and not coalesce(p.pago, false)),");
 L.push("ev as (select distinct on (contato_id) * from (select * from lk union all select * from px) z order by contato_id, t desc),");
@@ -70,7 +72,9 @@ L.push(" (select r.resultado from serena_lembrete_pagamento r where r.ref = ev.r
 L.push(" (select r.criado_em from serena_lembrete_pagamento r where r.ref = ev.ref and r.etapa = 1) as r1_em,");
 L.push(" (select r.resultado from serena_lembrete_pagamento r where r.ref = ev.ref and r.etapa = 2) as r2");
 L.push(" from ev join serena_contatos c on c.id = ev.contato_id where not coalesce(c.bloqueado, false))");
-L.push("select x.ref, x.contato_id, x.t, x.pix_token, x.pix_expira, x.clique, x.tel, x.nome, x.falas, x.conversa, x.r1,");
+L.push("select x.ref, x.contato_id, x.t, x.pix_token, x.pix_expira, x.clique, x.tel, x.nome, x.falas, x.conversa, x.r1, x.pix_itens, x.pix_total,");
+// produtos do link de checkout (items=variante:qtd); so o nome (o preco da tabela produtos nao e confiavel)
+L.push(" (select string_agg(case when q.qtd > 1 then q.qtd || ' ' else '' end || pr.nome, ' + ') from (select mm[1] as vid, mm[2]::int as qtd from regexp_matches(coalesce(x.destino, ''), '([0-9]{10,})(?::|%3A|%3a)([0-9]+)', 'g') mm) q join lateral (select p2.nome from produtos p2 where p2.variant_id = q.vid limit 1) pr on true) as link_itens,");
 L.push(" case when length(x.tel) = 13 and x.tel like '55%' and substr(x.tel, 5, 1) = '9' then substr(x.tel, 1, 4) || substr(x.tel, 6) else null end as tel_alt,");
 L.push(" case when x.t > now() - interval '20 hours' then 1 else 2 end as etapa");
 L.push(" from x where coalesce(x.tel, '') <> '' and x.ult_papel is distinct from 'cliente' and (");
@@ -122,19 +126,32 @@ function primeiroNome(n) {
   return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
 }
 const saud = dec.horaBR < 12 ? 'Bom dia' : (dec.horaBR < 18 ? 'Boa tarde' : 'Boa noite');
+// produto do pedido: Pix traz itens e valor exatos; link traz so o nome (preco da tabela produtos nao e confiavel)
+function produtoDe(c) {
+  const t = String(c.pix_itens || c.link_itens || '').replace(/\\s*\\(frete gr[aá]tis\\)/gi, '').replace(/^1x\\s+/i, '').replace(/\\s+\\+\\s+1x\\s+/gi, ' + ').trim();
+  if (!t || /renova[cç][aã]o|assinatura/i.test(t) || t.length > 90) return '';
+  return t.split(' + ').map((s) => s.replace(/\\s+-\\s+[^0-9]+$/, '')).join(' + ');
+}
+function brl(v) { const n = Number(v); return n > 0 ? 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ''; }
 function texto(c, tipo, n) {
   const v = n ? ', ' + n : '';
+  const prod = produtoDe(c);
+  const multi = /\\+|^\\d/.test(prod);
+  const seu = prod ? (multi ? 'seu pedido (' + prod + ')' : 'seu ' + prod) : 'seu pedido';
+  const Seu = seu.charAt(0).toUpperCase() + seu.slice(1);
+  const val = tipo === 'pix' ? brl(c.pix_total) : '';
+  const comValor = val ? ' (' + val + ')' : '';
   if (Number(c.etapa) === 1) {
-    if (tipo === 'pix') return 'Oi' + v + '! O PIX do seu pedido ainda não apareceu como pago por aqui 🙂 Conseguiu pagar? Se deu algum problema com o código, me avisa que eu gero outro na hora.';
-    if (tipo === 'link_aberto') return 'Oi' + v + '! Tudo certo com o seu pedido? 🙂 Ficou alguma dúvida sobre o produto, o frete ou o pagamento? No cartão dá para dividir em até 3x sem juros, e se preferir eu gero o PIX ou o boleto por aqui.';
-    if (tipo === 'conversou') return 'Oi' + v + '! Ficou mais alguma dúvida que eu possa tirar? O link que te mandei continua valendo, e se preferir eu gero o PIX aqui mesmo 🙂';
-    return 'Oi' + v + '! Te mandei o link do pedido mais cedo, conseguiu abrir? 🙂 Se for mais fácil, eu gero o PIX aqui mesmo na conversa. Quer que eu gere?';
+    if (tipo === 'pix') return 'Oi' + v + '! O PIX do ' + seu + comValor + ' ainda não apareceu como pago por aqui 🙂 Conseguiu pagar? Se o código deu algum problema, me avisa que eu gero outro na hora.';
+    if (tipo === 'link_aberto') return 'Oi' + v + '! ' + Seu + ' continua separado aqui 🙂 Ficou alguma dúvida? No cartão dá para dividir em até 3x sem juros, ou eu gero o PIX agora mesmo na conversa, é só copiar e colar. Qual fica melhor para você?';
+    if (tipo === 'conversou') return 'Oi' + v + '! Ficou mais alguma dúvida sobre o ' + (prod && !multi ? prod : 'pedido') + '? O link continua valendo, e se for mais fácil eu gero o PIX aqui na conversa agora mesmo 🙂 Faço para você?';
+    return 'Oi' + v + '! ' + Seu + ' continua separado aqui 🙂 Se for mais fácil que o link, eu gero o PIX agora mesmo na conversa, é só copiar e colar. Faço o PIX para você?';
   }
   if (tipo === 'pix') {
-    if (c.pix_expira && new Date(c.pix_expira).getTime() < Date.now()) return saud + v + '! O código PIX que te mandei já venceu, mas eu gero um novo na hora se você ainda quiser o pedido 🙂 Quer que eu gere?';
-    return saud + v + '! Seu PIX ainda está esperando o pagamento 🙂 Se preferir, eu gero um código novo ou te mando o link para pagar no cartão. Posso ajudar?';
+    if (c.pix_expira && new Date(c.pix_expira).getTime() < Date.now()) return saud + v + '! O código PIX do ' + seu + comValor + ' venceu, mas eu gero um novo na hora se você ainda quiser 🙂 Gero para você?';
+    return saud + v + '! O PIX do ' + seu + comValor + ' ainda está esperando o pagamento 🙂 Se preferir, eu gero um código novo ou te mando o link para pagar no cartão em até 3x. Qual fica melhor?';
   }
-  return saud + v + '! Passando para o seu pedido não ficar esquecido 🙂 O link continua valendo, e se preferir pagar no PIX ou no boleto é só me responder aqui que eu gero na hora. Posso te ajudar com alguma dúvida?';
+  return saud + v + '! Passando para o ' + seu + ' não ficar esquecido 🙂 O link continua valendo, e se preferir pagar no PIX ou no boleto é só me responder aqui que eu gero na hora. Posso te ajudar com alguma dúvida?';
 }
 async function enviar(numero, msg) {
   try {

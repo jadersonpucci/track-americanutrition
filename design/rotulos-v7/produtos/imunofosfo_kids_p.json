@@ -1,0 +1,108 @@
+{
+  "slug": "imunofosfo_kids_p",
+  "nome_linhas": [
+    "IMUNO",
+    "FOSFO"
+  ],
+  "nome_cores": [
+    [
+      "#1F4392"
+    ],
+    [
+      "#1F4392"
+    ]
+  ],
+  "tarja": "IMUNOFOSFO KIDS",
+  "facts": {
+    "porcao": "Serving Size: 1 mL (20 drops)",
+    "porcoes": "Servings per Container: 30",
+    "linhas": [
+      [
+        "Niacin (vitamin B3)",
+        "12 mg",
+        "75 %"
+      ],
+      [
+        "Vitamin B12",
+        "3.6 mcg",
+        "150 %"
+      ],
+      [
+        "Calcium",
+        "230.2 mg",
+        "18 %"
+      ],
+      [
+        "Phosphorus",
+        "221.6 mg",
+        "18 %"
+      ],
+      [
+        "Magnesium (as oxide)",
+        "42.3 mg",
+        "10 %"
+      ],
+      [
+        "Zinc (as zinc sulfate)",
+        "6 mg",
+        "55 %"
+      ]
+    ],
+    "notas": [],
+    "cabecalho_esq": "Proprietary blend: 500 mg per mL"
+  },
+  "blocos_esq": [
+    {
+      "titulo": "Other ingredients",
+      "texto": "Purified water, glycerin, tangerine flavor, potassium sorbate (preservative)."
+    }
+  ],
+  "blocos_dir": [
+    {
+      "titulo": "Suggested use",
+      "texto": "Children 3 years and older: 10 drops in the morning and 10 drops at night (1 mL per day). May be held under the tongue for 1 minute. Do not exceed the suggested amount."
+    },
+    {
+      "titulo": "Warning",
+      "texto": "Consult the child's pediatrician before use, especially if the child takes medication or has a medical condition. Keep out of reach of children."
+    },
+    {
+      "titulo": "Distributed by",
+      "texto": "<b>America Nutrition L.S. LLC</b> · 169 Madison Avenue, New York, NY 10016 · USA<br>+1 (347) 222-5493 · americanutrition.com"
+    }
+  ],
+  "armazenamento": "Store away from light, heat and moisture. Once opened, consume within 60 days.",
+  "faixa_centro": "BIOIDENTICAL FORMULA · 500 mg PER mL<br>GMP-CERTIFIED · MADE IN THE USA",
+  "codigo_barras": "00199874024929",
+  "validade": "12/2028",
+  "lote": "10235KUS",
+  "qr_lote_url": "https://americanutrition.com/pages/batch?l=10235KUS",
+  "faixa_centro_x": 2090,
+  "barras_h": 230,
+  "gap_dir": 20,
+  "faixa_centro_dy": 78,
+  "armaz_dy": 78,
+  "armaz_x": 3160,
+  "armaz_w": 1190,
+  "fontes": {
+    "factsTit": 120,
+    "facts": 60,
+    "srv": 56,
+    "corpo": 54,
+    "tit": 48,
+    "nota": 46
+  },
+  "nome_tamanho": 370,
+  "nome_y": [
+    862,
+    1162
+  ],
+  "pilula_y": 1200,
+  "codebox_y": 1320,
+  "marca_top": 420,
+  "gap": 20,
+  "marca_largura": 1500,
+  "facts_pad": 8,
+  "tabela_cor": "#6083BB",
+  "tabela_com_ingredientes": true
+}

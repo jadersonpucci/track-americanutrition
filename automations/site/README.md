@@ -30,3 +30,25 @@ do Esquenta sai e a Black entra em todas as páginas.
 - Preços e descontos são proposta (ainda não existem descontos automáticos na Shopify): 1 frasco R$ 259,
   Kit 3 R$ 687, Kit 6 R$ 1.194; linha completa com 20 a 26%. Os botões levam à página do produto.
 - Atenção: a loja tem 20 temas (o limite da Shopify). Para criar outro tema, apague um antigo antes.
+
+## Foto do produto nas LPs (05/12/2026)
+
+`snippets/an-pdp-foto.liquid` ([`an-pdp-foto.liquid`](an-pdp-foto.liquid)), renderizado no `layout/theme.liquid` logo depois do
+`an-esquenta-popup`. Deixa a foto de `#anlp .offer-br-vis` no tamanho natural (não estica até a altura da coluna de preços),
+fixa ao rolar no computador e com no máximo 360 px no celular. A correção de 24/11 estava dentro do bloco da Black 2026 e
+saiu junto com ele; agora mora num arquivo próprio. Caixa da foto no computador: 1.175 px antes, 442 px depois.
+
+## Galeria de depoimentos: cards em branco no desktop (07/12/2026)
+
+`sections/depoimentos-galeria.liquid` (cópia em `depoimentos-galeria.liquid`), usada pela página /pages/depoimentos
+(template `page.depoimentos-2`). No desktop (4 colunas com CSS `columns`) alguns cards apareciam em branco; no celular
+(1 coluna) estava tudo certo. Causa provável: o Safari não pinta bem item com `transform`/animação dentro de `columns`.
+Correção só de CSS: `.depoimento-card`, `.depoimento-cta-card` e `.depoimento-skeleton` viraram `inline-block` com
+`width: 100%`, a animação de entrada ficou só fade (sem `translateY`) e o hover não levanta mais o card (só a sombra).
+Conferido no tema pelo md5 e no Chromium em 1440 px (60 cards, nenhum sem imagem).
+- **Segunda correção (mesmo dia):** o Jaderson confirmou que só o Safari do computador não mostrava (Chrome e celular
+  ok). O sintoma (card com altura, mas em branco) é o card preso em `opacity: 0`: a animação de entrada não rodava nos
+  cards das colunas 2 a 4. Agora o card não começa invisível (`animation: dep-fadeIn ... backwards`, sem `opacity: 0`
+  fixo; vale também para o card de CTA) e a galeria virou **grade** (`display: grid`, 4/3/1 colunas) em vez de CSS
+  `columns`. As linhas ficam alinhadas (sobra um espaço embaixo do card mais curto da linha). Conferido no tema pelo md5
+  e no Chromium (desktop: 4 colunas; iPhone 13: 1 coluna; opacity 1).

@@ -274,3 +274,22 @@ Pedido do Jaderson: pedido cancelado na Shopify cancela a nota na SEFAZ sozinho,
   `nfe_emissoes.status = cancelado`, `cancel_status`, `cancel_em` e a resposta em `resposta.cancelamento`, e avisa no
   Telegram. Pedido já enviado ou fora do prazo: só avisa no Telegram (NF-e de devolução com o contador), uma vez.
 - **Modo:** `serena_config.nfe_cancelar_auto` (`off` / `simulacao` / `on`). Ligado em `on` em 11/11.
+
+## Pedidos do TikTok Shop (07/12/2026)
+
+Caso AN-17118: pedido do TikTok Shop (canal `tiktok`, gateway `tiktok_shop`, tags `TikTokOrderID:...`, `Shipped by TikTok`,
+`Invoice required`) ficou em revisar com "forma de pagamento nao reconhecida: vazia": o cliente paga dentro do TikTok e o
+pedido chega sem o atributo `Pagamento` do checkout.
+
+- O `montar()` reconhece o pedido do TikTok (`sourceName = tiktok`, gateway com "tiktok" ou tag `TikTokOrderID:`) e manda
+  `forma_pagamento: '99'` com `descricao_pagamento: 'TikTok Shop'` (obrigatória no 99; sem ela a SEFAZ rejeita com 441).
+  As informações complementares levam "Venda pelo TikTok Shop, pedido TikTok <id>". `CAMPOS` passou a trazer
+  `sourceName paymentGatewayNames`.
+- **Sem intermediador** (`indicador_intermediario: 0`), por decisão do Jaderson em 07/12. Pela NT 2020.006, venda em
+  plataforma de terceiro leva `indicador_intermediario: 1` + `cnpj_intermediario` + `id_intermediario`; o CNPJ do TikTok
+  Shop não estava disponível. O código da loja no TikTok fica guardado em `serena_config.nfe_tiktok_shop_code`
+  (`BRBRLC93LLHD`) para quando for usar.
+- O desconto "TikTok Shop Discount" (pago pelo TikTok) não entra na nota: vale o total da Shopify (R$ 247,00 no caso).
+- Publicado no n8n em 07/12 (versão b388af02); conferido byte a byte com o repo (só a diferença de sempre nas linhas do
+  `limpa` e do `bonif`: escapes no repo, caracteres no n8n). Testado o `montar()` com o pedido real AN-17118 fora do n8n:
+  sem problemas, pagamento 99/TikTok Shop, CFOP 6108, DIFAL BA R$ 40,76.

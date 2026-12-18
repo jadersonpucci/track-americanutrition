@@ -6,11 +6,12 @@ const EVO = 'http://evolution-api-aru6-api-1:8080';
 const EVO_KEY = 'EVOLUTION_APIKEY';
 const TG = 'http://telegram-bot-api:8081/botTELEGRAM_BOT_TOKEN/sendMessage';
 // grupo "America Nutrition Alertas" em vez do privado de uma pessoa so: a equipe inteira ve.
-// Depoimento vai para o topico 1629 (Depoimentos); compra quente e risco para o 1628 (Atendimento).
+// Depoimento vai para o topico 1629 (Depoimentos); compra quente para o 1628 (Atendimento).
+// 02/12/2026: o risco ("ATENCAO - PRECISA DE HUMANO") nao avisa mais ninguem, a pedido do dono:
+// saiu do Telegram e do WhatsApp da Cris. Continua gravado em grupo_radar (alertado = false).
 const TG_CHAT = '-1003766435449';
 const TOPICO_DEPOIMENTOS = 1629;
 const TOPICO_ATENDIMENTO = 1628;
-const CRIS = '16464270203';
 const NL = String.fromCharCode(10);
 const ctx = $('Registrar e Pre-filtrar').first().json;
 const esc = (v) => (v === null || v === undefined || v === '') ? 'null' : ("'" + String(v).slice(0, 900).replace(/'/g, "''") + "'");
@@ -52,7 +53,8 @@ if (ehLid) {
     if (telefone) { await sql('insert into wa_identidades (telefone,lid,fonte) values (' + esc(telefone) + ',' + esc(ctx.autor_num) + ",'radar') on conflict (lid) where lid is not null do nothing;"); }
   }
 }
-const insRadar = await sql('insert into grupo_radar (grupo_jid,grupo_nome,autor,push_name,msg_id,texto,tipo,confianca,resumo,alertado) values (' + esc(ctx.jid) + ',' + esc(ctx.grupo_nome) + ',' + esc(telefone || ctx.autor_num) + ',' + esc(ctx.push_name) + ',' + esc(ctx.msg_id) + ',' + esc(ctx.texto) + ',' + esc(tipo) + ',' + conf + ',' + esc(resumo) + ',true) on conflict (msg_id) do nothing returning id;');
+const insRadar = await sql('insert into grupo_radar (grupo_jid,grupo_nome,autor,push_name,msg_id,texto,tipo,confianca,resumo,alertado) values (' + esc(ctx.jid) + ',' + esc(ctx.grupo_nome) + ',' + esc(telefone || ctx.autor_num) + ',' + esc(ctx.push_name) + ',' + esc(ctx.msg_id) + ',' + esc(ctx.texto) + ',' + esc(tipo) + ',' + conf + ',' + esc(resumo) + ',' + (tipo === 'risco' ? 'false' : 'true') + ') on conflict (msg_id) do nothing returning id;');
+if (tipo === 'risco') return [{ json: { tipo: tipo, confianca: conf, resumo: resumo, grupo: ctx.grupo_nome, telefone: telefone, origem: origem, avisado: false } }];
 // id da linha do radar: o botao do card precisa dele. Se a msg ja existia, o insert nao devolve nada e buscamos.
 let radarId = (Array.isArray(insRadar) && insRadar[0] && insRadar[0].id) ? insRadar[0].id : 0;
 if (!radarId) { const rr = await sql('select id from grupo_radar where msg_id = ' + esc(ctx.msg_id) + ' limit 1;'); radarId = (Array.isArray(rr) && rr[0] && rr[0].id) ? rr[0].id : 0; }
@@ -73,8 +75,4 @@ if (tipo === 'depoimento' && radarId) {
   corpoTG.reply_markup = { inline_keyboard: [[{ text: '\u2b50 Virar review no site', url: 'https://n8n.americanutrition.com/webhook/dep-review?t=an-dep-3Xk9Wq7Vz&id=' + radarId }]] };
 }
 await req({ method: 'POST', url: TG, headers: { 'Content-Type': 'application/json' }, body: corpoTG, json: true });
-if (tipo === 'risco') {
-  const w = '*ATENCAO - PRECISA DE HUMANO*' + NL + NL + '_' + ctx.grupo_nome + '_' + NL + (ctx.push_name || 'sem nome') + NL + contato + NL + NL + resumo + NL + NL + String(ctx.texto).slice(0, 300);
-  await req({ method: 'POST', url: EVO + '/message/sendText/Samuel', headers: { apikey: EVO_KEY, 'Content-Type': 'application/json' }, body: { number: CRIS, text: w, delay: 800, linkPreview: false }, json: true });
-}
 return [{ json: { tipo: tipo, confianca: conf, resumo: resumo, grupo: ctx.grupo_nome, telefone: telefone, origem: origem } }];
