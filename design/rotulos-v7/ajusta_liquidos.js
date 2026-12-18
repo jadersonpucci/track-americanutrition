@@ -33,7 +33,7 @@ const CFG = {
     mover: [{ reg: [3, 76, 52, 80], alvo: 'titulo' }],          // "— OTHER INGREDIENTS" (desce junto com a caixa)
     apagar: [[3, 81, 99, 86.5, 'texto'], [3, 88.2, 100, 97, 'armazenamento']],
     ingredientes: { x: 4, w: 94, f: 3.4, cor: '#22304F', texto: INGR(false) },
-    armaz: { x: 15, y: [108.3, 111.8], f: 2.75, cor: '#FFFFFF', sol: { cx: 9.4, cy: 109.6, r: 1.1, raio: 2.8 },
+    armaz: { x: 14.6, y: [109.0, 112.25], f: 2.6, cor: '#FFFFFF', sol: { cx: 9.3, cy: 110.4, r: 1.05, raio: 2.65 },
       linhas: ['STORE AWAY FROM LIGHT, HEAT AND MOISTURE.', 'ONCE OPENED, CONSUME WITHIN 60 DAYS.'] },
     troca_digito: { faixa: [224, 11, 322, 15], de_indice: 18, molde_indice: 7 },   // "3 times" -> "2 times" (copia o "2" de "20 drops")
     limite_texto: 99, ingr_topo: 81.6
@@ -48,6 +48,11 @@ const CFG = {
     mover: [{ reg: [60, 1295, 800, 1350], alvo: 'titulo', extra: 14 }],
     apagar: [[60, 1370, 1580, 1440, 'texto']],
     ingredientes: { x: 75, w: 1482, f: 53.7, cor: '#1E3A34', texto: INGR(false) },
+    // 18/12 (Jaderson): "Store away" mais baixo, até perto da linha vermelha, letra um pouco menor (igual ao Liquid)
+    apagar_tudo: [[140, 1640, 245, 1750]],
+    apagar_extra: [[270, 1630, 1600, 1756]],
+    armaz: { x: 286, y: [1702, 1753], f: 41, cor: '#FFFFFF', sol: { cx: 190, cy: 1714, r: 19, raio: 42, traco: 6 },
+      linhas: ['STORE AWAY FROM LIGHT, HEAT AND MOISTURE.', 'ONCE OPENED, CONSUME WITHIN 60 DAYS.'] },
     limite_texto: 1515, ingr_topo: 1368
   },
   // Kids: unidades em pt (11,5 × 4,5 cm). Sem Mg (1 % VD < 2 %). "4 years and older" (o "4" vem do telefone, mesma fonte).
@@ -123,7 +128,7 @@ function montar({ C, M, dy }) {
     if (A.sol) { const S = A.sol, cx = S.cx * M, cy = S.cy * M; let raios = '';
       for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r1 = (S.r + 0.75) * M, r2 = S.raio * M;
         raios += `M${(cx + r1 * Math.cos(a)).toFixed(1)} ${(cy + r1 * Math.sin(a)).toFixed(1)}L${(cx + r2 * Math.cos(a)).toFixed(1)} ${(cy + r2 * Math.sin(a)).toFixed(1)}`; }
-      s += `<circle cx="${cx}" cy="${cy}" r="${S.r * M}" fill="${A.cor}"/><path d="${raios}" stroke="${A.cor}" stroke-width="${0.42 * M}" stroke-linecap="round" fill="none"/>`; } }
+      s += `<circle cx="${cx}" cy="${cy}" r="${S.r * M}" fill="${A.cor}"/><path d="${raios}" stroke="${A.cor}" stroke-width="${(S.traco || 0.42) * M}" stroke-linecap="round" fill="none"/>`; } }
   document.getElementById('s').innerHTML = s;
   return { fimTabela: fimTabela / M, fimIngr: fimIngr / M, linhasIngr: li.length, nomes: L.map(r => r.nome.length) };
 }
@@ -163,7 +168,8 @@ function montar({ C, M, dy }) {
         folhas().forEach(e => { const b = bb(e); if ((b.w || b.h) && dentro(b, Z.reg)) { const t = e.getAttribute('transform') || ''; e.setAttribute('transform', `translate(${ax} ${ay}) scale(${Z.escala}) translate(${-ax} ${-ay}) ${t}`.trim()); e.dataset.manter = '1'; nc++; } });
         log.cartao = nc; }
       // apaga tabela antiga, texto dos ingredientes e armazenamento
-      let n = 0; const regs = [C.tabela.apagar, ...C.apagar.map(a => a.slice(0, 4))];
+      let n = 0; const regs = [C.tabela.apagar, ...C.apagar.map(a => a.slice(0, 4)), ...(C.apagar_extra || [])];
+      folhas().forEach(e => { const b = bb(e); if ((b.w || b.h) && (C.apagar_tudo || []).some(z => dentro(b, z))) { e.remove(); n++; } });
       folhas().forEach(e => { if (e.dataset.manter) return; const b = bb(e); if (!b.w && !b.h) return; if (regs.some(z => dentro(b, z)) && (e.getAttribute('fill') || '') !== 'none') { e.remove(); n++; } });
       log.apagados = n;
       // desce o título "OTHER INGREDIENTS"
