@@ -3634,5 +3634,7 @@ chave tem backup `<chave>_bak_20261218`. O script confere cada trecho antes de t
 - **Composição** do Liquid, do Kids e do ImunoPet líquido pelas tabelas novas: complexo 700/500 mg, niacinamida,
   metilcobalamina e cálcio, fósforo e zinco do próprio complexo. O zinco caiu de 14 mg para 1 / 0,7 mg. Saiu o
   "Selo FDA".
-- Ficou de fora: o ImunoPet na base diz "máx. 15 gotas por dose, fase inicial 3x/dia", e o rótulo diz "máx. 15 gotas
-  por dia".
+- **ImunoPet líquido** (mesmo dia, `base-revisao/imunopet-rotulo-novo-20261218.sql`, backups `_bak_20261218b`): segue
+  o rótulo, com 1 gota/kg por dia, 1 vez ao dia, até 15 kg e no máximo 15 gotas por dia. Saiu a fase inicial de 3x ao
+  dia, que podia chegar a 45 gotas. O frasco tem uns 600 gotas: 40 dias no máximo, mais em pets menores. As cápsulas
+  (2 por dia) não mudaram.
