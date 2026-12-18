@@ -75,6 +75,9 @@ Vitamins & Minerals) aparece só "AMERICA NUTRITION L.S. LLC". Quem não fabrica
 ImunoFosfo 42, 60, 90 e 180 cápsulas usam o mesmo UPC 199284665736. Pela GS1, quantidade líquida diferente pede
 GTIN diferente (o caixa e os marketplaces tratam como o mesmo item). Vegan já tem o próprio.
 
+**Decisão (18/12/2026):** o Jaderson decidiu manter os códigos de barras como estão. O item fica fechado. Se um dia
+entrar em varejo físico ou marketplace que exija GTIN por item, ele volta a valer.
+
 ## B. Ajustes menores
 
 - Unidades da FDA: vitamina A em **mcg RAE** (D3, Life Hair, Propolis Extract, Vitamins & Minerals); niacina em
@@ -210,6 +213,6 @@ certa: vitamina E = 10 mg de vitamina E ativa (Jaderson), riboflavina é a próp
   linhas e os blocos de baixo desceram um pouco, com a advertência do ferro inteira acima da faixa.
 - "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
 
-Com isso os 14 rótulos estão ajustados. Continuam abertos: A7 (código de barras por quantidade), a confirmação GS1 do
+Com isso os 14 rótulos estão ajustados. Continuam abertos (A7 foi fechado por decisão do Jaderson): a confirmação GS1 do
 Omega 3 e do Propolis Extract, as fichas dos fabricantes (formas e ordem dos ingredientes) e os itens da parte C.
 Antes de imprimir, cada mudança tem de ser repetida no arquivo do Illustrator.
