@@ -130,6 +130,33 @@ originais ficaram intactos. **Replicar no Illustrator antes de imprimir.**
 - Os valores de minerais são calculados a partir da tabela de referência. A FDA cobra que o produto tenha pelo menos o
   declarado: uma análise de minerais de um lote confirma.
 
+### 18/12/2026 — Kids, Liquid e ImunoPet: itens A2, A3, A6 e ajustes menores
+
+Arquivos em `ajustados/` (SVG + prévia PNG), gerados por `../ajusta_liquidos.js` a partir dos oficiais. **Replicar no
+Illustrator antes de imprimir.** Decisões do Jaderson: minerais só do complexo (mesma proporção do ImunoFosfo),
+niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" para a faixa onde faltar espaço.
+
+| Por mL | Kids (500 mg) | Liquid (700 mg) | ImunoPet (500 mg, sem %VD) |
+|---|---|---|---|
+| Niacin | 12 mg · 75 % | 16.8 mg · 105 % | 12 mg |
+| Vitamin B12 | 3.6 mcg · 150 % | 5 mcg · 208 % | 3.6 mcg |
+| Calcium | 72 mg · 6 % | 101 mg · 8 % | 72 mg |
+| Phosphorus | 69 mg · 6 % | 97 mg · 8 % | 69 mg |
+| Zinc | 0.7 mg · 6 % | 1.0 mg · 9 % | 0.7 mg |
+| 2-Aminoethyl Phosphate Complex | 500 mg · † | 700 mg · † | 500 mg |
+
+- Magnésio fora da tabela: dá 1 % do VD, e abaixo de 2 % a FDA manda não declarar (101.36(b)(2)(i)). No Pet saiu
+  também, para a tabela caber. O magnésio continua citado nos ingredientes (sais do complexo).
+- A origem dos nutrientes foi para "Other ingredients" (cabe só assim nesses rótulos; 101.36(d) permite):
+  "Purified water, 2-aminoethyl phosphate complex (calcium, magnesium & zinc salts), glycerin, niacinamide,
+  [tangerine flavor,] potassium sorbate (preservative), methylcobalamin." **Ordem por peso a confirmar com o fabricante.**
+- Liquid: "20 drops (1 mL) **2 times** a day" (niacina 33,6 mg/dia, abaixo do UL de 35 mg); "Store away" foi para a
+  faixa de baixo, em branco, já sem o erro de vírgula; caixa da tabela 3,4 pt mais alta.
+- Kids: "Children **4 years** and older" (para 3 anos a FDA pediria a coluna de 1 a 3 anos, e a niacina passaria do UL);
+  caixa da tabela 4,1 pt mais alta; cartão do QR "scan for more info" a 78 % (canto de baixo à esquerda fixo).
+- ImunoPet: tabela mais compacta (a caixa ficou 4 pt mais baixa); título e ingredientes subiram.
+- **A mudar fora do rótulo (pedir OK antes):** a Serena e o site ainda falam Liquid 3× ao dia e Kids a partir de 3 anos.
+
 ### Anotado para o Omega 3 (próximo da fila)
 
 Referência do Jaderson: fish oil "(from anchovies, sardines, mackerel, and herring)". Alergênico: "Contains: fish
