@@ -187,3 +187,29 @@ niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" pa
 
 `ajustados/green_propolis.svg` (+ PNG), `../ajusta_v7.js green_propolis`. Só o "Distributed by:". A tabela já estava
 certa: vitamina E = 10 mg de vitamina E ativa (Jaderson), riboflavina é a própria fonte.
+
+### 18/12/2026 — Propolis Extract + Vitamins & Minerals: itens A3, A4 e unidades
+
+`ajustados/propolis_extract.svg` (+ PNG), `../ajusta_v7.js propolis_extract`.
+- Origem dos nutrientes com as formas da lista (Jaderson; **conferir com a ficha do fabricante**): retinol, ascorbic
+  acid, cholecalciferol, tocopherol, thiamine mononitrate, niacinamide, pyridoxine, cobalamin, D-biotin, calcium
+  pantothenate, zinc bisglycinate, sodium selenite.
+- Vitamina A em mcg RAE, niacina em mg NE. Valores e %VD iguais.
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
+
+### 18/12/2026 — Vitamins & Minerals: itens A3, A4 e unidades
+
+`ajustados/multivitamin.svg` (+ PNG), `../ajusta_v7.js multivitamin`.
+- A tabela em duas colunas não cabe a origem de cada nutriente na mesma linha. Por isso a origem foi para a lista de
+  ingredientes (101.36(d) permite as duas formas). Ela traz as formas da lista do Jaderson: ferrous bisglycinate, zinc
+  bisglycinate, niacinamide, d-alpha tocopheryl acetate, retinyl palmitate, cholecalciferol, cyanocobalamin, etc.
+  **A ordem dos ingredientes é estimada pelo peso de cada um: confirmar com o fabricante.**
+- Unidades: vitamina A em mcg RAE, niacina em mg NE e folato em mcg DFE (com "132 mcg folic acid"). Valores e %VD
+  iguais.
+- A tabela ficou mais baixa (linhas com passo fixo), a caixa encolheu junto. Os ingredientes passaram de 1 para 5
+  linhas e os blocos de baixo desceram um pouco, com a advertência do ferro inteira acima da faixa.
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
+
+Com isso os 14 rótulos estão ajustados. Continuam abertos: A7 (código de barras por quantidade), a confirmação GS1 do
+Omega 3 e do Propolis Extract, as fichas dos fabricantes (formas e ordem dos ingredientes) e os itens da parte C.
+Antes de imprimir, cada mudança tem de ser repetida no arquivo do Illustrator.
