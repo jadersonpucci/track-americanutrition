@@ -157,7 +157,12 @@ niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" pa
 - ImunoPet: tabela mais compacta (a caixa ficou 4 pt mais baixa); título e ingredientes subiram.
 - **A mudar fora do rótulo (pedir OK antes):** a Serena e o site ainda falam Liquid 3× ao dia e Kids a partir de 3 anos.
 
-### Anotado para o Omega 3 (próximo da fila)
+### 18/12/2026 — Omega 3: itens A3, A4 e A5
 
-Referência do Jaderson: fish oil "(from anchovies, sardines, mackerel, and herring)". Alergênico: "Contains: fish
-(anchovy, sardine, mackerel, herring)".
+`ajustados/omega3.svg` (+ PNG), gerado por `../ajusta_omega3.js`. **Replicar no Illustrator antes de imprimir.**
+- Tabela: "Vitamin E (as d-alpha tocopherol)" (Jaderson) e "Fish Oil (from anchovies, sardines, mackerel, and herring)"
+  (referência do Jaderson), EPA e DHA recuados como antes. Valores iguais.
+- Alergênico (FALCPA): "**Contains: fish (anchovy, sardine, mackerel, herring).**" O parágrafo ganhou uma linha, e os
+  blocos de baixo desceram 27, 15 e 5 un. (os vãos entre eles ficaram menores), sem encostar na faixa.
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
+- Logo MEG-3 mantido: o Jaderson confirmou que o óleo é MEG-3 e há autorização.
