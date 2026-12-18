@@ -276,6 +276,6 @@ Correções em relação ao antigo:
   nota "Percent Daily values are based on a 2,000 calorie diet" (só vale quando a tabela tem macronutrientes).
 - Alegações de estrutura/função com asterisco e o aviso DSHEA completo ("These statements have not been evaluated…").
 - "Distribuited by" → "Distributed by:". Telefone e e-mail no padrão dos V7: +1 (347) 222-5493, contact@americanutrition.us.
-- Other ingredients no padrão da cápsula. O antigo citava "colorant" sem dizer qual; se a cápsula tiver corante, ele
-  precisa ser nomeado.
+- Other ingredients no padrão da cápsula. O antigo citava "colorant", mas a cápsula não tem corante (Jaderson,
+  18/12), então a lista padrão está certa.
 - Advertência própria de dose alta semanal: não tomar todo dia, não somar com outra vitamina D, cuidado com anticoagulantes (vitamina K).
