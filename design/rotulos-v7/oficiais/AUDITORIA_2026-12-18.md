@@ -166,3 +166,9 @@ niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" pa
   blocos de baixo desceram 27, 15 e 5 un. (os vãos entre eles ficaram menores), sem encostar na faixa.
 - "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
 - Logo MEG-3 mantido: o Jaderson confirmou que o óleo é MEG-3 e há autorização.
+
+### 18/12/2026 — D3 Vitamin with K2 and A: unidade e item A4
+
+`ajustados/d3k2a.svg` (+ PNG), gerado por `../ajusta_v7.js d3k2a` (versão genérica do script do Omega 3).
+- Vitamina A em "600 mcg RAE" (unidade da FDA). Os outros valores não mudaram.
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
