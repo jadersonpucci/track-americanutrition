@@ -172,3 +172,13 @@ niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" pa
 `ajustados/d3k2a.svg` (+ PNG), gerado por `../ajusta_v7.js d3k2a` (versão genérica do script do Omega 3).
 - Vitamina A em "600 mcg RAE" (unidade da FDA). Os outros valores não mudaram.
 - "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
+
+### 18/12/2026 — Life Hair: itens A3, A4 e unidades
+
+`ajustados/lifehair.svg` (+ PNG), `../ajusta_v7.js lifehair`.
+- Origem dos nutrientes que faltavam, com as formas mais comuns (Jaderson, sem ficha do fabricante — **conferir com a
+  ficha quando chegar**): thiamine mononitrate, niacinamide, D-biotin, ferrous bisglycinate, zinc bisglycinate,
+  sodium selenite, silicon dioxide. Riboflavina não precisa ("riboflavin" é a própria fonte).
+- Unidades: vitamina A em mcg RAE, niacina em mg NE. Valores e %VD iguais.
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
+- Na Green Propolis, "Riboflavin" também já está certo (a fonte é a própria riboflavina): o item A3 dela cai.

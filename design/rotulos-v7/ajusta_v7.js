@@ -8,6 +8,19 @@ const dir = __dirname, OF = path.join(dir, 'oficiais'), OUT = path.join(OF, 'aju
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 
 const CFG = {
+  // Life Hair: formas "comuns" escolhidas pelo Jaderson (18/12) para os nutrientes sem origem; niacina em mg NE e
+  // vitamina A em mcg RAE (101.9(c)(8)(iv)). Valores e %VD iguais.
+  lifehair: { src: 'lifehair_oficial.svg', nav: '#200B2A', linha: '#E2C9EC', txt: '#3B2B44',
+    tab: { x: [117.4, 1161.5], topo: 319.5, fundoRegras: 999.1, f: 23.6, apagar: [100, 320.2, 1185, 1066],
+      linhas: [['Vitamin A (as retinol)', '600 mcg RAE', '67 %'], ['Vitamin C (as ascorbic acid)', '45 mg', '50 %'],
+        ['Vitamin E (as d-alpha tocopherol)', '10 mg', '67 %'], ['Thiamin (as thiamine mononitrate)', '1.2 mg', '100 %'],
+        ['Riboflavin', '1.3 mg', '100 %'], ['Niacin (as niacinamide)', '16 mg NE', '100 %'], ['Vitamin B6 (as pyridoxine)', '1.3 mg', '76 %'],
+        ['Folate (240 mcg folic acid)', '400 mcg DFE', '100 %'], ['Vitamin B12 (as cobalamin)', '2.4 mcg', '100 %'],
+        ['Biotin (as D-biotin)', '30 mcg', '100 %'], ['Pantothenic Acid (as calcium pantothenate)', '5 mg', '100 %'],
+        ['Iron (as ferrous bisglycinate)', '7 mg', '39 %'], ['Zinc (as zinc bisglycinate)', '7 mg', '64 %'],
+        ['Selenium (as sodium selenite)', '34 mcg', '62 %'], ['Silicon (as silicon dioxide)', '1 mg', '†']],
+      nota: '† Daily Value not established.' },
+    nome: [3060, 1000, 3600, 1070], dist: 'AUTO' },
   // D3: vitamina A em mcg RAE (101.9(c)(8)(iv)); resto igual. Sem nota (todos os nutrientes têm %VD).
   d3k2a: { src: 'd3k2a_oficial.svg', nav: '#391C09', linha: '#ECD7C9', txt: '#472F1F',
     tab: { x: [123.8, 1154.3], topo: 356.9, fundoRegras: 624.9, f: 30.5, apagar: [100, 357.5, 1180, 664],
@@ -31,7 +44,10 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     let x = 1e9, y = 1e9, h = 0; s.querySelectorAll('path,use').forEach(e => { if (e.closest('defs,clipPath,mask,symbol,pattern')) return; const b = e.getBoundingClientRect(); if (!b.width) return;
       const bx = (b.left - r.left) * q, by = (b.top - r.top) * q, bw = b.width * q, bh = b.height * q;
       if (bx >= z[0] && by >= z[1] && bx + bw <= z[2] && by + bh <= z[3]) { x = Math.min(x, bx); y = Math.min(y, by); h = Math.max(h, bh); } });
-    return { x, y, h }; }, C.nome);
+    let cor = ''; s.querySelectorAll('path,use').forEach(e => { if (cor || e.closest('defs,clipPath,mask,symbol,pattern')) return; const b = e.getBoundingClientRect(); if (!b.width) return;
+      const by = (b.top - r.top) * q, bx = (b.left - r.left) * q; if (bx >= z[0] && bx < z[2] && by > y + h * 1.8 && by < y + h * 4) cor = getComputedStyle(e).fill; });
+    return { x, y, h, cor }; }, C.nome);
+  if (C.dist === 'AUTO') C.dist = nome.cor || '#333333';
 
   // conteúdo novo (tabela, ingredientes, "Distributed by:") -> contorno
   const hf = path.join(TMP, 'om.html');
@@ -44,29 +60,29 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     const T = (x, y, t, px, peso, anc, cor) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="InterT" font-weight="${peso}" font-size="${px.toFixed(3)}" fill="${cor}"${anc ? ` text-anchor="${anc}"` : ''}>${t.replace(/&/g, '&amp;')}</text>`;
     let s = '';
     // ---- tabela ----
-    const Tb = C.tab, f = Tb.f, k = 1, fh = 25.2, fn = 24, cap = 0.727 * f, gap = 22;
+    const Tb = C.tab, f = Tb.f, k = f / 30.5, fh = 25.2 * k, fn = 24 * k, cap = 0.727 * f, gap = 22 * k;
     const xL = Tb.x[0], xR = Tb.x[1], y0 = Tb.topo;
     const R = (y, h, cor) => `<rect x="${xL}" y="${y.toFixed(2)}" width="${(xR - xL).toFixed(2)}" height="${h.toFixed(2)}" fill="${cor}"/>`;
     const dvW = Math.max(w('% Daily', fh, 700), w('Value', fh, 700), ...Tb.linhas.map(r => w(r[2], f, 400)));
     const amW = Math.max(w('Amount', fh, 700), w('Per Serving', fh, 700), ...Tb.linhas.map(r => w(r[1], f, 400)));
     const xDV = xR, xAm = xR - dvW - gap * 1.6, nomeMax = xAm - amW - gap * 1.4 - xL;
-    const ind = 34;
+    const ind = 34 * k;
     const quebra = (t, max) => { if (w(t, f, 400) <= max) return [t]; const i = t.indexOf(' ('); if (i > 0 && w(t.slice(0, i), f, 400) <= max && w(t.slice(i + 1), f, 400) <= max) return [t.slice(0, i), t.slice(i + 1)];
       const ps = t.split(' '); let a = ''; const o = []; for (const p of ps) { const c = a ? a + ' ' + p : p; if (w(c, f, 400) > max && a) { o.push(a); a = p; } else a = c; } o.push(a); return o; };
     const L = Tb.linhas.map(r => { const sub = /^\s{2}/.test(r[0]); const t = r[0].trim(); return { sub, nome: quebra(t, nomeMax - (sub ? ind : 0)), q: r[1], dv: r[2] }; });
-    const hdrB1 = y0 + 14 + 0.727 * fh, hdrB2 = hdrB1 + 1.15 * fh, regra1 = hdrB2 + 12, regra2 = regra1 + 2.3 + 9;
+    const hdrB1 = y0 + 14 * k + 0.727 * fh, hdrB2 = hdrB1 + 1.15 * fh, regra1 = hdrB2 + 12 * k, regra2 = regra1 + 2.3 * k + 9 * k;
     s += T(xAm, hdrB1, 'Amount', fh, 700, 'end', C.nav) + T(xAm, hdrB2, 'Per Serving', fh, 700, 'end', C.nav);
     s += T(xDV, hdrB1, '% Daily', fh, 700, 'end', C.nav) + T(xDV, hdrB2, 'Value', fh, 700, 'end', C.nav);
-    s += R(regra1, 2.3, C.nav) + R(regra2, 2.3, C.nav);
-    const extra = L.reduce((a, r) => a + r.nome.length - 1, 0) * 1.18 * f, ini = regra2 + 2.3;
+    s += R(regra1, 2.3 * k, C.nav) + R(regra2, 2.3 * k, C.nav);
+    const extra = L.reduce((a, r) => a + r.nome.length - 1, 0) * 1.18 * f, ini = regra2 + 2.3 * k;
     const p = (Tb.fundoRegras - ini - extra) / L.length;
     let y = ini;
     L.forEach((r, i) => { const h = p + (r.nome.length - 1) * 1.18 * f, lh = cap + (r.nome.length - 1) * 1.18 * f, bl = y + (h - lh) / 2 + cap;
-      r.nome.forEach((t, j) => { s += T(xL + 3 + (r.sub ? ind : 0), bl + j * 1.18 * f, t, f, 400, '', C.nav); });
+      r.nome.forEach((t, j) => { s += T(xL + 3 * k + (r.sub ? ind : 0), bl + j * 1.18 * f, t, f, 400, '', C.nav); });
       s += T(xAm, bl, r.q, f, 400, 'end', C.nav) + T(xDV, bl, r.dv, f, 400, 'end', C.nav);
-      y += h; if (i < L.length - 1) s += R(y - 1.15, 2.3, C.linha); });
-    s += R(y - 1.15, 11.5, C.nav);
-    if (Tb.nota) { const nb = y - 1.15 + 11.5 + 9 + 0.727 * fn; s += T(xL + 3, nb, Tb.nota, fn, 400, '', C.nav); }
+      y += h; if (i < L.length - 1) s += R(y - 1.15 * k, 2.3 * k, C.linha); });
+    s += R(y - 1.15 * k, 11.5 * k, C.nav);
+    if (Tb.nota) { const nb = y - 1.15 * k + 11.5 * k + 9 * k + 0.727 * fn; s += T(xL + 3 * k, nb, Tb.nota, fn, 400, '', C.nav); }
     // ---- ingredientes (texto corrido com um trecho em negrito) ----
     let linhas = []; if (C.ingr) { const I = C.ingr; const pal = []; I.partes.forEach(([t, peso]) => t.split(' ').forEach(p2 => pal.push([p2, peso])));
     let cur = [], lw = 0; const sp = w(' ', I.f, 400);
