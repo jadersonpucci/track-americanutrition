@@ -8,6 +8,9 @@ const dir = __dirname, OF = path.join(dir, 'oficiais'), OUT = path.join(OF, 'aju
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 
 const CFG = {
+  // Green Propolis: tabela já certa (vitamina E = 10 mg de vitamina E ativa, confirmado pelo Jaderson; riboflavina é a
+  // própria fonte). Só o "Distributed by:".
+  green_propolis: { src: 'green_propolis_oficial.svg', nome: [3060, 1000, 3600, 1070], dist: 'AUTO' },
   // Life Hair: formas "comuns" escolhidas pelo Jaderson (18/12) para os nutrientes sem origem; niacina em mg NE e
   // vitamina A em mcg RAE (101.9(c)(8)(iv)). Valores e %VD iguais.
   lifehair: { src: 'lifehair_oficial.svg', nav: '#200B2A', linha: '#E2C9EC', txt: '#3B2B44',
@@ -59,6 +62,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     const w = (t, px, peso) => { ctx.font = `${peso} ${px}px InterT`; return ctx.measureText(t).width; };
     const T = (x, y, t, px, peso, anc, cor) => `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-family="InterT" font-weight="${peso}" font-size="${px.toFixed(3)}" fill="${cor}"${anc ? ` text-anchor="${anc}"` : ''}>${t.replace(/&/g, '&amp;')}</text>`;
     let s = '';
+    if (C.tab) {
     // ---- tabela ----
     const Tb = C.tab, f = Tb.f, k = f / 30.5, fh = 25.2 * k, fn = 24 * k, cap = 0.727 * f, gap = 22 * k;
     const xL = Tb.x[0], xR = Tb.x[1], y0 = Tb.topo;
@@ -83,6 +87,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
       y += h; if (i < L.length - 1) s += R(y - 1.15 * k, 2.3 * k, C.linha); });
     s += R(y - 1.15 * k, 11.5 * k, C.nav);
     if (Tb.nota) { const nb = y - 1.15 * k + 11.5 * k + 9 * k + 0.727 * fn; s += T(xL + 3 * k, nb, Tb.nota, fn, 400, '', C.nav); }
+    }
     // ---- ingredientes (texto corrido com um trecho em negrito) ----
     let linhas = []; if (C.ingr) { const I = C.ingr; const pal = []; I.partes.forEach(([t, peso]) => t.split(' ').forEach(p2 => pal.push([p2, peso])));
     let cur = [], lw = 0; const sp = w(' ', I.f, 400);
@@ -93,7 +98,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     // ---- Distributed by ----
     const fd = nome.h * 0.98; s += T(nome.x, nome.y - fd * 0.55, 'Distributed by:', fd, 400, '', C.dist);
     document.getElementById('s').innerHTML = s;
-    return { p, linhasIngr: linhas.length, nomeLinhas: L.map(r => r.nome.length) };
+    return { p: typeof p === 'number' ? p : 0, linhasIngr: linhas.length, nomeLinhas: typeof L !== 'undefined' ? L.map(r => r.nome.length) : [] };
   }, { C, nome });
   const pdf = path.join(TMP, 'om.pdf'); await pc.pdf({ path: pdf, width: Math.ceil(W) + 'px', height: Math.ceil(H) + 'px', pageRanges: '1' }); await pc.close();
   const raw = pdf.replace(/\.pdf$/, '.raw.svg'); execFileSync('pdftocairo', ['-svg', pdf, raw]);
@@ -116,7 +121,7 @@ const fontes = [400, 700].map(w => `@font-face{font-family:'InterT';font-weight:
     const alvo = (e, z) => { let t = e, a = e.parentElement; while (a && a !== s) { if (a.hasAttribute('clip-path') && dentro(bb(a), z)) t = a; a = a.parentElement; } return t; };
     const marcados = (C.blocos || []).map(B => { const set = new Set(); folhas().forEach(e => { const b = bb(e); if ((b.w || b.h) && dentro(b, B.reg)) set.add(alvo(e, B.reg)); });
       return [...set].filter(e => ![...set].some(o => o !== e && o.contains(e))); });
-    let n = 0; folhas().forEach(e => { const b = bb(e); if ((b.w || b.h) && (dentro(b, C.tab.apagar) || (C.ingr && dentro(b, C.ingr.apagar))) && (e.getAttribute('fill') || '') !== 'none') { e.remove(); n++; } });
+    let n = 0; folhas().forEach(e => { const b = bb(e); if ((b.w || b.h) && ((C.tab && dentro(b, C.tab.apagar)) || (C.ingr && dentro(b, C.ingr.apagar))) && (e.getAttribute('fill') || '') !== 'none') { e.remove(); n++; } });
     const desl = (C.blocos || []).map((B, i) => Math.max(0, desce - B.aperta));
     if (desce) marcados.forEach((es, i) => es.forEach(e => e.isConnected && desloca(e, desl[i])));
     const fr = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${NOVO}</svg>`, 'image/svg+xml').documentElement;

@@ -182,3 +182,8 @@ niacina = niacinamide, B12 = methylcobalamin, Liquid 2× ao dia, "Store away" pa
 - Unidades: vitamina A em mcg RAE, niacina em mg NE. Valores e %VD iguais.
 - "Distributed by:" acima de AMERICA NUTRITION L.S. LLC.
 - Na Green Propolis, "Riboflavin" também já está certo (a fonte é a própria riboflavina): o item A3 dela cai.
+
+### 18/12/2026 — Green Propolis: item A4
+
+`ajustados/green_propolis.svg` (+ PNG), `../ajusta_v7.js green_propolis`. Só o "Distributed by:". A tabela já estava
+certa: vitamina E = 10 mg de vitamina E ativa (Jaderson), riboflavina é a própria fonte.
