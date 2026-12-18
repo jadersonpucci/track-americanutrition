@@ -103,3 +103,34 @@ GTIN diferente (o caixa e os marketplaces tratam como o mesmo item). Vegan já t
 - **Ingrediente principal da linha ImunoFosfo:** a tabela mostra cálcio, fósforo, magnésio e zinco e não diz de que
   ingrediente vêm cálcio e fósforo (A3). Pela FDA, todo ingrediente dietético precisa ser declarado. Se for
   fosfoetanolamina, ela precisa aparecer, e pode exigir notificação de novo ingrediente (NDI).
+
+## Correções aplicadas
+
+### 18/12/2026 — ImunoFosfo em cápsula (90, 60, Phase One, Vegan, Plus): itens A2, A3 e A4
+
+Arquivos em `ajustados/` (SVG + prévia PNG), gerados por `../ajusta_tabela_imuno.js` a partir dos oficiais. Os
+originais ficaram intactos. **Replicar no Illustrator antes de imprimir.**
+
+- Tabela por porção ("Amount Per Serving"), sem "Calories 0" e sem "Proprietary blend". Origem de cada mineral no
+  estilo da tabela de referência, sem a palavra "phosphoethanolamine" (decisão do Jaderson).
+- Quantidades: 650 mg de complexo por cápsula (Jaderson), na proporção da referência (540 mg: Ca 6 %, P 6 %, Mg 1 %,
+  Zn 7 % VD, lidos com os VD atuais da FDA) × 650/540.
+
+| | 3 cápsulas (90, 60, Vegan, Plus) | 6 cápsulas (Phase One) |
+|---|---|---|
+| Calcium (as calcium 2-aminoethyl phosphate) | 282 mg · 22 % | 563 mg · 43 % |
+| Phosphorus (from 2-aminoethyl phosphate) | 271 mg · 22 % | 542 mg · 43 % |
+| Magnesium (as magnesium 2-aminoethyl phosphate) | 15 mg · 4 % | 30 mg · 7 % |
+| Zinc (as zinc 2-aminoethyl phosphate) | 2.8 mg · 25 % | 5.6 mg · 51 % |
+| 2-Aminoethyl Phosphate Complex | 1,950 mg · † | 3,900 mg · † |
+
+- Com esses valores, o Phase One fica em 5,6 mg de zinco por dia (o item A6, zinco acima do UL, deixou de existir).
+- "Distributed by:" acima de AMERICA NUTRITION L.S. LLC nos 5.
+- Tamanho da letra da tabela mantido como no rótulo (decisão do Jaderson); o item A1 continua como risco registrado.
+- Os valores de minerais são calculados a partir da tabela de referência. A FDA cobra que o produto tenha pelo menos o
+  declarado: uma análise de minerais de um lote confirma.
+
+### Anotado para o Omega 3 (próximo da fila)
+
+Referência do Jaderson: fish oil "(from anchovies, sardines, mackerel, and herring)". Alergênico: "Contains: fish
+(anchovy, sardine, mackerel, herring)".
