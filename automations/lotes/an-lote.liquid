@@ -66,6 +66,21 @@
 .anl-sec h4{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--b)}
 .anl-sec p{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--m)}
 .anl-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.anl-ref{border:1px solid var(--ln);border-radius:14px;padding:16px 16px 6px;margin:6px 0 14px;background:#fff}
+.anl-ref-h{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.anl-ref-h b{font-size:15px}
+.anl-ref-h span{font-size:12.5px;color:var(--m);line-height:1.45}
+.anl-ref-b{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.anl-ref .anl-btn.anl-btn--sec{background:#fff!important;color:#07388E!important;border:1.5px solid #07388E}
+.anl-ref-n{font-size:12.5px;color:var(--m);margin:0 0 10px}
+@media (max-width:520px){.anl-tbl td:nth-child(2),.anl-tbl th:nth-child(2){display:none}
+.anl-ref{padding:14px 14px 4px}.anl-ref .anl-tbl thead{display:none}
+.anl-ref .anl-tbl tr{display:block;padding:9px 0;border-bottom:1px solid var(--ln)}
+.anl-ref .anl-tbl td{display:block;border:0;padding:0;text-align:left!important}
+.anl-ref .anl-tbl td:first-child{font-weight:600;font-size:14px}
+.anl-ref .anl-tbl td:last-child{font-size:13px;color:#1F7A4D;margin-top:2px}
+.anl-ref .anl-tbl td:nth-child(2){display:block;font-size:12.5px;color:var(--m);margin-top:2px}.anl-ref .anl-tbl td:nth-child(2)::before{content:'Limite: '}
+.anl-ref-b .anl-btn{width:100%;justify-content:center}}
 .anl-tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);padding:6px 0;border-bottom:1.5px solid var(--n)}
 .anl-tbl td{padding:8px 0;border-bottom:1px solid var(--ln);vertical-align:top}
 .anl-tbl td:last-child,.anl-tbl th:last-child{text-align:right}
@@ -199,7 +214,20 @@
         + '</tbody></table>';
     }
     if (r.laudo_url) laudo += '<a class="anl-btn" href="' + esc(r.laudo_url) + '" target="_blank" rel="noopener">Ver laudo completo (PDF)</a>';
-    if (!an.length && !r.laudo_url) laudo += '<p>O laudo deste batch é enviado sob solicitação.</p>' + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo pelo WhatsApp');
+    var ref = r.ficha && r.ficha.laudo_ref;
+    if (!an.length && !r.laudo_url && ref && ref.lote !== r.codigo) {
+      // laudo real de OUTRO batch do mesmo produto: mostrado como referência, com o batch analisado escrito
+      laudo += '<p>O laudo deste batch (' + esc(r.codigo) + ') ainda não foi publicado. Abaixo, o laudo de referência do produto, feito em outro batch.</p>'
+        + '<div class="anl-ref"><div class="anl-ref-h"><b>' + esc(ref.titulo || 'Laudo') + ' · batch ' + esc(ref.lote) + '</b>'
+        + '<span>' + esc(ref.laboratorio) + '<br>Relatório ' + esc(ref.relatorio) + ' · emitido em ' + esc(ref.data) + '</span></div>'
+        + '<table class="anl-tbl"><thead><tr><th>Ensaio</th><th>Limite</th><th>Resultado</th></tr></thead><tbody>'
+        + (ref.ensaios || []).map(function (a) { return '<tr><td>' + esc(a.ensaio) + '</td><td>' + esc(a.especificacao) + '</td><td>' + esc(a.resultado) + ' ✓</td></tr>'; }).join('')
+        + '</tbody></table>'
+        + '<div class="anl-ref-b">' + (ref.url ? '<a class="anl-btn" href="' + esc(ref.url) + '" target="_blank" rel="noopener">Ver laudo original (PDF, inglês)</a>' : '')
+        + (ref.url_pt ? '<a class="anl-btn anl-btn--sec" href="' + esc(ref.url_pt) + '" target="_blank" rel="noopener">Tradução em português</a>' : '') + '</div>'
+        + '<p class="anl-ref-n">O laudo vale para o batch ' + esc(ref.lote) + '. Quer o do seu batch? Peça pelo WhatsApp.</p></div>'
+        + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo do meu batch');
+    } else if (!an.length && !r.laudo_url) laudo += '<p>O laudo deste batch é enviado sob solicitação.</p>' + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo pelo WhatsApp');
     laudo += '</div>';
     var nota = r.observacao ? '<div class="anl-note">' + esc(r.observacao) + '</div>' : '';
     var acao = kind === 'ok' ? '' : '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + r.codigo + ' e apareceu: ' + title + '.', '', 'Falar no WhatsApp') + '</div>';
