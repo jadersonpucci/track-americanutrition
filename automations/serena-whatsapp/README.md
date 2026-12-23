@@ -3638,3 +3638,18 @@ chave tem backup `<chave>_bak_20261218`. O script confere cada trecho antes de t
   o rótulo, com 1 gota/kg por dia, 1 vez ao dia, até 15 kg e no máximo 15 gotas por dia. Saiu a fase inicial de 3x ao
   dia, que podia chegar a 45 gotas. O frasco tem uns 600 gotas: 40 dias no máximo, mais em pets menores. As cápsulas
   (2 por dia) não mudaram.
+
+## Médico e oncologista: a Serena volta a não recomendar (23/12/2026)
+
+O Jaderson reclamou que a Serena dizia "Vale avisar o oncologista que ela vai usar, levando o rótulo". A regra da
+base sempre foi não redirecionar para médico; os adendos de 02/11 e 11/11 tinham invertido isso no `system_prompt`
+("recomende avisar o médico que acompanha, levando o rótulo"). `base-revisao/medico-20261223.sql` (backup
+`system_prompt_bak_20261223`) desfaz em 9 trechos:
+- A Serena não recomenda por conta própria avisar, consultar ou levar o rótulo ao médico ou oncologista, e não fecha
+  respostas com "vale avisar o seu médico". Não fala mal de médicos nem desaconselha tratamento.
+- Ficam só as exceções de segurança, em uma frase, com "o profissional de saúde que te acompanha" (sem citar
+  oncologista): reação ou piora depois de começar; rins com função alterada; multivitamínico na quimio/radio; D3 50.000
+  todos os dias; Ômega 3 com vesícula/pancreatite; e quem pergunta se pode parar remédio ou tratamento (ninguém para por
+  conta própria).
+- Se o próprio cliente quiser mostrar ao médico, a Serena pode mandar o rótulo, sem comentar.
+- "Não interfere com medicamentos" continua; "sem contraindicações" continua proibido.
