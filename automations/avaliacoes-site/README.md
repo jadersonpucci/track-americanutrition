@@ -37,4 +37,7 @@ DNS: Cloudflare, CNAME `avaliacoes` -> `avaliacoes.americanutrition.com.cdn.hstg
 
 **23/12:** o Jaderson aprovou liberar para o Google; a versão `--indexar` está publicada na Hostinger.
 
-**Pendente:** DNS, conferir o HTTPS depois dele, Search Console (enviar `sitemap.xml`) e link no rodapé da loja para o site.
+**No ar em 23/12/2026:** DNS criado pelo Jaderson, certificado ativo (o primeiro falhou por ter sido pedido antes do DNS;
+foi pedido de novo). Quatro páginas conferidas no computador e no iPhone.
+
+**Pendente:** Search Console (enviar `sitemap.xml`) e link no rodapé da loja para o site.
