@@ -3653,3 +3653,18 @@ base sempre foi não redirecionar para médico; os adendos de 02/11 e 11/11 tinh
   conta própria).
 - Se o próprio cliente quiser mostrar ao médico, a Serena pode mandar o rótulo, sem comentar.
 - "Não interfere com medicamentos" continua; "sem contraindicações" continua proibido.
+
+## Representante: a Serena manda o link do cadastro (23/12/2026)
+
+Aprovado pelo Jaderson ("Serena manda o link"). No adendo de 10/11 "Revenda e parceria", quem quer ser representante
+(parceiro de indicação) recebe o link https://representantes.americanutrition.com/#cadastro em vez de passar os dados
+pela conversa. Ali a pessoa preenche, cria a senha e aceita o termo; a equipe aprova pelo Telegram e o sistema manda as
+boas-vindas no WhatsApp (ver `automations/afiliados/cadastro/README.md`).
+
+- Item 1 do adendo sem cupom (cadastros novos não têm cupom) e com pagamento mensal por PIX.
+- Para ler as regras: https://representantes.americanutrition.com/#termo, com resumo (20% sobre produtos sem frete,
+  PIX mensal na chave do próprio CPF, sem estoque, sem promessa de saúde, uso próprio não gera comissão e pode suspender).
+- A Serena não pede CPF, chave PIX nem senha pela conversa. `escalar_humano` só quando a pessoa já se cadastrou e quer
+  saber da aprovação, ou quando o link deu erro.
+- O caminho do revendedor (atacado) não mudou.
+- SQL: `base-revisao/representante-cadastro-20261223.sql`. Backup: `serena_config.system_prompt_bak_20261223b`.
