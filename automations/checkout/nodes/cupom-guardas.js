@@ -9,12 +9,15 @@ const MSG = 'Este cupom vale para no máximo 3 frascos de ImunoFosfo. Ajuste a q
 // Na Shopify os mesmos cupons estao com combinesWith todo false.
 const EXCLUSIVOS = ['ESQ10-U5E', 'ESQ15-U5E'];
 const MSG_EXC = 'O cupom do Esquenta Black Friday não pode ser usado junto com outros cupons.';
+// MINIMOS 23/12/2026: cupom 2027 (29 a 31/12) vale 10% a partir de R$ 400. A Shopify tambem confere; aqui e para o checkout avisar.
+const MINIMOS = { '2027': 400 };
 let out = Object.assign({}, $input.first().json || {});
 let subtotal = 0;
 try { subtotal = Number($('Montar Query').item.json.subtotal || 0); } catch (e) { subtotal = 0; }
+const minimo = function(c){ const m = c && c.valid ? MINIMOS[String(c.code || '').toUpperCase()] : 0; return (m && subtotal > 0 && subtotal < m) ? { valid:false, code:c.code, reason:'valor_minimo', message:'Este cupom vale para compras a partir de R$ ' + m + '.' } : c; };
 const bloqueia = function(c){ return !!(c && c.valid && String(c.code || '').toUpperCase() === CODE && subtotal > LIMITE); };
 if (out.multi && Array.isArray(out.coupons)) {
-  out.coupons = out.coupons.map(function(c){ return bloqueia(c) ? { valid:false, code:c.code, reason:'limite_frascos', message:MSG } : c; });
+  out.coupons = out.coupons.map(function(c){ return bloqueia(c) ? { valid:false, code:c.code, reason:'limite_frascos', message:MSG } : minimo(c); });
   const exc = out.coupons.find(function(c){ return c && c.valid && EXCLUSIVOS.indexOf(String(c.code || '').toUpperCase()) > -1; });
   if (exc) {
     out.coupons = out.coupons.map(function(c){ return (c === exc || !c) ? c : { valid:false, code:c.code, reason:'nao_acumula', message:MSG_EXC }; });
@@ -23,4 +26,4 @@ if (out.multi && Array.isArray(out.coupons)) {
   return [{ json: out }];
 }
 if (bloqueia(out)) { return [{ json: { valid:false, code:out.code, reason:'limite_frascos', message:MSG } }]; }
-return [{ json: out }];
+return [{ json: minimo(out) }];

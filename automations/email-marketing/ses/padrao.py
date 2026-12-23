@@ -655,7 +655,7 @@ EMAILS["7.5-dia-imunopet"] = [
 
 # Natal e fim de ano 2026 (Jaderson, 23/12): dia 25, ImunoFosfo a partir de 90 capsulas leva 1 Propolis Extract; dias 29 a 31, 10% acima de R$ 400
 NT_LINK = SITE + "/products/imunofosfo-fosfoetanolamina-phospho?variant=44436756234412&utm_source=email&utm_medium=email&utm_campaign=natal-2026"
-NT_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-natal-2026-email.jpg"
+NT_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-natal-2026-email.jpg?v=1798066893"
 EMAILS["7.6-natal-propolis"] = [
     topo_arte(NT_ARTE, NT_LINK, "Feliz Natal! Só hoje, 25/12: ImunoFosfo a partir de 90 cápsulas e o Propolis Extract é presente"),
     titulo("🎄 Presente de Natal", f"Feliz Natal, {NOME}!", pad="30px 32px 10px"),
@@ -665,7 +665,7 @@ EMAILS["7.6-natal-propolis"] = [
     acao([("🎁 Quero o meu presente", NT_LINK, "red"), ("Falar com a Serena", SERENA, "green")], "Só hoje, 25/12 · vale para o ImunoFosfo de 90 e de 180 cápsulas", pad="8px 32px 26px"),
 ]
 CD_LINK = "https://www.americanutrition.com/discount/2027?redirect=/collections/all&utm_source=email&utm_medium=email&utm_campaign=comece-2027"
-CD_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-comece-2027-email.jpg"
+CD_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-comece-2027-email.jpg?v=1798066894"
 EMAILS["7.7-comece-2027"] = [
     topo_arte(CD_ARTE, CD_LINK, "Comece 2027 abastecido: 10% em compras acima de R$ 400, até 31/12"),
     titulo("29 a 31 de dezembro", f"{NOME}, seu estoque chega até fevereiro?", pad="30px 32px 10px"),
