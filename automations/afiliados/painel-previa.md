@@ -12,3 +12,8 @@ O WhatsApp guarda a prévia de um link por um tempo; mensagens novas com o mesmo
 mostrar a prévia antiga até o cache expirar.
 
 Serena: adendo "Painel do Parceiro" em `serena-whatsapp/nodes/serena-config-adendos-prompt.md`.
+
+## Cadastro de representantes (23/12/2026)
+
+O painel ganhou o link "Cadastre-se" no login e as telas `#cadastro` e `#termo`. Ver `cadastro/README.md`.
+Backup do HTML anterior ao cadastro: guardado só fora do repositório (tem chaves do painel).
