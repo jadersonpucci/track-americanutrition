@@ -52,3 +52,14 @@ Conferido no tema pelo md5 e no Chromium em 1440 px (60 cards, nenhum sem imagem
   fixo; vale também para o card de CTA) e a galeria virou **grade** (`display: grid`, 4/3/1 colunas) em vez de CSS
   `columns`. As linhas ficam alinhadas (sobra um espaço embaixo do card mais curto da linha). Conferido no tema pelo md5
   e no Chromium (desktop: 4 colunas; iPhone 13: 1 coluna; opacity 1).
+
+## Páginas antigas fora do Google (23/12/2026)
+
+Aprovado pelo Jaderson. 11 páginas receberam o metafield `seo.hidden = 1` (`number_integer`): a Shopify as tira do sitemap e põe
+`noindex,nofollow`. Nada foi apagado, e elas seguem abrindo por link. O sitemap de páginas foi de 31 para 20.
+
+`order-tracking-form`, `tracking`, `rastreamento-america-nutrition`, `esquenta`, `dia-do-consumidor-america-nutrition`,
+`live-21-08-13h00-fosfoetanolamina`, `dep`, `ir`, `bundles`, `collection-bundle`, `claim-request`.
+
+`rastrear` ficou visível. Para desfazer: apagar o metafield `seo.hidden` da página. Se alguma voltar a ser usada em campanha
+(ex.: `esquenta` na próxima Black Friday), lembrar de desfazer antes.
