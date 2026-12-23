@@ -40,4 +40,7 @@ DNS: Cloudflare, CNAME `avaliacoes` -> `avaliacoes.americanutrition.com.cdn.hstg
 **No ar em 23/12/2026:** DNS criado pelo Jaderson, certificado ativo (o primeiro falhou por ter sido pedido antes do DNS;
 foi pedido de novo). Quatro páginas conferidas no computador e no iPhone.
 
-**Pendente:** Search Console (enviar `sitemap.xml`) e link no rodapé da loja para o site.
+**Pendente:** Search Console (enviar `sitemap.xml`).
+
+**Rodapé da loja (23/12/2026):** link "Avaliações e entrega" abaixo de "Depoimentos", em `sections/footer-group.json`
+(seção `custom_liquid_PbqcxJ`) do tema 155877212332. Para desfazer, basta apagar essa linha no editor do tema.
