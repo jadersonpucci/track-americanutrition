@@ -1,4 +1,4 @@
--- Natal 2026 (pedido do Jaderson em 23/12): 25/12 = todo pedido leva 1 Propolis Extract; 29 a 31/12 = 10% acima de R$ 400 (cupom 2027).
+-- Natal 2026 (pedido do Jaderson em 23/12): 25/12 = ImunoFosfo a partir de 90 capsulas leva 1 Propolis Extract; 29 a 31/12 = 10% acima de R$ 400 (cupom 2027).
 -- Modelos 7.6, 7.7 e 7.8 vem de templates/ (padrao.py). Estas funcoes so agendam quando chamadas (com o ok dos textos):
 --   select email_campanha_natal();          -- 25/12 8h as 9h39, base inteira
 --   select email_campanha_2027();           -- 29/12 10h as 10h59, quem comprou no ultimo ano

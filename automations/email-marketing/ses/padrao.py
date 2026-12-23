@@ -653,15 +653,16 @@ EMAILS["7.5-dia-imunopet"] = [
     acao([("Aproveitar o Dia do ImunoPet", PET_LINK, "red"), ("Falar com a Serena", SERENA, "green")], "Só hoje, 09/12, até 23h59 · vale só para o ImunoPet Cápsulas", pad="8px 32px 26px"),
 ]
 
-# Natal e fim de ano 2026 (pedido do Jaderson em 23/12): dia 25, todo pedido leva 1 Propolis Extract; dias 29 a 31, 10% acima de R$ 400
-NT_LINK = SITE + "/collections/all?utm_source=email&utm_medium=email&utm_campaign=natal-2026"
+# Natal e fim de ano 2026 (Jaderson, 23/12): dia 25, ImunoFosfo a partir de 90 capsulas leva 1 Propolis Extract; dias 29 a 31, 10% acima de R$ 400
+NT_LINK = SITE + "/products/imunofosfo-fosfoetanolamina-phospho?variant=44436756234412&utm_source=email&utm_medium=email&utm_campaign=natal-2026"
 NT_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-natal-2026-email.jpg"
 EMAILS["7.6-natal-propolis"] = [
-    topo_arte(NT_ARTE, NT_LINK, "Feliz Natal! Só hoje, 25/12: fez um pedido, leva 1 Propolis Extract de graça"),
-    titulo("Natal America Nutrition", f"Feliz Natal, {NOME}!", pad="30px 32px 10px"),
-    texto("Obrigado por estar com a gente neste ano.", "Hoje o presente é nosso: " + b("todo pedido feito neste 25/12 leva 1 Propolis Extract de graça") + ", junto com os seus produtos.", pad="8px 32px 12px"),
-    checklist("Como funciona", ["Compre o que quiser no site, até 23h59 de hoje.", "O presente entra sozinho. Não precisa colocar no carrinho nem usar cupom.", "É 1 por pedido, enquanto houver estoque. Na loja, ele custa R$&nbsp;67."]),
-    acao([("Fazer meu pedido", NT_LINK, "red"), ("Falar com a Serena", SERENA, "green")], "Só hoje, 25/12, até 23h59", pad="8px 32px 26px"),
+    topo_arte(NT_ARTE, NT_LINK, "Feliz Natal! Só hoje, 25/12: ImunoFosfo a partir de 90 cápsulas e o Propolis Extract é presente"),
+    titulo("🎄 Presente de Natal", f"Feliz Natal, {NOME}!", pad="30px 32px 10px"),
+    texto("Que hoje a sua casa esteja cheia, com mesa farta e gente querida por perto. Obrigado por estar com a gente neste ano.", "O nosso presente: " + b("comprando hoje o ImunoFosfo a partir de 90 cápsulas, você ganha 1 Propolis Extract") + ". Ele vai junto, na mesma caixa.", pad="8px 32px 12px"),
+    ficha([("ImunoFosfo 90 cápsulas (tradicional ou vegano)", "R$ 327 · 🎁 com 1 Propolis Extract"), ("ImunoFosfo 180 cápsulas", "R$ 597 · 🎁 com 1 Propolis Extract")], "Escolha o seu"),
+    checklist("Como funciona", ["Compre até 23h59 de hoje, 25/12.", "O presente entra sozinho. Não precisa colocar no carrinho nem usar cupom.", "É 1 por pedido, enquanto houver estoque. Na loja, ele custa R$&nbsp;67."]),
+    acao([("🎁 Quero o meu presente", NT_LINK, "red"), ("Falar com a Serena", SERENA, "green")], "Só hoje, 25/12 · vale para o ImunoFosfo de 90 e de 180 cápsulas", pad="8px 32px 26px"),
 ]
 CD_LINK = "https://www.americanutrition.com/discount/2027?redirect=/collections/all&utm_source=email&utm_medium=email&utm_campaign=comece-2027"
 CD_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-comece-2027-email.jpg"
@@ -699,7 +700,7 @@ ASSUNTOS = {
     "7.3-black-friday": "Black Friday: até 40% OFF em todos os produtos",
     "7.4-cyber-monday": "Cyber Monday: último dia com até 40% OFF",
     "7.5-dia-imunopet": "🐾 Dia do ImunoPet: Cápsulas de R$ 247 por R$ 157, só hoje",
-    "7.6-natal-propolis": "🎁 Feliz Natal, {{ nome }}! Tem presente no seu pedido de hoje",
+    "7.6-natal-propolis": "🎄 Feliz Natal, {{ nome }}! O Propolis é presente nosso",
     "7.7-comece-2027": "{{ nome }}, comece 2027 com o estoque cheio",
     "7.8-comece-2027-lembrete": "{{ nome }}, os 10% acabam hoje",
 }
@@ -722,7 +723,7 @@ PREVIAS = {
     "7.3-black-friday": "1 frasco 20%, 2 frascos 30%, 3 frascos 35%, 4 ou mais 40% OFF. Até segunda, 30/11.",
     "7.4-cyber-monday": "Só até hoje, 23h59. O desconto entra sozinho no carrinho.",
     "7.5-dia-imunopet": "Só nesta quarta, até 23h59. O desconto entra sozinho no carrinho.",
-    "7.6-natal-propolis": "Fez um pedido hoje, 25/12, leva 1 Propolis Extract de graça.",
+    "7.6-natal-propolis": "Só hoje, 25/12: ImunoFosfo a partir de 90 cápsulas leva 1 Propolis Extract de graça.",
     "7.7-comece-2027": "10% em compras acima de R$ 400, até 31/12. O cupom já está no botão.",
     "7.8-comece-2027-lembrete": "Compras acima de R$ 400, até 23h59. O cupom já está no botão.",
 }
