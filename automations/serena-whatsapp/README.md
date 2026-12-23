@@ -3657,7 +3657,7 @@ base sempre foi não redirecionar para médico; os adendos de 02/11 e 11/11 tinh
 ## Representante: a Serena manda o link do cadastro (23/12/2026)
 
 Aprovado pelo Jaderson ("Serena manda o link"). No adendo de 10/11 "Revenda e parceria", quem quer ser representante
-(parceiro de indicação) recebe o link https://representantes.americanutrition.com/#cadastro em vez de passar os dados
+(parceiro de indicação) recebe o link https://representantes.americanutrition.com/cadastro/ em vez de passar os dados
 pela conversa. Ali a pessoa preenche, cria a senha e aceita o termo; a equipe aprova pelo Telegram e o sistema manda as
 boas-vindas no WhatsApp (ver `automations/afiliados/cadastro/README.md`).
 

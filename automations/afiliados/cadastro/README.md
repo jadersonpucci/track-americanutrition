@@ -3,7 +3,7 @@
 Qualquer pessoa pode pedir para ser representante pelo Painel do Parceiro. O pedido entra como pendente e a equipe
 aprova ou recusa pelo Telegram.
 
-- Cadastro: https://representantes.americanutrition.com/#cadastro (também pelo link "Cadastre-se" na tela de login)
+- Cadastro: https://representantes.americanutrition.com/cadastro/ (também pelo link "Cadastre-se" na tela de login)
 - Termo em tela cheia, com opção de imprimir ou salvar em PDF: https://representantes.americanutrition.com/#termo
 
 ## Como funciona
@@ -78,3 +78,14 @@ igual ao de antes, só com o cadastro a mais.
 - Tela no navegador (computador e iPhone 13): link no login, validação, máscaras de CPF/WhatsApp, chave PIX preenchida
   pelo tipo, código em maiúsculas, aceite obrigatório, tela de sucesso, termo em tela cheia, voltar ao login, sem
   rolagem lateral e sem erro de JS. Conferido também no ar.
+
+## Ajustes de 23/12/2026 (mesmo dia, antes do primeiro aceite)
+
+- **Endereço próprio:** `https://representantes.americanutrition.com/cadastro/` (`hostinger-cadastro-index.php`, em `public_html/cadastro/index.php`).
+  É o mesmo painel, aberto no cadastro, com prévia própria no WhatsApp ("Seja um representante", imagem
+  `assets/representante-cadastro-og.jpg` do tema, fonte `og-cadastro.html`). `#cadastro` continua funcionando.
+- **Serena** manda esse endereço (backup `system_prompt_bak_20261223c`).
+- **Termo, cláusula 4.3:** comissão já paga de pedido cancelado é abatida automaticamente das próximas. O sistema faz isso
+  de verdade: ver `../estorno/README.md`.
+- **Termo, cláusula 6:** análise das vendas com IA, bloqueio e suspensão automáticos, com direito a revisão por uma pessoa
+  (LGPD, art. 20). O texto diz "pode usar": hoje o sistema só avisa a equipe, não suspende sozinho.
