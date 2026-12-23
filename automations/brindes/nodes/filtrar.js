@@ -5,11 +5,16 @@
 // PROMOCOES (06/12/2026): pedido pago criado dentro da janela, com uma das variantes gatilho, ganha o brinde da promocao
 // no mesmo pedido de bonificacao (1 por pedido). Fora da janela nao faz nada.
 // Mapa nome do brinde (minusculo, sem acento) -> variant id da Shopify. Para brinde novo, acrescentar aqui.
-const PRODUTOS = { 'imunofosfo 90': '44436756234412', 'life hair': '44852610826412' };
+const PRODUTOS = { 'imunofosfo 90': '44436756234412', 'life hair': '44852610826412', 'propolis extract': '43843418259628' };
 const PROMOCOES = [
   { nome: 'Dia do Presente 06/12', tag: 'DIA DO PRESENTE', ini: Date.parse('2026-12-06T00:00:00-03:00'), fim: Date.parse('2026-12-07T00:00:00-03:00'),
-    gatilho: ['44436756234412', '44436756267180'], brinde: { vid: '44852610826412', nome: 'Life Hair', qtd: 1 } }
+    gatilho: ['44436756234412', '44436756267180'], brinde: { vid: '44852610826412', nome: 'Life Hair', qtd: 1 } },
+  // gatilho null = qualquer pedido de venda (Natal 2026, pedido do Jaderson em 23/12)
+  { nome: 'Natal 25/12', tag: 'NATAL 2026', ini: Date.parse('2026-12-25T00:00:00-03:00'), fim: Date.parse('2026-12-26T00:00:00-03:00'),
+    gatilho: null, brinde: { vid: '43843418259628', nome: 'Propolis Extract', qtd: 1 } }
 ];
+// pedidos que nao sao venda de cliente: nao ganham brinde de promocao aberta
+const FORA = /^(DOACAO|COMERCIAL|BONIFICACAO|BRINDE)\b/i;
 const sem = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const vidNum = (g) => String(g || '').replace(/\D/g, '');
 const r = ($input.first().json || {});
@@ -38,7 +43,8 @@ for (const o of pedidos) {
   const vids = ((o.lineItems || {}).nodes || []).map((li) => vidNum(li && li.variant && li.variant.id));
   for (const p of PROMOCOES) {
     if (!(criado >= p.ini && criado < p.fim)) continue;
-    if (!vids.some((v) => p.gatilho.indexOf(v) >= 0)) continue;
+    if (p.gatilho && !vids.some((v) => p.gatilho.indexOf(v) >= 0)) continue;
+    if (!p.gatilho && ((o.tags || []).some((t) => FORA.test(sem(t))) || !/^\d{5}-?\d{3}$/.test(String((o.shippingAddress || {}).zip || '').trim()))) continue;
     if ((o.tags || []).some((t) => String(t).toUpperCase() === p.tag)) continue;
     if (!o.customer) {
       try { await this.helpers.httpRequest({ method: 'POST', url: 'https://n8n.americanutrition.com/webhook/serena-alerta', json: true, timeout: 8000,
