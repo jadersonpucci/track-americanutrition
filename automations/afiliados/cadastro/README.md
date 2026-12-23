@@ -31,7 +31,7 @@ Enquanto está pendente, a pessoa não entra no painel (o login só aceita `acti
 ## Termo
 
 `termo-v1.html` é a fonte única do texto (versão 1.0). Pontos principais: comissão de 20% sobre produtos (sem frete
-nem juros), ajuste em campanhas, estorno em cancelamento/devolução, pagamento mensal por PIX até o dia 10 em chave do
+nem juros), ajuste em campanhas, estorno em cancelamento/devolução, pagamento mensal por PIX até o dia 10 (confirmado pelo Jaderson em 23/12) em chave do
 próprio CPF, **cláusula 6 (uso próprio proibido: comissão cancelada e cadastro pode ser suspenso)**, regras de
 divulgação (sem promessa de saúde, sem spam, sem se passar por canal oficial, sem anúncio com a marca), LGPD,
 encerramento a qualquer momento e aceite eletrônico com data/hora/IP.
