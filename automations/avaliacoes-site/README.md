@@ -35,4 +35,6 @@ python3 build.py /tmp/aval_priv.json /tmp/site --indexar  # versão que o Google
 Hospedagem: Hostinger (conta u175903242), deploy por arquivo (`hosting_websites_deploy-static-site-archive`).
 DNS: Cloudflare, CNAME `avaliacoes` -> `avaliacoes.americanutrition.com.cdn.hstgr.net`, sem proxy, igual a `representantes`.
 
-**Pendente:** DNS, aprovação para tirar o noindex, Search Console (enviar `sitemap.xml`) e links do rodapé da loja para o site.
+**23/12:** o Jaderson aprovou liberar para o Google; a versão `--indexar` está publicada na Hostinger.
+
+**Pendente:** DNS, conferir o HTTPS depois dele, Search Console (enviar `sitemap.xml`) e link no rodapé da loja para o site.
