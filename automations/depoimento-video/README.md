@@ -7,12 +7,12 @@ e-mail, Serena convidando clientes antigos e aviso nos grupos do ImunoFosfo.
 
 | Peça | Onde | Estado em 24/12 |
 |---|---|---|
-| Página | https://avaliacoes.americanutrition.com/video/ (`pagina/index.html`, `pagina/api.php`, Hostinger) | no ar, sem divulgação, `noindex` |
+| Página | https://avaliacoes.americanutrition.com/video/ (`pagina/index.html`, `pagina/api.php`, Hostinger) | no ar, `noindex` |
 | Registro e aviso | `[Serena] Video premiado: receber da pagina` (`RLJ7Z4YR4fDXgWI2`): `receber-conferir.js`, `receber-registrar.sql`, `receber-avisar.js` | publicado |
 | Aprovação | `zIKVCwL8GWKbus3q`, agora com `acao=ver` (assistir, dados, termo, botões) e prêmio 60 ou 90 | publicado |
-| E-mail | `7.9-video-depoimento` (qui 07/01 10h) e `8.12-video` novo; `../email-marketing/ses/campanha-video-depoimento.sql` | aguardando ok |
-| Serena | `adendo-serena.md` substitui a seção "Mande seu video" do `system_prompt` | aguardando ok; ensaiado com 12 conversas fictícias |
-| Grupos | `legenda-grupos.txt` + arte `arte/arte.html?f=post` (os 6 grupos do Dia do ImunoPet) | aguardando ok |
+| E-mail | `7.9` qui 24/12 9h, `7.10` dom 03/01 10h, `7.11` qui 28/01 10h; `8.12-video` novo no rotativo; `../email-marketing/ses/campanha-video-depoimento.sql` | **agendado** (ok do Jaderson em 24/12) |
+| Serena | `adendo-serena.md` na seção "Mande seu video" do `system_prompt` (backup `system_prompt_bak_20261224`) | **ligado em 24/12** |
+| Grupos | `broadcasts_grupos` 379 a 383: 24/12, 28/12, 05/01, 15/01 e 28/01, 10h, 7 grupos, sem menção a todos; textos em `posts-grupos.json` | **agendado** |
 
 **Vídeo:** sobe em pedaços de 6 MB, retoma se a internet cair, até 1 GB. Fica em `videos-privados/` (fora do `public_html`), só abre com link
 assinado. Para apagar (cliente cancelou a autorização): `POST api.php?acao=apagar&id=&k=` (id e k estão em `depoimento_video_premio.video_url`).
@@ -21,8 +21,10 @@ ficam em `depoimento_video_premio.autorizacao`. Ao mudar o texto do termo, suba 
 **Prêmio antigo:** 841 pessoas receberam o e-mail que prometia 90. Elas continuam com o de 90 (`oferta_90` em `carregar.sql`).
 **Vídeo pelo WhatsApp** não tem termo assinado: pedir o envio pela página antes de publicar.
 
-**Para ligar:** upsert dos modelos 7.9 e 8.12; `serena_config.video_premio_60_desde` = agora; trocar o adendo (com backup);
-`select email_campanha_video();`; inserir o post em `broadcasts_grupos`.
+**`email_proximos`** mudou em 24/12: o e-mail de Natal aceita 12 h de intervalo (o normal é 44 h) e expira às 21h de 25/12; convite e reforços
+de vídeo são pulados para quem já mandou.
+**Desligar:** `update broadcasts_grupos set status='cancelado' where id between 379 and 383 and status='agendado'` e o cancelamento no SQL do e-mail.
+Em 01/02/2027: tirar a seção da Serena e o `8.12-video` do rotativo.
 
 ---
 

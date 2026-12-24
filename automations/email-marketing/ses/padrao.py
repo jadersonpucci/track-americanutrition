@@ -852,6 +852,22 @@ def video_corpo(abre):
         acao([("Enviar meu vídeo", VD, "red"), ("Tirar dúvida com a Serena", SERENA_VIDEO, "green")], "Seu vídeo pode aparecer nos nossos grupos, redes sociais, sites e anúncios", pad="8px 32px 26px"),
     ]
 EMAILS["7.9-video-depoimento"] = video_corpo(f"{NOME}, conta pra gente como tem sido?")
+# reforcos (Jaderson, 24/12: "reforcando em alguns dias tambem"): 03/01 e 28/01, so para quem ainda nao mandou
+def video_reforco(etq, abre, *pars, nota):
+    return [
+        topo_arte(VD_ARTE, VD, "Conte sua história em vídeo e ganhe um ImunoFosfo de 60 cápsulas"),
+        titulo(etq, abre, pad="30px 32px 10px"),
+        texto(*pars, pad="8px 32px 12px"),
+        checklist("Um roteiro simples", ["Seu primeiro nome e a sua cidade.", "Há quanto tempo você toma o ImunoFosfo.", "Como é a sua rotina e o que você achou, com sinceridade."]),
+        texto("Só não vale prometer cura nem falar em parar remédio ou tratamento. É 1 presente por pessoa, para quem já recebeu um pedido.", pad="0 32px 14px"),
+        acao([("Enviar meu vídeo", VD, "red"), ("Tirar dúvida com a Serena", SERENA_VIDEO, "green")], nota, pad="8px 32px 26px"),
+    ]
+EMAILS["7.10-video-reforco"] = video_reforco("Leva 1 minuto", f"{NOME}, seu vídeo ainda cabe aqui",
+    "Não precisa de produção. Um vídeo de " + b("30 segundos") + ", gravado no celular, já ajuda quem está começando com o ImunoFosfo.",
+    "Se for aprovado, você ganha " + b("1 ImunoFosfo de 60 cápsulas") + ", enviado para a sua casa sem custo.", nota="Vale até 31/01/2027")
+EMAILS["7.11-video-ultimos-dias"] = video_reforco("Últimos dias", f"{NOME}, vai até domingo",
+    "A campanha dos vídeos termina " + b("neste domingo, 31/01") + ". Depois disso, o presente não vale mais.",
+    "Vídeo aprovado ganha " + b("1 ImunoFosfo de 60 cápsulas") + ", enviado para a sua casa sem custo.", nota="Até domingo, 31/01/2027")
 EMAILS["8.12-video"] = video_corpo(f"{NOME}, sua história pode ajudar alguém")
 
 ASSUNTOS.update({
@@ -867,6 +883,8 @@ ASSUNTOS.update({
     "8.10-serena": "Sua rotina montada em 2 minutos",
     "8.11-orientacao": "Quer alguém olhando o seu caso com calma?",
     "8.12-video": "Conte sua história e ganhe um frasco",
+    "7.10-video-reforco": "{{ nome }}, 30 segundos do seu dia valem um ImunoFosfo",
+    "7.11-video-ultimos-dias": "{{ nome }}, últimos dias para mandar seu vídeo",
     "7.9-video-depoimento": "{{ nome }}, sua história em vídeo vale um ImunoFosfo",
 })
 PREVIAS.update({
@@ -881,6 +899,8 @@ PREVIAS.update({
     "8.9-life-hair": "Biotina e vitaminas na rotina.",
     "8.10-serena": "A Serena responde 24h pelo WhatsApp.",
     "8.11-orientacao": "Conheça a Marilin, naturopata parceira.",
+    "7.10-video-reforco": "Grave no celular, sem produção. Vídeo aprovado ganha 1 ImunoFosfo de 60 cápsulas.",
+    "7.11-video-ultimos-dias": "A campanha termina neste domingo, 31/01.",
     "7.9-video-depoimento": "Grave de 30 segundos a 2 minutos. Vídeo aprovado ganha 1 ImunoFosfo de 60 cápsulas.",
     "8.12-video": "Grave um vídeo curto. Aprovado, você ganha 1 ImunoFosfo de 60 cápsulas.",
 })
