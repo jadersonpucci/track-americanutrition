@@ -1,0 +1,219 @@
+<!-- ===== Cadastro de Representantes + Termo (injetado pelo build.py no fim do body do Painel do Parceiro) =====
+     Abre em https://representantes.americanutrition.com/#cadastro e /#termo. Envia para POST /webhook/aff-cadastro.
+     O texto do termo entra no lugar de __TERMO_HTML__ (fonte: termo-v1.html). -->
+<style>
+#cadOv{position:fixed;inset:0;z-index:10000;display:none;overflow-y:auto;background:linear-gradient(135deg,#07388E,#052a6b);padding:24px 16px 40px;font-family:Barlow,system-ui,sans-serif;color:#0e1726}
+#cadOv.on{display:block}
+#cadOv *{box-sizing:border-box}
+.cad-card{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:26px 24px}
+.cad-logo{display:flex;justify-content:center;margin-bottom:8px}.cad-logo img{height:46px}
+.cad-card h2{font-family:Sora,Barlow,sans-serif;text-align:center;margin:8px 0 4px;font-size:22px;color:#07388E}
+.cad-sub{text-align:center;color:#5b6677;font-size:14px;margin:0 0 18px;line-height:1.45}
+.cad-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}
+.cad-pt{background:#eef3fb;border-radius:10px;padding:10px;text-align:center;font-size:12.5px;color:#0e1726;line-height:1.3}
+.cad-pt b{display:block;font-size:18px;color:#07388E;font-family:Sora,Barlow,sans-serif}
+.cad-sec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#07388E;margin:18px 0 8px;border-top:1px solid #e6eaf0;padding-top:14px}
+.cad-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cad-grid .full{grid-column:1/-1}
+.cad-f label{display:block;font-size:13px;font-weight:600;margin:0 0 4px;color:#0e1726}
+.cad-f label small{font-weight:400;color:#5b6677}
+.cad-f input,.cad-f select{width:100%;border:1px solid #d5dbe5;border-radius:9px;padding:10px 11px;font-size:15px;font-family:inherit;background:#fff;color:#0e1726}
+.cad-f input:focus,.cad-f select:focus{outline:2px solid #07388E33;border-color:#07388E}
+.cad-f .hint{font-size:12px;color:#5b6677;margin-top:3px}
+.cad-f.err input,.cad-f.err select{border-color:#AD0404;background:#fbeeee}
+.cad-f .em{font-size:12px;color:#AD0404;margin-top:3px;display:none}.cad-f.err .em{display:block}
+.cad-termo{border:1px solid #d5dbe5;border-radius:10px;max-height:230px;overflow-y:auto;padding:12px 14px;background:#fafbfd;font-size:13px;line-height:1.5}
+.cad-chk{display:flex;gap:9px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.4}
+.cad-chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#07388E}
+.cad-chk.err{color:#AD0404}
+.cad-btn{display:block;width:100%;border:0;border-radius:10px;background:#07388E;color:#fff;font-weight:700;font-size:16px;padding:13px;cursor:pointer;margin-top:16px;font-family:inherit}
+.cad-btn:disabled{opacity:.6;cursor:wait}
+.cad-btn.sec{background:#eef3fb;color:#07388E;margin-top:10px}
+.cad-msg{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:14px;background:#fbeeee;color:#AD0404;font-weight:600}
+.cad-msg.on{display:block}
+.cad-foot{text-align:center;font-size:13.5px;color:#5b6677;margin-top:14px}
+.cad-foot a,.cad-link{color:#07388E;font-weight:700;text-decoration:underline;cursor:pointer}
+.cad-ok{text-align:center;padding:10px 0}
+.cad-ok .ic{width:64px;height:64px;border-radius:50%;background:#e9f6ef;color:#0e8a4f;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.cad-ok .code{display:inline-block;margin:6px 0 2px;padding:6px 14px;border-radius:8px;background:#eef3fb;font-family:Sora,monospace;font-weight:700;color:#07388E;letter-spacing:.04em}
+.cad-hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.cad-t h1{font-family:Sora,Barlow,sans-serif;font-size:19px;color:#07388E;margin:0 0 2px}
+.cad-t .cad-t-ver{color:#5b6677;font-size:12.5px;margin:0 0 12px}
+.cad-t h2{font-size:14.5px;color:#07388E;margin:16px 0 6px;font-family:Sora,Barlow,sans-serif;text-align:left}
+.cad-t p,.cad-t li{margin:0 0 7px}
+.cad-t ul{padding-left:20px;margin:0 0 8px}
+.cad-full .cad-t{font-size:14.5px;line-height:1.6}
+@media (max-width:560px){.cad-card{padding:20px 16px}.cad-grid{grid-template-columns:1fr}.cad-pts{grid-template-columns:1fr}.cad-pt{display:flex;gap:8px;align-items:center;text-align:left}.cad-pt b{display:inline;font-size:16px;white-space:nowrap;flex:none}}
+@media print{body>*:not(#cadOv){display:none!important}#cadOv{position:static;background:#fff;padding:0}.cad-card{box-shadow:none}.cad-noprint{display:none!important}}
+</style>
+
+<div id="cadOv" aria-live="polite">
+  <!-- Tela 1: cadastro -->
+  <div class="cad-card" id="cadForm">
+    <div class="cad-logo"><img src="https://cdn.shopify.com/s/files/1/0643/9000/4908/files/LOGOTIPO_COLORIDO_FUNDO_TRANSPARENTE_b3e90bc4-6ae7-457f-9786-a816a58d64ce.png" alt="America Nutrition"></div>
+    <h2>Seja um Representante</h2>
+    <p class="cad-sub">Indique os produtos da America Nutrition com o seu link e ganhe comissão em cada venda. Preencha o cadastro e a nossa equipe analisa o seu pedido.</p>
+    <div class="cad-pts">
+      <div class="cad-pt"><b>20%</b> de comissão sobre os produtos</div>
+      <div class="cad-pt"><b>Sem estoque</b> o cliente compra no site e nós enviamos</div>
+      <div class="cad-pt"><b>PIX</b> pagamento mensal na sua chave</div>
+    </div>
+
+    <form id="cadF" novalidate autocomplete="on">
+      <div class="cad-hp" aria-hidden="true"><label>Empresa <input name="empresa" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="cad-sec">Seus dados</div>
+      <div class="cad-grid">
+        <div class="cad-f full" data-f="nome_completo"><label>Nome completo</label><input name="nome_completo" autocomplete="name" maxlength="120"><div class="em">Informe seu nome e sobrenome.</div></div>
+        <div class="cad-f" data-f="cpf"><label>CPF</label><input name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"><div class="em">CPF inválido.</div></div>
+        <div class="cad-f" data-f="telefone"><label>WhatsApp <small>com DDD</small></label><input name="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="16"><div class="em">Informe o WhatsApp com DDD.</div></div>
+        <div class="cad-f full" data-f="email"><label>E-mail</label><input name="email" type="email" autocomplete="email" maxlength="120"><div class="em">E-mail inválido.</div></div>
+        <div class="cad-f" data-f="cidade"><label>Cidade</label><input name="cidade" autocomplete="address-level2" maxlength="80"><div class="em">Informe sua cidade.</div></div>
+        <div class="cad-f" data-f="uf"><label>Estado</label><select name="uf"><option value="">Selecione</option></select><div class="em">Selecione o estado.</div></div>
+        <div class="cad-f full" data-f="pagina"><label>Onde você vai divulgar? <small>(opcional)</small></label><input name="pagina" placeholder="@seuinstagram, site, grupo, consultório..." maxlength="160"></div>
+      </div>
+
+      <div class="cad-sec">Recebimento</div>
+      <div class="cad-grid">
+        <div class="cad-f" data-f="pix_tipo"><label>Tipo da chave PIX</label><select name="pix_tipo"><option value="">Selecione</option><option value="cpf">CPF</option><option value="email">E-mail</option><option value="telefone">Telefone</option><option value="aleatoria">Chave aleatória</option></select><div class="em">Selecione o tipo.</div></div>
+        <div class="cad-f" data-f="pix_chave"><label>Chave PIX</label><input name="pix_chave" maxlength="120"><div class="em">Informe a chave PIX.</div></div>
+        <div class="cad-f full"><div class="hint">A chave precisa estar no seu nome (mesmo CPF do cadastro).</div></div>
+      </div>
+
+      <div class="cad-sec">Acesso ao painel</div>
+      <div class="cad-grid">
+        <div class="cad-f full" data-f="ref_code"><label>Seu código de representante <small>(opcional)</small></label><input name="ref_code" placeholder="Ex.: MARIA10" maxlength="15" style="text-transform:uppercase"><div class="hint">Vai no seu link: americanutrition.com/?ref=<b id="cadRefPrev">SEUCODIGO</b>. De 4 a 15 letras ou números. Se deixar em branco, criamos um para você.</div><div class="em">Use de 4 a 15 letras ou números, sem espaço.</div></div>
+        <div class="cad-f" data-f="senha"><label>Crie uma senha</label><input name="senha" type="password" autocomplete="new-password" maxlength="64"><div class="em">Mínimo de 8 caracteres.</div></div>
+        <div class="cad-f" data-f="senha2"><label>Repita a senha</label><input name="senha2" type="password" autocomplete="new-password" maxlength="64"><div class="em">As senhas não são iguais.</div></div>
+      </div>
+
+      <div class="cad-sec">Termo de Adesão</div>
+      <div class="cad-termo cad-t" id="cadTermoBox">__TERMO_HTML__</div>
+      <div style="text-align:right;margin-top:6px;font-size:13px"><a class="cad-link" href="#termo">Abrir o termo em tela cheia</a></div>
+      <label class="cad-chk" id="cadAceiteL"><input type="checkbox" name="aceite" id="cadAceite"><span>Li e aceito o <b>Termo de Adesão ao Programa de Representantes</b> (versão <span class="cad-ver"></span>), inclusive a regra de que compras para uso próprio pelo meu link não geram comissão e podem levar à suspensão do cadastro, e o uso dos meus dados descrito nele.</span></label>
+
+      <div class="cad-msg" id="cadMsg"></div>
+      <button type="submit" class="cad-btn" id="cadBtn">Enviar cadastro</button>
+    </form>
+    <div class="cad-foot">Já é representante? <a href="#" data-cad-close>Entrar no painel</a></div>
+  </div>
+
+  <!-- Tela 2: cadastro enviado -->
+  <div class="cad-card" id="cadOk" style="display:none">
+    <div class="cad-ok">
+      <div class="ic">&#10003;</div>
+      <h2>Cadastro enviado!</h2>
+      <p class="cad-sub" style="margin-bottom:8px">Recebemos o seu pedido, <b id="cadOkNome"></b>. A nossa equipe vai analisar e, assim que for aprovado, você recebe a confirmação no WhatsApp <b id="cadOkTel"></b>.</p>
+      <div>Seu código: <span class="code" id="cadOkCode"></span></div>
+      <p class="cad-sub" style="margin-top:12px">Depois da aprovação, entre no painel com seu e-mail (ou o código) e a senha que você criou.</p>
+      <button class="cad-btn sec" data-cad-close>Ir para o login</button>
+    </div>
+  </div>
+
+  <!-- Tela 3: termo em tela cheia -->
+  <div class="cad-card cad-full" id="cadTermo" style="display:none">
+    <div class="cad-logo"><img src="https://cdn.shopify.com/s/files/1/0643/9000/4908/files/LOGOTIPO_COLORIDO_FUNDO_TRANSPARENTE_b3e90bc4-6ae7-457f-9786-a816a58d64ce.png" alt="America Nutrition"></div>
+    <div class="cad-t">__TERMO_HTML__</div>
+    <div class="cad-noprint">
+      <button class="cad-btn" onclick="location.hash='#cadastro'">Quero me cadastrar</button>
+      <button class="cad-btn sec" onclick="window.print()">Imprimir ou salvar em PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var TERMO_VERSAO = '1.0';
+  var API = ((typeof CFG !== 'undefined' && CFG.N8N_BASE) ? CFG.N8N_BASE : 'https://n8n.americanutrition.com/webhook') + '/aff-cadastro';
+  var TITULO = document.title;
+  var ov = document.getElementById('cadOv'), F = document.getElementById('cadF');
+  var UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+  var sel = F.uf; UFS.forEach(function(u){ var o = document.createElement('option'); o.value = u; o.textContent = u; sel.appendChild(o); });
+  Array.prototype.forEach.call(document.querySelectorAll('.cad-ver'), function(e){ e.textContent = TERMO_VERSAO; });
+
+  function dig(s){ return String(s || '').replace(/\D/g, ''); }
+  function cpfOk(c){ c = dig(c); if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+    for (var t = 9; t < 11; t++){ var s = 0; for (var i = 0; i < t; i++) s += +c[i] * (t + 1 - i); var d = (s * 10) % 11 % 10; if (+c[t] !== d) return false; } return true; }
+  function mCpf(v){ v = dig(v).slice(0, 11); return v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
+  function mTel(v){ v = dig(v).slice(0, 11); if (v.length <= 2) return v; if (v.length <= 6) return '(' + v.slice(0,2) + ') ' + v.slice(2);
+    return '(' + v.slice(0,2) + ') ' + v.slice(2, v.length - 4) + '-' + v.slice(-4); }
+  F.cpf.addEventListener('input', function(){ this.value = mCpf(this.value); if (F.pix_tipo.value === 'cpf') F.pix_chave.value = this.value; });
+  F.telefone.addEventListener('input', function(){ this.value = mTel(this.value); });
+  F.pix_tipo.addEventListener('change', function(){
+    if (this.value === 'cpf') F.pix_chave.value = F.cpf.value;
+    else if (this.value === 'email') F.pix_chave.value = F.email.value;
+    else if (this.value === 'telefone') F.pix_chave.value = F.telefone.value;
+    else F.pix_chave.value = '';
+  });
+  F.ref_code.addEventListener('input', function(){ var p = this.selectionStart; this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try{ this.setSelectionRange(p, p); }catch(e){}
+    document.getElementById('cadRefPrev').textContent = this.value || 'SEUCODIGO'; });
+
+  function setErr(name, on){ var w = F.querySelector('[data-f="' + name + '"]'); if (w) w.classList.toggle('err', !!on); return !on; }
+  function validar(){
+    var ok = true, v = function(n){ return String(F[n].value || '').trim(); };
+    ok = setErr('nome_completo', v('nome_completo').split(/\s+/).filter(Boolean).length < 2) && ok;
+    ok = setErr('cpf', !cpfOk(v('cpf'))) && ok;
+    var t = dig(v('telefone')); ok = setErr('telefone', t.length < 10 || t.length > 11) && ok;
+    ok = setErr('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) && ok;
+    ok = setErr('cidade', v('cidade').length < 2) && ok;
+    ok = setErr('uf', !v('uf')) && ok;
+    ok = setErr('pix_tipo', !v('pix_tipo')) && ok;
+    ok = setErr('pix_chave', v('pix_chave').length < 4) && ok;
+    ok = setErr('ref_code', v('ref_code') && !/^[A-Z0-9]{4,15}$/.test(v('ref_code'))) && ok;
+    ok = setErr('senha', v('senha').length < 8) && ok;
+    ok = setErr('senha2', F.senha.value !== F.senha2.value) && ok;
+    var ac = document.getElementById('cadAceite').checked; document.getElementById('cadAceiteL').classList.toggle('err', !ac); ok = ac && ok;
+    return ok;
+  }
+  function msg(t){ var m = document.getElementById('cadMsg'); m.textContent = t || ''; m.classList.toggle('on', !!t); }
+
+  F.addEventListener('submit', async function(ev){
+    ev.preventDefault(); msg('');
+    if (!validar()){ msg('Confira os campos marcados em vermelho.'); var e = F.querySelector('.err'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    var btn = document.getElementById('cadBtn'); btn.disabled = true; btn.textContent = 'Enviando...';
+    var body = { action: 'cadastro', termo_versao: TERMO_VERSAO, empresa: F.empresa.value };
+    ['nome_completo','cpf','telefone','email','cidade','uf','pagina','pix_tipo','pix_chave','ref_code','senha'].forEach(function(n){ body[n] = String(F[n].value || '').trim(); });
+    body.senha = F.senha.value;
+    try {
+      var r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      var d = {}; try { d = await r.json(); } catch(e){}
+      if (!r.ok || !d.ok){
+        if (d.campo) setErr(d.campo, true);
+        msg(d.erro || 'Não foi possível enviar agora. Tente de novo em alguns minutos.');
+        btn.disabled = false; btn.textContent = 'Enviar cadastro'; return;
+      }
+      document.getElementById('cadOkNome').textContent = body.nome_completo.split(/\s+/)[0];
+      document.getElementById('cadOkTel').textContent = F.telefone.value;
+      document.getElementById('cadOkCode').textContent = d.ref_code || '';
+      document.getElementById('cadForm').style.display = 'none';
+      document.getElementById('cadOk').style.display = '';
+      ov.scrollTop = 0;
+    } catch(e){
+      msg('Sem conexão com o servidor. Confira a internet e tente de novo.');
+      btn.disabled = false; btn.textContent = 'Enviar cadastro';
+    }
+  });
+
+  function rota(){
+    var h = (location.hash || '').toLowerCase();
+    var cad = h === '#cadastro', ter = h === '#termo';
+    ov.classList.toggle('on', cad || ter);
+    if (cad || ter){
+      var enviado = document.getElementById('cadOk').style.display !== 'none';
+      document.getElementById('cadForm').style.display = (cad && !enviado) ? '' : 'none';
+      document.getElementById('cadOk').style.display = (cad && enviado) ? '' : 'none';
+      document.getElementById('cadTermo').style.display = ter ? '' : 'none';
+      ov.scrollTop = 0;
+      document.title = ter ? 'Termo de Adesão · Representantes America Nutrition' : 'Seja um Representante · America Nutrition';
+    } else {
+      document.title = TITULO;
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cad-close]'), function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); rota(); });
+  });
+  window.addEventListener('hashchange', rota);
+  rota();
+})();
+</script>
+<!-- ===== fim do Cadastro de Representantes ===== -->

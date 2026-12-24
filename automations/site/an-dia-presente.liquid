@@ -1,0 +1,142 @@
+{%- comment -%}
+  Dia do Presente (06/12/2026): ImunoFosfo 90 capsulas (Tradicional ou Vegano) ganha 1 Life Hair de presente.
+  Fonte: automations/site/an-dia-presente.liquid. Chamado no layout/theme.liquid.
+  So aparece de 06/12 00:00 a 06/12 23:59 (horario de Brasilia). Previa: ?presente=preview.
+  Visual (pedido do Jaderson, 05/12): fundo preto, azul do ImunoFosfo e roxo do Life Hair, faixa presa no topo ao rolar
+  (o cabecalho fixo do tema desce a altura da faixa) e relogio em blocos com o segundo animado.
+  O brinde sai sozinho: o fluxo [Brindes] (JCUNAiZTB65Mx9eH) cria o pedido de bonificacao junto com a venda.
+{%- endcomment -%}
+{%- assign an_lh = all_products['life-hair'] -%}
+<style>
+  :root{--an-pr-h:0px;--an-pr-azul:#3d8bff;--an-pr-roxo:#a259ff}
+  #an-presente-bar{display:none;position:sticky;top:0;z-index:40;overflow:hidden;color:#fff;
+    background:radial-gradient(120% 220% at 0% 50%,rgba(61,139,255,.28),transparent 45%),radial-gradient(120% 220% at 100% 50%,rgba(162,89,255,.32),transparent 45%),#050507;
+    font:600 14px/1.25 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-bottom:1px solid rgba(255,255,255,.08)}
+  #an-presente-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-100%);animation:anPrBrilho 4.5s ease-in-out infinite;pointer-events:none}
+  #an-presente-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--an-pr-azul),var(--an-pr-roxo),var(--an-pr-azul));background-size:200% 100%;animation:anPrLinha 3s linear infinite}
+  #an-presente-bar .an-pr-in{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 44px 9px 14px;text-decoration:none;color:#fff}
+  #an-presente-bar .an-pr-txt{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;text-align:center}
+  #an-presente-bar .an-pr-gift{font-size:22px;display:inline-block;animation:anPrMexe 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(162,89,255,.7))}
+  #an-presente-bar .an-pr-selo{font-size:11px;font-weight:800;letter-spacing:1.5px;padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,var(--an-pr-azul),var(--an-pr-roxo));box-shadow:0 0 14px rgba(162,89,255,.45)}
+  #an-presente-bar .an-pr-imuno{color:#7db3ff}
+  #an-presente-bar .an-pr-lh{color:#c99bff}
+  #an-presente-bar .an-pr-fechar{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.6);font-size:22px;line-height:1;cursor:pointer;padding:6px 10px;z-index:2}
+  .an-pr-relogio{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+  .an-pr-relogio .an-pr-b{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 4px;border-radius:8px;
+    background:linear-gradient(180deg,#1c1c24,#0b0b10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(61,139,255,.35),0 0 12px rgba(162,89,255,.25)}
+  .an-pr-relogio .an-pr-b::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(0,0,0,.55)}
+  .an-pr-relogio .an-pr-n{font-size:17px;font-weight:800;line-height:1;color:#fff}
+  .an-pr-relogio .an-pr-u{font-size:8px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.55);margin-top:3px;text-transform:uppercase}
+  .an-pr-relogio .an-pr-dp{font-weight:800;color:var(--an-pr-roxo);animation:anPrPisca 1s steps(1) infinite}
+  .an-pr-relogio .an-pr-b.an-pr-vira .an-pr-n{animation:anPrVira .45s ease}
+  .an-pr-relogio.an-pr-fim .an-pr-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(255,80,120,.6),0 0 14px rgba(255,80,120,.45)}
+  .an-presente-card{position:relative;display:flex;gap:12px;align-items:center;margin:12px 0 14px;padding:14px;border-radius:14px;color:#fff;overflow:hidden;
+    background:radial-gradient(140% 160% at 0% 0%,rgba(162,89,255,.30),transparent 55%),radial-gradient(140% 160% at 100% 100%,rgba(61,139,255,.28),transparent 55%),#07070a;
+    box-shadow:0 0 0 1px rgba(162,89,255,.55),0 8px 24px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .an-presente-card img{width:70px;height:70px;object-fit:contain;border-radius:10px;background:#fff;flex:0 0 70px;box-shadow:0 0 16px rgba(162,89,255,.55)}
+  .an-presente-card strong{display:block;font-size:15px;margin-bottom:2px}
+  .an-presente-card .an-pr-lh{color:#c99bff}
+  .an-presente-card .an-pr-imuno{color:#7db3ff;font-weight:700}
+  .an-presente-card .an-pr-rod{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65)}
+  .an-presente-card .an-pr-relogio .an-pr-b{min-width:32px;height:30px}
+  .an-presente-card .an-pr-relogio .an-pr-n{font-size:14px}
+  /* 06/12: o card ficava espremido na caixa de compra (o tema zera o padding): respiro fixo e texto que quebra */
+  .an-presente-card{box-sizing:border-box;width:100%;padding:16px 18px!important;gap:14px}
+  .an-presente-card > div{flex:1 1 auto;min-width:0;padding-right:2px}
+  .an-presente-card .an-pr-rod{row-gap:6px}
+  @media (max-width:560px){.an-presente-card{align-items:flex-start} .an-presente-card img{width:56px;height:56px;flex-basis:56px}}
+  @keyframes anPrBrilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  @keyframes anPrLinha{to{background-position:200% 0}}
+  @keyframes anPrMexe{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg) scale(1.1)}82%{transform:rotate(12deg) scale(1.1)}89%{transform:rotate(-6deg)}}
+  @keyframes anPrPisca{50%{opacity:.25}}
+  @keyframes anPrVira{0%{transform:translateY(-55%);opacity:0}100%{transform:translateY(0);opacity:1}}
+  .an-presente-card .an-pr-relogio .an-pr-b{min-width:40px}
+  @media (max-width:700px){
+    #an-presente-bar .an-pr-in{flex-direction:column;gap:5px;padding:6px 34px 7px 8px}
+    #an-presente-bar{font-size:12.5px}
+    #an-presente-bar .an-pr-txt{gap:6px;flex-wrap:nowrap;white-space:nowrap}
+    #an-presente-bar .an-pr-gift{font-size:16px}
+    #an-presente-bar .an-pr-selo{font-size:9.5px;letter-spacing:1px;padding:2px 6px}
+    #an-presente-bar .an-pr-longo{display:none}
+    #an-presente-bar .an-pr-relogio .an-pr-b{min-width:36px;height:27px}
+    #an-presente-bar .an-pr-relogio .an-pr-n{font-size:14px}
+    #an-presente-bar .an-pr-relogio .an-pr-u{font-size:6.5px;margin-top:2px}
+  }
+  @media (max-width:360px){#an-presente-bar .an-pr-txt{white-space:normal;flex-wrap:wrap}}
+  @media (prefers-reduced-motion:reduce){#an-presente-bar *,#an-presente-bar::before,#an-presente-bar::after,.an-presente-card *{animation:none!important}}
+</style>
+<div id="an-presente-bar" role="region" aria-label="Promoção de hoje">
+  <a class="an-pr-in" href="/products/imunofosfo-fosfoetanolamina-phospho">
+    <span class="an-pr-txt"><span class="an-pr-gift" aria-hidden="true">🎁</span><span class="an-pr-selo">SÓ HOJE</span><span>Comprou <span class="an-pr-imuno">ImunoFosfo 90</span>, ganha <span class="an-pr-lh">Life Hair</span><span class="an-pr-longo"> de presente</span></span></span>
+    <span class="an-pr-relogio" data-an-pr-relogio aria-label="Tempo restante"></span>
+  </a>
+  <button type="button" class="an-pr-fechar" aria-label="Fechar">×</button>
+</div>
+<script>
+(function () {
+  var INI = Date.parse('2026-12-06T00:00:00-03:00'), FIM = Date.parse('2026-12-07T00:00:00-03:00');
+  var previa = /[?&]presente=preview/.test(location.search);
+  var agora = Date.now();
+  if (!previa && (agora < INI || agora >= FIM)) return;
+  var PDP = {{ template.name | json }} === 'product' && {{ product.handle | json }} === 'imunofosfo-fosfoetanolamina-phospho';
+  var IMG = {{ an_lh.featured_image | image_url: width: 180 | json }};
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  function montar(el) {
+    el.innerHTML = ['h', 'm', 's'].map(function (k, i) {
+      return (i ? '<span class="an-pr-dp">:</span>' : '') + '<span class="an-pr-b" data-k="' + k + '"><span class="an-pr-n">--</span><span class="an-pr-u">' + (k === 'h' ? 'horas' : k === 'm' ? 'min' : 'seg') + '</span></span>';
+    }).join('');
+  }
+  function tick() {
+    var ms = Math.max(0, FIM - Date.now());
+    if (previa && ms > 86400000) ms = 86400000 - (Date.now() % 86400000);
+    var s = Math.floor(ms / 1000), v = { h: p2(Math.floor(s / 3600)), m: p2(Math.floor(s % 3600 / 60)), s: p2(s % 60) };
+    document.querySelectorAll('[data-an-pr-relogio]').forEach(function (el) {
+      if (!el.firstChild) montar(el);
+      el.classList.toggle('an-pr-fim', s < 3600);
+      el.querySelectorAll('.an-pr-b').forEach(function (b) {
+        var n = b.querySelector('.an-pr-n'), novo = v[b.getAttribute('data-k')];
+        if (n.textContent !== novo) { n.textContent = novo; b.classList.remove('an-pr-vira'); void b.offsetWidth; b.classList.add('an-pr-vira'); }
+      });
+    });
+    if (!previa && Date.now() >= FIM) { tirar(); clearInterval(iv); }
+  }
+  function altura() {
+    var bar = document.getElementById('an-presente-bar');
+    var h = bar && bar.style.display === 'block' ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty('--an-pr-h', h + 'px');
+  }
+  function tirar() {
+    var b = document.getElementById('an-presente-bar'); if (b) b.remove();
+    document.querySelectorAll('.an-presente-card').forEach(function (c) { c.remove(); });
+    altura();
+  }
+  function init() {
+    var bar = document.getElementById('an-presente-bar');
+    var fechado = false; try { fechado = sessionStorage.getItem('an_presente_fechado') === '1'; } catch (e) {}
+    if (bar && !fechado) {
+      document.body.insertBefore(bar, document.body.firstChild);
+      bar.style.display = 'block';
+      // o cabecalho fixo do tema (sticky top 0) desce a altura da faixa, para os dois ficarem presos sem se cobrir
+      var css = document.createElement('style');
+      css.textContent = '.header-section.header-sticky,.header-sticky{top:var(--an-pr-h)!important}';
+      document.head.appendChild(css);
+      bar.querySelector('.an-pr-fechar').addEventListener('click', function (e) { e.preventDefault(); bar.remove(); altura(); try { sessionStorage.setItem('an_presente_fechado', '1'); } catch (x) {} });
+      window.addEventListener('resize', altura);
+    }
+    if (PDP) {
+      // a PDP do ImunoFosfo usa a caixa de compra propria (.bb2-cta no topo, .bb-buy no meio); o tema padrao usa .product-form-wrapper
+      ['.bb2-cta', '.bb-buy', '.product-form-wrapper'].map(function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { return e.offsetParent !== null; })[0]; }).filter(Boolean).slice(0, 2).forEach(function (alvo) {
+        var c = document.createElement('div');
+        c.className = 'an-presente-card';
+        c.innerHTML = (IMG ? '<img src="' + IMG + '" alt="Life Hair - Biotina e Vitaminas" loading="lazy">' : '<span style="font-size:40px">🎁</span>')
+          + '<div><strong>🎁 Presente de hoje: <span class="an-pr-lh">1 Life Hair</span></strong>Na compra do <span class="an-pr-imuno">ImunoFosfo 90 cápsulas</span> (Tradicional ou Vegano), o Life Hair vai junto no mesmo pacote, sem custo.'
+          + '<div class="an-pr-rod"><span>1 por pedido · termina em</span><span class="an-pr-relogio" data-an-pr-relogio></span></div></div>';
+        alvo.parentNode.insertBefore(c, alvo);
+      });
+    }
+    tick(); altura();
+  }
+  var iv = setInterval(tick, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

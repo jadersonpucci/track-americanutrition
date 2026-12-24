@@ -1,0 +1,255 @@
+{%- comment -%}
+  Consulta de batch (lote) — americanutrition.com/pages/batch?l=<codigo>  (15/12/2026; /pages/lote continua ativo)
+  O QR Code de cada batch abre esta página. Os dados vêm do webhook n8n /webhook/lote
+  (workflow FYDR4YGuAow1zTp2 → função lote_consulta no Supabase; ver automations/lotes/).
+{%- endcomment -%}
+<div class="an-lote" id="anLote">
+  <div class="anl-wrap">
+    <p class="anl-eyebrow">America Nutrition · Qualidade</p>
+    <h1 class="anl-h1">Verifique seu batch</h1>
+    <p class="anl-sub">Confira a validade, a situação e o laudo de pureza do batch do seu frasco.</p>
+
+    <form class="anl-form" id="anlForm" autocomplete="off">
+      <label for="anlCod">Código do batch</label>
+      <div class="anl-row">
+        <input id="anlCod" name="l" inputmode="text" maxlength="30" placeholder="Ex.: 10326US" aria-describedby="anlHelp">
+        <button type="submit">Verificar</button>
+      </div>
+      <small id="anlHelp">Está impresso no rótulo, ao lado da validade (LOT#).</small>
+    </form>
+
+    <div class="anl-out" id="anlOut" aria-live="polite"></div>
+
+    <div class="anl-tips">
+      <h2>Como conferir seu frasco</h2>
+      <ul>
+        <li>O código do batch e a validade impressos no frasco devem ser os mesmos mostrados aqui.</li>
+        <li>Compre só no site oficial ou com representantes autorizados da America Nutrition.</li>
+        <li>Na dúvida, fale com a gente antes de consumir.</li>
+      </ul>
+      <a class="anl-wa anl-wa--ghost" id="anlWaTips" href="https://wa.me/16462068419" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.an-lote{scroll-margin-top:90px;--n:#0A1A3F;--b:#07388E;--bl:#1E4FC2;--r:#E1283F;--m:#4A5B80;--ln:#D6DEEE;--bg:#F3F6FC;background:linear-gradient(180deg,#EEF3FB 0%,#fff 420px);color:var(--n);padding:56px 16px 72px}
+.an-lote *{box-sizing:border-box}
+.anl-wrap{max-width:640px;margin:0 auto}
+.anl-eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--b);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.anl-eyebrow:before{content:'';width:18px;height:3px;border-radius:2px;background:var(--r)}
+.anl-h1{font-size:clamp(30px,6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;color:var(--n)}
+.anl-sub{font-size:16px;line-height:1.5;color:var(--m);margin:0 0 26px}
+.anl-form{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:18px}
+.anl-form label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.anl-row{display:flex;gap:10px}
+.an-lote .anl-row input{flex:1;min-width:0;height:52px!important;min-height:52px!important;line-height:normal!important;border:1.5px solid var(--ln)!important;border-radius:12px!important;padding:0 14px!important;font-size:18px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--n);background:#fff!important;box-shadow:none;margin:0}
+.an-lote .anl-row input::placeholder{text-transform:none;letter-spacing:0;font-weight:500;color:#9AA6BF}
+.anl-row input:focus{outline:none;border-color:var(--bl);box-shadow:0 0 0 3px rgba(30,79,194,.15)}
+.anl-row button{height:50px;padding:0 22px;border:0;border-radius:12px;background:var(--b);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.anl-row button:disabled{opacity:.6;cursor:wait}
+.anl-form small{display:block;margin-top:8px;color:var(--m);font-size:13px}
+.anl-out{margin-top:18px}
+.anl-card{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.anl-head{padding:18px 18px 14px;display:flex;gap:14px;align-items:flex-start}
+.anl-ic{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center}
+.anl-ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.anl-ok .anl-ic{background:#16A34A}.anl-warn .anl-ic{background:#D97706}.anl-bad .anl-ic{background:var(--r)}
+.anl-head h3{margin:2px 0 4px;font-size:19px;font-weight:800;color:var(--n)}
+.anl-head p{margin:0;font-size:14.5px;line-height:1.5;color:var(--m)}
+.anl-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.anl-grid div{padding:14px 18px;border-bottom:1px solid var(--ln)}
+.anl-grid div:nth-child(odd){border-right:1px solid var(--ln)}
+.anl-grid span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-bottom:4px}
+.anl-grid b{font-size:16px;color:var(--n)}
+.anl-sec{padding:16px 18px 18px}
+.anl-sec h4{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--b)}
+.anl-sec p{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--m)}
+.anl-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.anl-ref{border:1px solid var(--ln);border-radius:14px;padding:16px 16px 6px;margin:6px 0 14px;background:#fff}
+.anl-ref-h{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.anl-ref-h b{font-size:15px}
+.anl-ref-h span{font-size:12.5px;color:var(--m);line-height:1.45}
+.anl-ref-b{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.anl-ref .anl-btn.anl-btn--sec{background:#fff!important;color:#07388E!important;border:1.5px solid #07388E}
+.anl-ref-n{font-size:12.5px;color:var(--m);margin:0 0 10px}
+@media (max-width:520px){.anl-tbl td:nth-child(2),.anl-tbl th:nth-child(2){display:none}
+.anl-ref{padding:14px 14px 4px}.anl-ref .anl-tbl thead{display:none}
+.anl-ref .anl-tbl tr{display:block;padding:9px 0;border-bottom:1px solid var(--ln)}
+.anl-ref .anl-tbl td{display:block;border:0;padding:0;text-align:left!important}
+.anl-ref .anl-tbl td:first-child{font-weight:600;font-size:14px}
+.anl-ref .anl-tbl td:last-child{font-size:13px;color:#1F7A4D;margin-top:2px}
+.anl-ref .anl-tbl td:nth-child(2){display:block;font-size:12.5px;color:var(--m);margin-top:2px}.anl-ref .anl-tbl td:nth-child(2)::before{content:'Limite: '}
+.anl-ref-b .anl-btn{width:100%;justify-content:center}}
+.anl-tbl th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);padding:6px 0;border-bottom:1.5px solid var(--n)}
+.anl-tbl td{padding:8px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+.anl-tbl td:last-child,.anl-tbl th:last-child{text-align:right}
+.anl-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:var(--b);color:#fff!important;font-weight:700;font-size:14.5px;text-decoration:none!important;margin:0 8px 8px 0}
+.anl-wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:#16A34A;color:#fff!important;font-weight:700;font-size:14.5px;text-decoration:none!important}
+.anl-wa--ghost{background:transparent;color:#15803D!important;border:1.5px solid #86EFAC}
+.anl-note{margin:0 18px 18px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px;line-height:1.5;color:var(--n)}
+.anl-tips{margin-top:26px;padding:18px;border-radius:16px;background:var(--bg)}
+.anl-tips h2{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--n)}
+.an-lote .anl-tips ul{margin:0 0 14px!important;padding-left:20px!important;list-style:disc!important;color:var(--m);font-size:14.5px;line-height:1.55}
+.an-lote .anl-tips li{list-style:disc!important;display:list-item!important;margin:0 0 4px}
+.anl-load{display:flex;align-items:center;gap:10px;color:var(--m);font-size:14.5px;padding:8px 2px}
+.anl-load i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ln);border-top-color:var(--b);animation:anlspin .8s linear infinite}
+@keyframes anlspin{to{transform:rotate(360deg)}}
+@media (max-width:480px){.anl-row{flex-direction:column}.anl-row button{width:100%}.anl-grid{grid-template-columns:1fr}.anl-grid div:nth-child(odd){border-right:0}}
+.anl-fic{margin-top:18px;background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.anl-fic-top{display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid var(--ln);background:linear-gradient(135deg,var(--fc,#07388E)0%,#0A1A3F 100%);color:#fff}
+.anl-fic-top img{width:96px;height:96px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.anl-fic-top h3{margin:0;font-size:21px;font-weight:800;color:#fff}
+.anl-fic-top p{margin:3px 0 0;font-size:13.5px;opacity:.85}
+.anl-fic-top a{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--fc,#07388E)!important;font-weight:700;font-size:13.5px;text-decoration:none!important}
+.anl-fic-sec{padding:16px 18px;border-bottom:1px solid var(--ln)}
+.anl-fic-sec:last-child{border-bottom:0}
+.anl-fic-sec h4{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.anl-fic-sec p{margin:0;font-size:14.5px;line-height:1.55;color:#22304F}
+.anl-fic-desc{font-size:14.5px;line-height:1.55;color:#22304F;margin:0}
+.anl-sf{border:2px solid var(--n);border-radius:10px;padding:10px 12px}
+.anl-sf .t{font-size:22px;font-weight:900;color:var(--n);line-height:1}
+.anl-sf .p{font-size:12.5px;font-weight:700;margin:5px 0 6px;color:var(--n)}
+.anl-sf table{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--n)}
+.anl-sf th{font-size:11px;text-align:right;padding:5px 0;border-top:6px solid var(--n);border-bottom:1.5px solid var(--n)}
+.anl-sf th:first-child{text-align:left}
+.anl-sf td{padding:5px 0;border-bottom:1px solid #D6DEEE}
+.anl-sf td:nth-child(n+2){text-align:right;white-space:nowrap;padding-left:8px}
+.anl-sf td.ind{padding-left:14px}
+.anl-sf tr:last-child td{border-bottom:4px solid var(--n)}
+.anl-sf .nt{font-size:11.5px;color:var(--m);margin-top:6px;line-height:1.4}
+.anl-dest{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:10px}
+.anl-dest li{list-style:none!important;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#22304F}
+.anl-dest li b{color:var(--n)}
+.anl-dest svg{width:20px;height:20px;flex:none;margin-top:1px;fill:none;stroke:#16A34A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.anl-alerg{margin-top:8px!important;font-weight:800;color:var(--n)!important}
+.anl-aviso{font-size:12.5px!important;color:var(--m)!important}
+@media (max-width:480px){.anl-fic-top img{width:76px;height:76px}}
+.an-lote .anl-sf table{table-layout:fixed!important;width:100%!important;min-width:0!important;font-size:13px!important;margin:0!important;border:0!important}
+.an-lote .anl-sf th,.an-lote .anl-sf td{font-size:13px!important;line-height:1.35!important;padding:5px 0!important;background:transparent!important;border-left:0!important;border-right:0!important;vertical-align:top}
+.an-lote .anl-sf th{font-size:10.5px!important;padding:5px 0!important;border-top:6px solid var(--n)!important;border-bottom:1.5px solid var(--n)!important}
+.an-lote .anl-sf th:nth-child(2),.an-lote .anl-sf td:nth-child(2){width:84px}
+.an-lote .anl-sf th:nth-child(3),.an-lote .anl-sf td:nth-child(3){width:58px}
+.an-lote .anl-sf td:nth-child(n+2),.an-lote .anl-sf th:nth-child(n+2){text-align:right!important;padding-left:6px!important}
+.an-lote .anl-sf td.ind{padding-left:12px!important}
+.an-lote .anl-sf tr:last-child td{border-bottom:4px solid var(--n)!important}
+.an-lote .anl-sf td{border-bottom:1px solid #D6DEEE!important;overflow-wrap:anywhere}
+@media (max-width:480px){.an-lote .anl-sf th:nth-child(2),.an-lote .anl-sf td:nth-child(2){width:72px}.an-lote .anl-sf th:nth-child(3),.an-lote .anl-sf td:nth-child(3){width:54px}}
+</style>
+
+<script>
+(function () {
+  var API = 'https://n8n.americanutrition.com/webhook/lote';
+  var WA = '16462068419';
+  var form = document.getElementById('anlForm'), inp = document.getElementById('anlCod'), out = document.getElementById('anlOut');
+  var btn = form.querySelector('button');
+  var ICON = {
+    ok: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    warn: '<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>',
+    bad: '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mesAno(d) { if (!d) return ''; var p = String(d).slice(0, 10).split('-'); return p[1] + '/' + p[0]; }
+  function dataBr(d) { if (!d) return ''; var p = String(d).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function wa(txt, cls, label) { return '<a class="anl-wa ' + (cls || '') + '" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(txt) + '">' + label + '</a>'; }
+  function card(kind, title, text, extra) {
+    return '<div class="anl-card anl-' + kind + '"><div class="anl-head"><div class="anl-ic">' + ICON[kind] + '</div><div><h3>' + title + '</h3><p>' + text + '</p></div></div>' + (extra || '') + '</div>';
+  }
+  var CHK = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9"/><path d="M6 10.5l2.6 2.6L14 7.5"/></svg>';
+  function ficha(f) {
+    if (!f || !f.nome) return '';
+    var t = f.tabela || {}; var h = '<div class="anl-fic" style="--fc:' + esc(f.cor || '#07388E') + '">';
+    h += '<div class="anl-fic-top">' + (f.imagem ? '<img src="' + esc(f.imagem) + '" alt="' + esc(f.nome) + '" loading="lazy">' : '') +
+      '<div><h3>' + esc(f.nome) + '</h3><p>' + esc(f.subtitulo || '') + '</p>' + (f.loja ? '<a href="' + esc(f.loja) + '">Ver o produto na loja</a>' : '') + '</div></div>';
+    if (f.descricao) h += '<div class="anl-fic-sec"><p class="anl-fic-desc">' + esc(f.descricao) + '</p></div>';
+    if (t.linhas && t.linhas.length) {
+      var c = t.colunas || ['Quantidade', '% VD'];
+      h += '<div class="anl-fic-sec"><h4>Informação nutricional</h4><div class="anl-sf"><div class="t">Supplement Facts</div><div class="p">' + esc(t.porcao || '') + '</div><table><thead><tr><th></th><th>' + esc(c[0]) + '</th><th>' + esc(c[1]) + '</th></tr></thead><tbody>' +
+        t.linhas.map(function (l) { var ind = /^\s{2}/.test(l[0]); return '<tr><td' + (ind ? ' class="ind"' : '') + '>' + esc(String(l[0]).trim()) + '</td><td>' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td></tr>'; }).join('') +
+        '</tbody></table>' + (t.notas || []).map(function (n) { return '<div class="nt">' + esc(n) + '</div>'; }).join('') + '</div></div>';
+    }
+    if (f.destaques && f.destaques.length) h += '<div class="anl-fic-sec"><h4>Destaques</h4><ul class="anl-dest">' + f.destaques.map(function (d) { return '<li>' + CHK + '<span><b>' + esc(d[0]) + ':</b> ' + esc(d[1]) + '</span></li>'; }).join('') + '</ul></div>';
+    if (f.ingredientes) h += '<div class="anl-fic-sec"><h4>Ingredientes</h4><p>' + esc(f.ingredientes) + '</p>' + (f.alergenicos ? '<p class="anl-alerg">' + esc(f.alergenicos) + '</p>' : '') + '</div>';
+    if (f.uso) h += '<div class="anl-fic-sec"><h4>Modo de uso</h4><p>' + esc(f.uso) + '</p></div>';
+    if (f.advertencias) h += '<div class="anl-fic-sec"><h4>Advertências</h4><p>' + esc(f.advertencias) + '</p></div>';
+    if (f.conservacao) h += '<div class="anl-fic-sec"><h4>Conservação</h4><p>' + esc(f.conservacao) + '</p></div>';
+    if (f.aviso) h += '<div class="anl-fic-sec"><p class="anl-aviso">' + esc(f.aviso) + '</p></div>';
+    return h + '</div>';
+  }
+  var SIT = { liberado: 'Liberado', em_analise: 'Em análise', recolhido: 'Recolhido', bloqueado: 'Bloqueado' };
+
+  function render(r) {
+    if (!r || r.ok === false) {
+      var cod = esc((r && r.codigo) || inp.value);
+      if (r && r.motivo === 'nao_encontrado') {
+        out.innerHTML = card('bad', 'Não encontramos o batch ' + cod,
+          'Confira se digitou igual ao rótulo, com as mesmas letras e números. Se o código estiver certo e não aparecer aqui, fale com a gente antes de consumir.',
+          '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + ((r && r.codigo) || '') + ' no site e ele não foi encontrado.', '', 'Falar no WhatsApp') + '</div>');
+      } else if (r && r.motivo === 'codigo_invalido') {
+        out.innerHTML = card('warn', 'Digite o código do batch', 'Ele está no rótulo, ao lado da validade (LOT#).');
+      } else {
+        out.innerHTML = card('warn', 'Não foi possível consultar agora', 'Tente de novo em instantes.');
+      }
+      return;
+    }
+    var st = r.status || 'liberado';
+    var kind = 'ok', title = 'Batch encontrado', text = 'Este batch consta no registro de produção da America Nutrition.';
+    if (st === 'recolhido' || st === 'bloqueado') { kind = 'bad'; title = 'Batch ' + (st === 'recolhido' ? 'recolhido' : 'bloqueado'); text = 'Não consuma o produto. Fale com a gente pelo WhatsApp para a troca.'; }
+    else if (st === 'em_analise') { kind = 'warn'; title = 'Batch em análise'; text = 'Este batch está passando por análise de qualidade. Fale com a gente antes de consumir.'; }
+    else if (r.vencido) { kind = 'warn'; title = 'Validade encerrada'; text = 'A validade deste batch terminou em ' + esc(mesAno(r.validade)) + '. Não consuma o produto.'; }
+
+    var g = '<div class="anl-grid">'
+      + '<div><span>Produto</span><b>' + esc(r.produto) + '</b></div>'
+      + '<div><span>Batch</span><b>' + esc(r.codigo) + '</b></div>'
+      + (r.fabricado_em ? '<div><span>Fabricação</span><b>' + esc(dataBr(r.fabricado_em)) + '</b></div>' : '')
+      + '<div><span>Validade</span><b>' + esc(mesAno(r.validade) || '—') + '</b></div>'
+      + '<div><span>Situação</span><b>' + esc(SIT[st] || st) + '</b></div>'
+      + '</div>';
+
+    var an = Array.isArray(r.analises) ? r.analises : [];
+    var laudo = '<div class="anl-sec"><h4>Laudo de pureza</h4>';
+    if (an.length) {
+      laudo += '<table class="anl-tbl"><thead><tr><th>Ensaio</th><th>Especificação</th><th>Resultado</th></tr></thead><tbody>'
+        + an.map(function (a) { return '<tr><td>' + esc(a.ensaio) + '</td><td>' + esc(a.especificacao) + '</td><td>' + esc(a.resultado) + (a.ok === false ? '' : ' ✓') + '</td></tr>'; }).join('')
+        + '</tbody></table>';
+    }
+    if (r.laudo_url) laudo += '<a class="anl-btn" href="' + esc(r.laudo_url) + '" target="_blank" rel="noopener">Ver laudo completo (PDF)</a>';
+    var ref = r.ficha && r.ficha.laudo_ref;
+    if (!an.length && !r.laudo_url && ref && ref.lote !== r.codigo) {
+      // laudo real de OUTRO batch do mesmo produto: mostrado como referência, com o batch analisado escrito
+      laudo += '<p>O laudo deste batch (' + esc(r.codigo) + ') ainda não foi publicado. Abaixo, o laudo de referência do produto, feito em outro batch.</p>'
+        + '<div class="anl-ref"><div class="anl-ref-h"><b>' + esc(ref.titulo || 'Laudo') + ' · batch ' + esc(ref.lote) + '</b>'
+        + '<span>' + esc(ref.laboratorio) + '<br>Relatório ' + esc(ref.relatorio) + ' · emitido em ' + esc(ref.data) + '</span></div>'
+        + '<table class="anl-tbl"><thead><tr><th>Ensaio</th><th>Limite</th><th>Resultado</th></tr></thead><tbody>'
+        + (ref.ensaios || []).map(function (a) { return '<tr><td>' + esc(a.ensaio) + '</td><td>' + esc(a.especificacao) + '</td><td>' + esc(a.resultado) + ' ✓</td></tr>'; }).join('')
+        + '</tbody></table>'
+        + '<div class="anl-ref-b">' + (ref.url ? '<a class="anl-btn" href="' + esc(ref.url) + '" target="_blank" rel="noopener">Ver laudo original (PDF, inglês)</a>' : '')
+        + (ref.url_pt ? '<a class="anl-btn anl-btn--sec" href="' + esc(ref.url_pt) + '" target="_blank" rel="noopener">Tradução em português</a>' : '') + '</div>'
+        + '<p class="anl-ref-n">O laudo vale para o batch ' + esc(ref.lote) + '. Quer o do seu batch? Peça pelo WhatsApp.</p></div>'
+        + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo do meu batch');
+    } else if (!an.length && !r.laudo_url) laudo += '<p>O laudo deste batch é enviado sob solicitação.</p>' + wa('Olá! Quero o laudo de pureza do batch ' + r.codigo + ' (' + r.produto + ').', '', 'Pedir o laudo pelo WhatsApp');
+    laudo += '</div>';
+    var nota = r.observacao ? '<div class="anl-note">' + esc(r.observacao) + '</div>' : '';
+    var acao = kind === 'ok' ? '' : '<div class="anl-sec">' + wa('Olá! Consultei o batch ' + r.codigo + ' e apareceu: ' + title + '.', '', 'Falar no WhatsApp') + '</div>';
+    out.innerHTML = card(kind, title, text, g + nota + (kind === 'bad' ? acao : laudo + acao)) + ficha(r.ficha);
+  }
+
+  function consultar(cod, origem) {
+    cod = String(cod || '').trim().toUpperCase();
+    inp.value = cod;
+    if (!cod) { render({ ok: false, motivo: 'codigo_invalido' }); return; }
+    btn.disabled = true;
+    out.innerHTML = '<div class="anl-load"><i></i>Consultando o batch ' + esc(cod) + '…</div>';
+    var u = new URL(location.href); u.searchParams.set('l', cod); history.replaceState(null, '', u.toString());
+    fetch(API + '?l=' + encodeURIComponent(cod) + '&o=' + origem, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(render)
+      .catch(function () { render({ ok: false, motivo: 'erro' }); })
+      .then(function () { btn.disabled = false; });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); consultar(inp.value, 'digitado'); });
+  var sp = new URLSearchParams(location.search), q = sp.get('l') || sp.get('b');
+  if (q) consultar(q, 'qr');
+})();
+</script>

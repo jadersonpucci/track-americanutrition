@@ -1,0 +1,17 @@
+{
+ "metafields": [
+  {
+   "id": 28223780880556,
+   "namespace": "global",
+   "key": "description_tag",
+   "value": "Green Propolis em cápsulas. Suplemento natural com própolis verde de alta pureza. Sem sabor forte, fácil de tomar e produzido com qualidade nos EUA.",
+   "description": null,
+   "owner_id": 8104946172076,
+   "created_at": "2025-03-25T11:56:37-03:00",
+   "updated_at": "2025-03-25T11:56:37-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/28223780880556"
+  }
+ ]
+}

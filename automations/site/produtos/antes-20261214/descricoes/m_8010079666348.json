@@ -1,0 +1,17 @@
+{
+ "metafields": [
+  {
+   "id": 32422865666220,
+   "namespace": "global",
+   "key": "title_tag",
+   "value": "ImunoPet - Fosfoetanolamina para Pets",
+   "description": null,
+   "owner_id": 8010079666348,
+   "created_at": "2026-03-09T16:48:01-03:00",
+   "updated_at": "2026-03-09T16:48:01-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/32422865666220"
+  }
+ ]
+}

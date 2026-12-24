@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#e9ecf1;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1600, H = +q.get('h') || 1600;
+const angles = (q.get('a') || '0').split(',').map(Number); // graus; 0 = frente
+const tex = q.get('tex') || 'rotulo_v2.png';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#e9ecf1');
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// geometria do frasco (raio 1); rótulo: altura = 2πr / 2.14
+const R = 1, LH = 2 * Math.PI * R / 2.14;
+const prof = [];
+const yb = -LH / 2 - 0.16, yt = LH / 2 + 0.14;
+prof.push(new THREE.Vector2(0, yb));
+prof.push(new THREE.Vector2(R * 0.93, yb));
+prof.push(new THREE.Vector2(R * 0.99, yb + 0.03));
+prof.push(new THREE.Vector2(R, yb + 0.09));
+prof.push(new THREE.Vector2(R, yt));
+for (let i = 1; i <= 12; i++) { const t = i / 12; prof.push(new THREE.Vector2(R - (R - 0.74) * Math.sin(t * Math.PI / 2) ** 1.6, yt + 0.42 * t)); }
+prof.push(new THREE.Vector2(0.74, yt + 0.55));
+prof.push(new THREE.Vector2(0, yt + 0.55));
+const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#f7f8fa', roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+const capMat = new THREE.MeshPhysicalMaterial({ color: '#fbfbfc', roughness: 0.45, clearcoat: 0.3 });
+
+const loader = new THREE.TextureLoader();
+loader.load(tex, (t) => {
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const labelMat = new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.35, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+  const n = angles.length;
+  const spacing = 2.55;
+  angles.forEach((deg, i) => {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 256), bodyMat); body.castShadow = true; g.add(body);
+    const label = new THREE.Mesh(new THREE.CylinderGeometry(R * 1.004, R * 1.004, LH, 512, 1, true), labelMat);
+    label.rotation.y = Math.PI; g.add(label);
+    // tampa com estrias
+    const capY = yt + 0.55, capH = 0.78, capR = 0.86;
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(capR, capR, capH, 256), capMat); cap.position.y = capY + capH / 2; cap.castShadow = true; g.add(cap);
+    const ribGeo = new THREE.BoxGeometry(0.03, capH * 0.86, 0.03);
+    for (let k = 0; k < 120; k++) { const a = k / 120 * Math.PI * 2; const rib = new THREE.Mesh(ribGeo, capMat); rib.position.set(Math.sin(a) * capR, capY + capH / 2, Math.cos(a) * capR); rib.rotation.y = a; g.add(rib); }
+    const top = new THREE.Mesh(new THREE.TorusGeometry(capR - 0.04, 0.04, 16, 128), capMat); top.rotation.x = Math.PI / 2; top.position.y = capY + capH; g.add(top);
+    g.rotation.y = -deg * Math.PI / 180;
+    g.position.x = (i - (n - 1) / 2) * spacing;
+    scene.add(g);
+  });
+  // chão com sombra
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = yb; floor.receiveShadow = true; scene.add(floor);
+
+  const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(-4, 7, 6); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -8; key.shadow.camera.right = 8; key.shadow.camera.top = 8; key.shadow.camera.bottom = -8; key.shadow.radius = 8;
+  scene.add(key);
+  const rim = new THREE.DirectionalLight('#dfe8ff', 0.9); rim.position.set(5, 3, -4); scene.add(rim);
+  scene.add(new THREE.AmbientLight('#ffffff', 0.25));
+
+  const cam = new THREE.PerspectiveCamera(n > 1 ? 26 : 24, W / H, 0.1, 100);
+  const cy = 0.45;
+  const dist = n > 1 ? 4.2 + n * 2.6 : 12.5;
+  cam.position.set(0, cy + 0.9, dist); cam.lookAt(0, cy - 0.05, 0);
+  renderer.render(scene, cam);
+  window.__done = true;
+});
+</script></body></html>

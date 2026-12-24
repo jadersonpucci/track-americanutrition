@@ -1,0 +1,127 @@
+{
+  "slug": "imunofosfo_phase1",
+  "nome": "ImunoFosfo Phase One",
+  "subtitulo": "Protocolo de 7 dias · 42 cápsulas",
+  "descricao": "Mesma fórmula do ImunoFosfo, em embalagem de 42 cápsulas para o protocolo de 7 dias (6 cápsulas por dia). Matéria-prima nano-micronizada de alta pureza, fabricado nos Estados Unidos em fábrica com certificação GMP. Cada lote tem laudo de pureza.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/Mockup_Frasco_Ebook_468b6768-40e7-4c48-96b4-820a62a64750.png?v=1752268670",
+  "loja": "https://www.americanutrition.com/products/imunofosfo-phase-one",
+  "cor": "#07388E",
+  "tabela": {
+    "porcao": "Porção: 6 cápsulas · Porções por embalagem: 7 · Valores por cápsula (650 mg)",
+    "colunas": [
+      "Quantidade por cápsula",
+      "% VD"
+    ],
+    "linhas": [
+      [
+        "Calorias",
+        "0",
+        ""
+      ],
+      [
+        "Cálcio (como 2-aminoetilfosfato de cálcio)",
+        "299,2 mg",
+        "23 %"
+      ],
+      [
+        "Fósforo",
+        "288,1 mg",
+        "23 %"
+      ],
+      [
+        "Magnésio (como óxido de magnésio)",
+        "55 mg",
+        "13 %"
+      ],
+      [
+        "Zinco (como sulfato de zinco)",
+        "7,70 mg",
+        "70 %"
+      ]
+    ],
+    "notas": []
+  },
+  "destaques": [
+    [
+      "Fórmula bioidêntica",
+      "3.900 mg por porção."
+    ],
+    [
+      "Síntese original",
+      "Desenvolvido com o método de síntese original."
+    ],
+    [
+      "Nano-micronizado",
+      "Matéria-prima de alta pureza."
+    ],
+    [
+      "Laudo de pureza",
+      "Para cada lote."
+    ],
+    [
+      "Fabricado nos EUA",
+      "Em fábrica com certificação GMP."
+    ],
+    [
+      "Protocolo de 7 dias",
+      "6 cápsulas ao dia."
+    ]
+  ],
+  "ingredientes": "Celulose microcristalina (estabilizante), gelatina (cápsula), dióxido de silício (antiumectante).",
+  "alergenicos": "",
+  "uso": "Adultos: 6 cápsulas por dia durante 7 dias. Use somente conforme a recomendação da empresa e não exceda a quantidade indicada.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada.",
+  "laudo_ref": {
+    "titulo": "Laudo toxicológico",
+    "laboratorio": "Nulab, Inc. (Clearwater, FL, EUA · FDA #14474720618)",
+    "relatorio": "NULAB-TX-IF-2026-289",
+    "data": "16/01/2026",
+    "lote": "8329US",
+    "url": "https://supabase.americanutrition.com/storage/v1/object/public/AmericaNutrition/ImunoFosfo_Toxicology_Report_NuLab_Inc.pdf",
+    "url_pt": "https://supabase.americanutrition.com/storage/v1/object/public/AmericaNutrition/Laudo_Toxicologico_ImunoFosfo_PT.pdf",
+    "ensaios": [
+      {
+        "ensaio": "Chumbo (Pb)",
+        "especificacao": "≤ 0,5 ppm",
+        "resultado": "Não detectado (< 0,01 ppm)"
+      },
+      {
+        "ensaio": "Arsênio (As)",
+        "especificacao": "≤ 0,5 ppm",
+        "resultado": "Não detectado (< 0,01 ppm)"
+      },
+      {
+        "ensaio": "Cádmio (Cd)",
+        "especificacao": "≤ 0,3 ppm",
+        "resultado": "Não detectado (< 0,005 ppm)"
+      },
+      {
+        "ensaio": "Mercúrio (Hg)",
+        "especificacao": "≤ 0,1 ppm",
+        "resultado": "Não detectado (< 0,002 ppm)"
+      },
+      {
+        "ensaio": "Contagem total de aeróbios",
+        "especificacao": "≤ 10³ UFC/g",
+        "resultado": "Abaixo do limite de detecção"
+      },
+      {
+        "ensaio": "Bolores e leveduras",
+        "especificacao": "≤ 10² UFC/g",
+        "resultado": "Abaixo do limite de detecção"
+      },
+      {
+        "ensaio": "Escherichia coli",
+        "especificacao": "Ausente",
+        "resultado": "Não detectada"
+      },
+      {
+        "ensaio": "Salmonella spp.",
+        "especificacao": "Ausente",
+        "resultado": "Não detectada"
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{%- comment -%}
+  Dia do ImunoPet (09/12/2026): ImunoPet Capsulas (60 caps, variante 45211644461228) de R$ 247 por R$ 157, so na quarta.
+  Fonte: automations/site/an-dia-imunopet.liquid. Chamado no layout/theme.liquid.
+  So aparece de 09/12 00:00 a 09/12 23:59 (horario de Brasilia). Previa: ?imunopet=preview.
+  O preco cai pelo desconto automatico da Shopify "Dia do ImunoPet - R$ 157" (R$ 90 por unidade, so essa variante,
+  09/12 03:00Z a 10/12 02:59:59Z); o checkout proprio calcula pelo carrinho da Shopify e aplica sozinho.
+  Mesmo esqueleto do an-dia-presente.liquid (faixa presa no topo, relogio em blocos), nas cores do ImunoPet.
+{%- endcomment -%}
+{%- assign an_pet = all_products['imunopet'] -%}
+{%- assign an_pet_img = '' -%}
+{%- for v in an_pet.variants -%}{%- if v.id == 45211644461228 and v.featured_image -%}{%- assign an_pet_img = v.featured_image | image_url: width: 180 -%}{%- endif -%}{%- endfor -%}
+<style>
+  :root{--an-pet-h:0px;--an-pt-azul:#2fd3a0;--an-pt-roxo:#7cf0c2}
+  #an-pet-bar{display:none;position:sticky;top:0;z-index:40;overflow:hidden;color:#fff;
+    background:radial-gradient(120% 220% at 0% 50%,rgba(47,211,160,.22),transparent 45%),radial-gradient(120% 220% at 100% 50%,rgba(124,240,194,.18),transparent 45%),#062b22;
+    font:600 14px/1.25 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;border-bottom:1px solid rgba(255,255,255,.08)}
+  #an-pet-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);transform:translateX(-100%);animation:anPtBrilho 4.5s ease-in-out infinite;pointer-events:none}
+  #an-pet-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--an-pt-azul),var(--an-pt-roxo),var(--an-pt-azul));background-size:200% 100%;animation:anPtLinha 3s linear infinite}
+  #an-pet-bar .an-pt-in{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 44px 9px 14px;text-decoration:none;color:#fff}
+  #an-pet-bar .an-pt-txt{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:center;text-align:center}
+  #an-pet-bar .an-pt-gift{font-size:22px;display:inline-block;animation:anPtMexe 3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(124,240,194,.7))}
+  #an-pet-bar .an-pt-selo{font-size:11px;font-weight:800;letter-spacing:1.5px;padding:3px 8px;border-radius:999px;background:#ffc83d;color:#3a2a00;box-shadow:0 0 14px rgba(124,240,194,.45)}
+  #an-pet-bar .an-pt-imuno{color:#ffd166}
+  #an-pet-bar .an-pt-lh{color:#7cf0c2}
+  #an-pet-bar .an-pt-fechar{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.6);font-size:22px;line-height:1;cursor:pointer;padding:6px 10px;z-index:2}
+  .an-pt-relogio{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+  .an-pt-relogio .an-pt-b{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;height:36px;padding:0 4px;border-radius:8px;
+    background:linear-gradient(180deg,#1c1c24,#0b0b10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(47,211,160,.35),0 0 12px rgba(124,240,194,.25)}
+  .an-pt-relogio .an-pt-b::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:rgba(0,0,0,.55)}
+  .an-pt-relogio .an-pt-n{font-size:17px;font-weight:800;line-height:1;color:#fff}
+  .an-pt-relogio .an-pt-u{font-size:8px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.55);margin-top:3px;text-transform:uppercase}
+  .an-pt-relogio .an-pt-dp{font-weight:800;color:var(--an-pt-roxo);animation:anPtPisca 1s steps(1) infinite}
+  .an-pt-relogio .an-pt-b.an-pt-vira .an-pt-n{animation:anPtVira .45s ease}
+  .an-pt-relogio.an-pt-fim .an-pt-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 0 0 1px rgba(255,80,120,.6),0 0 14px rgba(255,80,120,.45)}
+  .an-pet-card{position:relative;display:flex;gap:12px;align-items:center;margin:12px 0 14px;padding:14px;border-radius:14px;color:#fff;overflow:hidden;
+    background:radial-gradient(140% 160% at 0% 0%,rgba(124,240,194,.22),transparent 55%),radial-gradient(140% 160% at 100% 100%,rgba(47,211,160,.22),transparent 55%),#062b22;
+    box-shadow:0 0 0 1px rgba(124,240,194,.5),0 8px 24px rgba(0,0,0,.25);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .an-pet-card img{width:70px;height:70px;object-fit:contain;border-radius:10px;background:#fff;flex:0 0 70px;box-shadow:0 0 16px rgba(124,240,194,.5)}
+  .an-pet-card strong{display:block;font-size:15px;margin-bottom:2px}
+  .an-pet-card .an-pt-lh{color:#7cf0c2}
+  .an-pet-card .an-pt-imuno{color:#ffd166;font-weight:700}
+  .an-pet-card .an-pt-rod{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:rgba(255,255,255,.65)}
+  .an-pet-card .an-pt-relogio .an-pt-b{min-width:32px;height:30px}
+  .an-pet-card .an-pt-relogio .an-pt-n{font-size:14px}
+  /* 06/12: o card ficava espremido na caixa de compra (o tema zera o padding): respiro fixo e texto que quebra */
+  .an-pet-card{box-sizing:border-box;width:100%;padding:16px 18px!important;gap:14px}
+  .an-pet-card > div{flex:1 1 auto;min-width:0;padding-right:2px}
+  .an-pet-card .an-pt-rod{row-gap:6px}
+  @media (max-width:560px){.an-pet-card{align-items:flex-start} .an-pet-card img{width:56px;height:56px;flex-basis:56px}}
+  @keyframes anPtBrilho{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  @keyframes anPtLinha{to{background-position:200% 0}}
+  @keyframes anPtMexe{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg) scale(1.1)}82%{transform:rotate(12deg) scale(1.1)}89%{transform:rotate(-6deg)}}
+  @keyframes anPtPisca{50%{opacity:.25}}
+  @keyframes anPtVira{0%{transform:translateY(-55%);opacity:0}100%{transform:translateY(0);opacity:1}}
+  .an-pet-card .an-pt-relogio .an-pt-b{min-width:40px}
+  @media (max-width:700px){
+    #an-pet-bar .an-pt-in{flex-direction:column;gap:5px;padding:6px 34px 7px 8px}
+    #an-pet-bar{font-size:12.5px}
+    #an-pet-bar .an-pt-txt{gap:6px;flex-wrap:nowrap;white-space:nowrap}
+    #an-pet-bar .an-pt-gift{font-size:16px}
+    #an-pet-bar .an-pt-selo{font-size:9.5px;letter-spacing:1px;padding:2px 6px}
+    #an-pet-bar .an-pt-longo{display:none}
+    #an-pet-bar .an-pt-relogio .an-pt-b{min-width:36px;height:27px}
+    #an-pet-bar .an-pt-relogio .an-pt-n{font-size:14px}
+    #an-pet-bar .an-pt-relogio .an-pt-u{font-size:6.5px;margin-top:2px}
+  }
+  @media (max-width:360px){#an-pet-bar .an-pt-txt{white-space:normal;flex-wrap:wrap}}
+  @media (prefers-reduced-motion:reduce){#an-pet-bar *,#an-pet-bar::before,#an-pet-bar::after,.an-pet-card *{animation:none!important}}
+</style>
+<div id="an-pet-bar" role="region" aria-label="Promoção de hoje">
+  <a class="an-pt-in" href="/products/imunopet?variant=45211644461228">
+    <span class="an-pt-txt"><span class="an-pt-gift" aria-hidden="true">🐾</span><span class="an-pt-selo">SÓ HOJE</span><span>Dia do ImunoPet: <span class="an-pt-lh">Cápsulas</span> de <s>R$ 247</s> por <span class="an-pt-imuno">R$ 157</span></span></span>
+    <span class="an-pt-relogio" data-an-pt-relogio aria-label="Tempo restante"></span>
+  </a>
+  <button type="button" class="an-pt-fechar" aria-label="Fechar">×</button>
+</div>
+<script>
+(function () {
+  var INI = Date.parse('2026-12-09T00:00:00-03:00'), FIM = Date.parse('2026-12-10T00:00:00-03:00');
+  var previa = /[?&]imunopet=preview/.test(location.search);
+  var agora = Date.now();
+  if (!previa && (agora < INI || agora >= FIM)) return;
+  var PDP = {{ template.name | json }} === 'product' && {{ product.handle | json }} === 'imunopet';
+  var IMG = {{ an_pet_img | json }};
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  function montar(el) {
+    el.innerHTML = ['h', 'm', 's'].map(function (k, i) {
+      return (i ? '<span class="an-pt-dp">:</span>' : '') + '<span class="an-pt-b" data-k="' + k + '"><span class="an-pt-n">--</span><span class="an-pt-u">' + (k === 'h' ? 'horas' : k === 'm' ? 'min' : 'seg') + '</span></span>';
+    }).join('');
+  }
+  function tick() {
+    var ms = Math.max(0, FIM - Date.now());
+    if (previa && ms > 86400000) ms = 86400000 - (Date.now() % 86400000);
+    var s = Math.floor(ms / 1000), v = { h: p2(Math.floor(s / 3600)), m: p2(Math.floor(s % 3600 / 60)), s: p2(s % 60) };
+    document.querySelectorAll('[data-an-pt-relogio]').forEach(function (el) {
+      if (!el.firstChild) montar(el);
+      el.classList.toggle('an-pt-fim', s < 3600);
+      el.querySelectorAll('.an-pt-b').forEach(function (b) {
+        var n = b.querySelector('.an-pt-n'), novo = v[b.getAttribute('data-k')];
+        if (n.textContent !== novo) { n.textContent = novo; b.classList.remove('an-pt-vira'); void b.offsetWidth; b.classList.add('an-pt-vira'); }
+      });
+    });
+    if (!previa && Date.now() >= FIM) { tirar(); clearInterval(iv); }
+  }
+  function altura() {
+    var bar = document.getElementById('an-pet-bar');
+    var h = bar && bar.style.display === 'block' ? bar.offsetHeight : 0;
+    document.documentElement.style.setProperty('--an-pet-h', h + 'px');
+  }
+  function tirar() {
+    var b = document.getElementById('an-pet-bar'); if (b) b.remove();
+    document.querySelectorAll('.an-pet-card').forEach(function (c) { c.remove(); });
+    altura();
+  }
+  function init() {
+    var bar = document.getElementById('an-pet-bar');
+    var fechado = false; try { fechado = sessionStorage.getItem('an_pet_fechado') === '1'; } catch (e) {}
+    if (bar && !fechado) {
+      document.body.insertBefore(bar, document.body.firstChild);
+      bar.style.display = 'block';
+      // o cabecalho fixo do tema (sticky top 0) desce a altura da faixa, para os dois ficarem presos sem se cobrir
+      var css = document.createElement('style');
+      css.textContent = '.header-section.header-sticky,.header-sticky{top:var(--an-pet-h)!important}';
+      document.head.appendChild(css);
+      bar.querySelector('.an-pt-fechar').addEventListener('click', function (e) { e.preventDefault(); bar.remove(); altura(); try { sessionStorage.setItem('an_pet_fechado', '1'); } catch (x) {} });
+      window.addEventListener('resize', altura);
+    }
+    if (PDP) {
+      // pagina do ImunoPet: botao do topo (.cta-row) e caixa de compra (.bbx); no tema padrao, .product-form-wrapper
+      ['.cta-row', '.bbx', '.product-form-wrapper'].map(function (sel) { return [].filter.call(document.querySelectorAll(sel), function (e) { return e.offsetParent !== null; })[0]; }).filter(Boolean).slice(0, 2).forEach(function (alvo) {
+        var c = document.createElement('div');
+        c.className = 'an-pet-card';
+        c.innerHTML = (IMG ? '<img src="' + IMG + '" alt="ImunoPet Cápsulas" loading="lazy">' : '<span style="font-size:40px">🐾</span>')
+          + '<div><strong>🐾 Dia do ImunoPet: <span class="an-pt-lh">Cápsulas</span> por <span class="an-pt-imuno">R$ 157</span></strong>Escolha a opção <b>60 Cápsulas</b>: de <s>R$ 247</s> por R$ 157. O desconto entra sozinho no carrinho.'
+          + '<div class="an-pt-rod"><span>Só o ImunoPet Cápsulas · termina em</span><span class="an-pt-relogio" data-an-pt-relogio></span></div></div>';
+        alvo.parentNode.insertBefore(c, alvo);
+      });
+    }
+    tick(); altura();
+  }
+  var iv = setInterval(tick, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

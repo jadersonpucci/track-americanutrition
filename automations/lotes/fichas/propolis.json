@@ -1,0 +1,37 @@
+{
+  "slug": "propolis",
+  "nome": "Green Propolis",
+  "subtitulo": "Própolis verde com vitaminas C, E e B2 · 60 cápsulas",
+  "descricao": "Extrato seco de própolis verde, a própolis que as abelhas produzem a partir da resina do alecrim-do-campo (Baccharis dracunculifolia), rica em compostos fenólicos como o artepillin C. Combinado com vitaminas C, E e B2, zinco e selênio. Fabricado nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/Mockup---Propolis-Verde-2025.jpg?v=1750164799",
+  "loja": "https://www.americanutrition.com/products/green-propolis-premium-propolis-verde",
+  "cor": "#2F6B45",
+  "tabela": {
+    "porcao": "Porção: 2 cápsulas · Porções por embalagem: 30",
+    "colunas": ["Quantidade por porção", "% VD"],
+    "linhas": [
+      ["Vitamina C (ácido ascórbico)", "200 mg", "222 %"],
+      ["Vitamina E (acetato de dl-alfa-tocoferila)", "10 mg", "67 %"],
+      ["Riboflavina (vitamina B2)", "1,5 mg", "115 %"],
+      ["Zinco (bisglicinato de zinco)", "7 mg", "64 %"],
+      ["Selênio (selenito de sódio)", "34 mcg", "62 %"],
+      ["Extrato seco de própolis verde", "450 mg", "†"],
+      ["  Compostos fenólicos totais", "240 mg", "†"]
+    ],
+    "notas": ["† Valor diário não estabelecido."]
+  },
+  "destaques": [
+    ["Própolis verde", "450 mg de extrato seco por porção."],
+    ["Compostos fenólicos", "240 mg por porção (120 mg por cápsula)."],
+    ["Sistema imune", "A vitamina C, o zinco e o selênio auxiliam no funcionamento do sistema imune."],
+    ["Antioxidantes", "As vitaminas C e E são antioxidantes que auxiliam na proteção dos danos causados pelos radicais livres."],
+    ["Fabricado nos EUA", "Em fábrica com certificação GMP."],
+    ["2 cápsulas ao dia", "Parte da sua rotina."]
+  ],
+  "ingredientes": "Extrato seco de própolis verde, vitamina C (ácido ascórbico), vitamina E (acetato de dl-alfa-tocoferila), bisglicinato de zinco, riboflavina (vitamina B2), selenito de sódio, gelatina (cápsula), glicerina e celulose microcristalina.",
+  "alergenicos": "CONTÉM PRÓPOLIS (PRODUTO DAS ABELHAS). NÃO USE SE TIVER ALERGIA A PRODUTOS DAS ABELHAS (PRÓPOLIS, MEL, PÓLEN).",
+  "uso": "Adultos: 2 cápsulas por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde. Mantenha fora do alcance de crianças.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}

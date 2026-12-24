@@ -60,6 +60,7 @@
     app.innerHTML = h;
     if (aba === 'geral') graficos(d);
     if (aba === 'emails') ligaEmails(d);
+    if (aba === 'contatos') linhas('c4', (d.contatos || {}).contatos_por_dia || [], [['entraram','Entraram',css('--s1')],['sairam','Saíram',css('--bad')]]);
   }
 
   /* ---------- Visão geral ---------- */
@@ -161,6 +162,17 @@
     var itens = [['inscrito','Inscritos',css('--s1')],['nao_inscrito','Sem aceite de marketing',css('--muted')],['descadastrado','Descadastrados',css('--s2')],['bounce','Email inválido',css('--warn')],['reclamacao','Marcaram spam',css('--bad')]];
     var tot = itens.reduce(function(a,i){ return a + Number(ps[i[0]] || 0); }, 0);
     var h = '<div class="grid g-3">' + kpi('Inscritos (recebem email)', fmt.format(ps.inscrito || 0), p1(pct(ps.inscrito || 0, tot)) + ' da base') + kpi('Novos inscritos', fmt.format(ct.novos_inscritos || 0), 'no período') + kpi('Inscritos que compraram em 90 dias', fmt.format(ct.engajados_90d || 0), 'os mais engajados') + '</div>';
+    // 06/12/2026: movimento da base no periodo (entraram, sairam, saldo), entradas x saidas por dia, origem e compradores inscritos
+    var mv = ct.movimento || {}, sai = Number(mv.descadastros || 0) + Number(mv.bounces || 0) + Number(mv.spam || 0), ent = Number(mv.entraram || 0), saldo = ent - sai;
+    var cp = ct.compradores || {}, po = ct.por_origem || {};
+    var nomesOrigem = { shopify: 'Shopify (cadastro e checkout antigo)', checkout: 'Checkout do site (caixinha de e-mail)', popup: 'Pop-up do site', serena: 'Serena', '-': 'Sem origem' };
+    h += sec('Movimento da base', 'no período escolhido',
+      '<div class="grid g-3">' + kpi('Entraram', '+' + fmt.format(ent), 'inscritos com aceite no período')
+      + kpi('Saíram', '−' + fmt.format(sai), fmt.format(mv.descadastros || 0) + ' descadastros · ' + fmt.format(mv.bounces || 0) + ' email inválido · ' + fmt.format(mv.spam || 0) + ' spam')
+      + kpi('Saldo', (saldo >= 0 ? '+' : '−') + fmt.format(Math.abs(saldo)), saldo >= 0 ? 'a base cresceu' : 'a base encolheu') + '</div>'
+      + '<div class="grid g-2" style="margin-top:14px"><div class="card pad chart"><h3>Entradas e saídas por dia</h3><div class="cap">saída = descadastro, email inválido ou spam</div><div class="legend"><span><i style="background:var(--s1)"></i>Entraram</span><span><i style="background:var(--bad)"></i>Saíram</span></div><div id="c4"></div></div>'
+      + '<div class="card pad"><h3>Compradores do período</h3><div class="val" style="margin-top:6px">' + fmt.format(cp.inscritos || 0) + ' <span class="meta">de ' + fmt.format(cp.total || 0) + ' inscritos (' + p1(pct(cp.inscritos || 0, cp.total || 0)) + ')</span></div>'
+      + '<h3 style="margin-top:18px">Inscritos por origem</h3><div class="tablewrap"><table><tbody>' + Object.keys(po).sort(function(x, y){ return po[y] - po[x]; }).map(function(k){ return '<tr><td>' + esc(nomesOrigem[k] || k) + '</td><td style="text-align:right"><b>' + fmt.format(po[k]) + '</b></td></tr>'; }).join('') + '</tbody></table></div></div></div>');
     h += sec('Base de contatos', fmt.format(tot) + ' emails espelhados da Shopify',
       '<div class="card pad"><div class="stack">' + itens.map(function(i){ var n = Number(ps[i[0]] || 0); return n ? '<span title="' + i[1] + ': ' + fmt.format(n) + '" style="width:' + pct(n, tot) + '%;background:' + i[2] + '"></span>' : ''; }).join('') + '</div><div class="leg">' + itens.map(function(i){ return '<span><i style="background:' + i[2] + '"></i>' + i[1] + ' <b>' + fmt.format(ps[i[0]] || 0) + '</b></span>'; }).join('') + '</div></div>');
     var ds = ct.descadastros || [];

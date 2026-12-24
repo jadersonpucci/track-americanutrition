@@ -1,0 +1,17 @@
+{
+ "metafields": [
+  {
+   "id": 30507360682156,
+   "namespace": "global",
+   "key": "description_tag",
+   "value": "Multivitamínico com vitaminas e minerais essenciais para energia, equilíbrio da imunidade e saúde completa em uma fórmula diária.",
+   "description": null,
+   "owner_id": 8317494558892,
+   "created_at": "2025-08-28T10:35:33-03:00",
+   "updated_at": "2025-08-28T10:35:33-03:00",
+   "owner_resource": "product",
+   "type": "string",
+   "admin_graphql_api_id": "gid://shopify/Metafield/30507360682156"
+  }
+ ]
+}

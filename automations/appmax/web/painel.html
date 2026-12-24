@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel AppMax</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#0f1b33;--mut:#5b6478;--az:#07388e;--vm:#ad0404;--ok:#127a3a;--bd:#e3e8f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#161d30;--tx:#e8ecf5;--mut:#9aa4bb;--bd:#26304a;--az:#7ea6ff;--ok:#4cc27a;--vm:#ff7b7b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:20px;margin:6px 0 2px}p.s{color:var(--mut);margin:0 0 14px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.seg button{border:0;background:transparent;color:var(--tx);padding:8px 12px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--az);color:#fff}button.b{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--az);color:#fff}
+button.vm{background:var(--vm)}input{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:var(--tx);font:inherit}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}.tag.ok{color:var(--ok);border-color:var(--ok)}
+#msg{min-height:20px;font-size:13px;margin:8px 0}.mut{color:var(--mut);font-size:13px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left}
+</style></head><body><main>
+<h1>Painel AppMax</h1><p class="s">Por onde cada pagamento do checkout passa. Trocar aqui vale na hora; "Voltar tudo" desfaz a migração.</p>
+<div class="card" id="cTok"><h2>Acesso</h2><input id="tok" type="password" placeholder="Token do painel"><div class="row"><button class="b" onclick="salvarTok()">Entrar</button></div></div>
+<div id="app" hidden>
+<div id="msg"></div>
+<div class="card"><h2>Provedores</h2>
+ <div class="row"><b>Cartão</b><div class="seg" data-k="card_provider" data-v="pagarme,appmax"></div></div>
+ <div class="row"><b>Pix</b><div class="seg" data-k="pix_provider" data-v="inter,pagarme,appmax"></div></div>
+ <div class="row"><b>Boleto</b><div class="seg" data-k="boleto_provider" data-v="inter,pagarme,appmax"></div></div>
+ <div class="row"><button class="b vm" onclick="voltar()">Voltar tudo (cartão Pagar.me, Pix e boleto Inter)</button></div>
+</div>
+<div class="card"><h2>AppMax</h2>
+ <div class="row"><b>Ambiente</b><div class="seg" data-k="appmax_env" data-v="sandbox,producao"></div></div>
+ <div class="row"><span>Conexão</span><span id="teste" class="tag">não testada</span><button class="b" onclick="testar()">Testar conexão</button></div>
+ <div class="row"><span>External ID sandbox</span><span id="ext_s" class="tag"></span></div>
+ <div class="row"><input id="v_ext_s" placeholder="External ID (sandbox)"><button class="b" onclick="def('appmax_external_id_sandbox','v_ext_s')">Salvar</button></div>
+ <div class="row"><span>External ID produção</span><span id="ext_p" class="tag"></span></div>
+ <div class="row"><input id="v_ext_p" placeholder="External ID (produção)"><button class="b" onclick="def('appmax_external_id_producao','v_ext_p')">Salvar</button></div>
+ <div class="row"><span>Secret do webhook</span><span id="sec" class="tag"></span></div>
+ <div class="row"><input id="v_sec" type="password" placeholder="Secret cadastrado no painel da AppMax (32 a 64)"><button class="b" onclick="def('appmax_webhook_secret','v_sec')">Salvar</button></div>
+ <p class="mut">Webhook a cadastrar na AppMax (API → Webhooks): https://n8n.americanutrition.com/webhook/appmax-eventos</p>
+</div>
+<div class="card"><h2>Taxas contratadas (para o financeiro)</h2>
+ <div class="row"><input id="v_tc" placeholder="Cartão % (ex.: 3,39)"><button class="b" onclick="def('appmax_taxa_cartao_pct','v_tc')">Salvar</button></div>
+ <div class="row"><input id="v_tf" placeholder="Cartão R$ fixo por venda (ex.: 0,99)"><button class="b" onclick="def('appmax_taxa_cartao_fixa','v_tf')">Salvar</button></div>
+ <div class="row"><input id="v_tp" placeholder="Pix % (ex.: 0,98)"><button class="b" onclick="def('appmax_taxa_pix_pct','v_tp')">Salvar</button></div>
+ <div class="row"><input id="v_tb" placeholder="Boleto R$ por venda (ex.: 3,49)"><button class="b" onclick="def('appmax_taxa_boleto_fixa','v_tb')">Salvar</button></div>
+ <p class="mut" id="taxas"></p>
+</div>
+<div class="card"><h2>Pedidos AppMax (7 dias)</h2><table id="res"></table><p class="mut" style="margin-top:10px">Últimos</p><table id="ult"></table></div>
+</div></main>
+<script>
+var API='https://n8n.americanutrition.com/webhook/appmax-painel-api', T='';
+try{ T=localStorage.getItem('amx_t')||''; }catch(e){}
+var q=new URLSearchParams(location.search); if(q.get('t')) T=q.get('t');
+function msg(t,ok){ var m=document.getElementById('msg'); m.textContent=t||''; m.style.color=ok===false?'var(--vm)':'var(--ok)'; }
+function salvarTok(){ T=document.getElementById('tok').value.trim(); try{ localStorage.setItem('amx_t',T); }catch(e){} carregar(); }
+function chamar(c){ c.t=T; return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)}).then(function(r){return r.json();}); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+var NOMES={pagarme:'Pagar.me',appmax:'AppMax',inter:'Inter',sandbox:'Sandbox',producao:'Produção'};
+function render(e){
+  document.getElementById('cTok').hidden=true; document.getElementById('app').hidden=false;
+  var vals={card_provider:e.provedores.cartao,pix_provider:e.provedores.pix,boleto_provider:e.provedores.boleto,appmax_env:e.ambiente};
+  document.querySelectorAll('.seg').forEach(function(s){ var k=s.dataset.k; s.innerHTML=''; s.dataset.v.split(',').forEach(function(v){ var b=document.createElement('button'); b.textContent=NOMES[v]||v; if(vals[k]===v) b.className='on'; b.onclick=function(){ if(v==='appmax'||k==='appmax_env'){ if(!confirm('Trocar '+k+' para '+(NOMES[v]||v)+'?')) return; } chamar({acao:'definir',chave:k,valor:v}).then(fim); }; s.appendChild(b); }); });
+  var t=e.teste_ok[e.ambiente]; var te=document.getElementById('teste'); te.textContent=t?('OK '+new Date(t).toLocaleString('pt-BR')):'não testada'; te.className='tag'+(t?' ok':'');
+  [['ext_s',e.external_id.sandbox],['ext_p',e.external_id.producao],['sec',e.webhook_secret]].forEach(function(x){ var el=document.getElementById(x[0]); el.textContent=x[1]?'preenchido':'vazio'; el.className='tag'+(x[1]?' ok':''); });
+  document.getElementById('taxas').textContent='Atual: cartão '+(e.taxas.cartao_pct||'-')+'% + R$ '+(e.taxas.cartao_fixa||'-')+' · Pix '+(e.taxas.pix_pct||'-')+'% · boleto R$ '+(e.taxas.boleto_fixa||'-');
+  var r=e.resumo||[]; document.getElementById('res').innerHTML='<tr><th>Ambiente</th><th>Método</th><th>Status</th><th>Qtd</th><th>R$</th></tr>'+(r.length?r.map(function(x){return '<tr><td>'+esc(x.ambiente)+'</td><td>'+esc(x.metodo)+'</td><td>'+esc(x.status)+'</td><td>'+x.n+'</td><td>'+(Number(x.valor)/100).toFixed(2).replace('.',',')+'</td></tr>';}).join(''):'<tr><td colspan=5 class=mut>Nenhum ainda</td></tr>');
+  var u=e.ultimos||[]; document.getElementById('ult').innerHTML=u.map(function(x){return '<tr><td>'+esc(x.quando)+'</td><td>'+esc(x.metodo)+'</td><td>'+esc(x.status)+'</td><td>'+(Number(x.valor)/100).toFixed(2).replace('.',',')+'</td><td>'+esc(x.pedido||x.id)+'</td></tr>';}).join('');
+}
+function fim(r){ if(r&&r.ok===false){ msg(r.erro||'Erro',false); } else if(r&&r.msg){ msg(r.msg,true); } carregar(true); }
+function carregar(manterMsg){ if(!T) return; chamar({acao:'estado'}).then(function(e){ if(!e.ok){ msg(e.erro||'Erro',false); document.getElementById('cTok').hidden=false; return; } if(!manterMsg) msg(''); render(e); }).catch(function(){ msg('Sem conexão',false); }); }
+function def(k,id){ var v=document.getElementById(id).value; chamar({acao:'definir',chave:k,valor:v}).then(function(r){ document.getElementById(id).value=''; fim(r); }); }
+function voltar(){ if(!confirm('Voltar tudo para Pagar.me (cartão) e Inter (Pix e boleto)?')) return; chamar({acao:'voltar_tudo'}).then(fim); }
+function testar(){ msg('Testando...',true); chamar({acao:'testar'}).then(fim); }
+carregar();
+</script></body></html>

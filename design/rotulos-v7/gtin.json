@@ -1,0 +1,25 @@
+{
+  "_fonte": "GS1 US (prints do Jaderson, 15/12/2026). GTIN-14 com '00' na frente = UPC-A de 12 dígitos impresso no rótulo. Todos com dígito verificador conferido.",
+  "_regra": "ImunoFosfo — TODAS as variantes em cápsulas usam 00199284665736 (UPC 1 99284 66573 6), inclusive o V7 oficial.",
+  "imunofosfo_capsulas": "00199284665736",
+  "imunofosfo_vegan_90": "00199284295551",
+  "imunofosfo_kids": "00199874024929",
+  "imunofosfo_liquid": "00199874735573",
+  "imunofosfo_diabetes": "00199874336534",
+  "imunopet": "00199874444666",
+  "d3_k2_a_e_50000ui": "00199874843476",
+  "d3_k2_a": "00199284991248",
+  "life_hair": "00199874825939",
+  "vitaminas_minerais_premium": "00199284974982",
+  "_sem_gtin_na_lista": {},
+  "green_propolis": "00199284381841",
+  "_correcao": "15/12: 00199284381841 é o GREEN PROPOLIS (na lista da GS1 estava como Life Protein — errado). GTIN do Life Protein: a confirmar.",
+  "_lotes_usados": {
+    "vitaminas_minerais_premium": "65814VMUS (rótulo V7 15/12/2026)",
+    "imunofosfo_liquid": "10573IFLUS (rótulo 11,5x4,5 em 16/12/2026)",
+    "imunofosfo_kids": "10235KUS"
+  },
+  "propolis_extract": "00199284325487",
+  "omega3": "00199877010257",
+  "_correcao_16_12": "16/12/2026: Jaderson passou Omega 3 = 199877010251 e Propolis Extract = 199284325485, mas os dois nao fecham o digito verificador; com o OK dele foi usado o ultimo digito calculado: 199877010257 e 199284325487 (conferir com a GS1)."
+}

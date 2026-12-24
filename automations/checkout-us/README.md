@@ -114,3 +114,12 @@ nunca deixa de sair por causa da preferência — e o aviso do Paulo ganha a lin
 Não passamos `serviceCode`: os códigos exatos de serviço não estão documentados na API e um
 código inválido só apareceria como falha na compra. Com o `carrierCode` a Shopify já escolhe
 dentro da transportadora certa.
+
+## Peso do item no pedido (11/12/2026)
+
+O `Build Row` montava o pedido (REST `orders.json`) sem `grams` no item, então todo pedido dos EUA nascia com
+**peso 0**. A etiqueta automática não sentia (o `Etiqueta US` calcula o peso sozinho: 0,32 kg por frasco + 50 g da
+caixa), mas a etiqueta feita à mão no admin da Shopify falhava: no AN-17103 apareceu "o valor orçado originalmente
+para esta etiqueta não correspondeu ao preço recalculado no momento da compra". Agora o item vai com `grams: 320`
+(0,32 kg por frasco, o mesmo do `Etiqueta US`). Nó versionado em `nodes/build-row-us.js`. Pedidos criados antes
+continuam com peso 0: na etiqueta manual, preencher o peso do pacote à mão.

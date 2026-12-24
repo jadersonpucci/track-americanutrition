@@ -1,0 +1,163 @@
+{
+  "slug": "multivitamin",
+  "nome": "Vitamins & Minerals Premium",
+  "subtitulo": "12 vitaminas e 10 minerais · 90 cápsulas",
+  "descricao": "Polivitamínico com 22 nutrientes: 12 vitaminas e 10 minerais, em 3 cápsulas por dia. Fabricado nos Estados Unidos em fábrica com certificação GMP.",
+  "imagem": "https://cdn.shopify.com/s/files/1/0643/9000/4908/files/Mockup---Multivitamin.jpg?v=1761152848",
+  "loja": "https://www.americanutrition.com/products/vitamins-minerals-premium",
+  "cor": "#4C4796",
+  "tabela": {
+    "porcao": "Porção: 3 cápsulas · Porções por embalagem: 30",
+    "colunas": [
+      "Quantidade por porção",
+      "% VD (FDA)"
+    ],
+    "linhas": [
+      [
+        "Vitamina A",
+        "155 mcg",
+        "17 %"
+      ],
+      [
+        "Vitamina C",
+        "40 mg",
+        "44 %"
+      ],
+      [
+        "Vitamina D",
+        "3,3 mcg (132 UI)",
+        "17 %"
+      ],
+      [
+        "Vitamina E",
+        "6,7 mg",
+        "45 %"
+      ],
+      [
+        "Tiamina (vitamina B1)",
+        "0,93 mg",
+        "78 %"
+      ],
+      [
+        "Riboflavina (vitamina B2)",
+        "1,1 mg",
+        "85 %"
+      ],
+      [
+        "Niacina (vitamina B3)",
+        "12 mg",
+        "75 %"
+      ],
+      [
+        "Vitamina B6",
+        "1,3 mg",
+        "76 %"
+      ],
+      [
+        "Folato (132 mcg de ácido fólico)",
+        "224 mcg DFE",
+        "56 %"
+      ],
+      [
+        "Vitamina B12",
+        "2 mcg",
+        "83 %"
+      ],
+      [
+        "Biotina",
+        "30 mcg",
+        "100 %"
+      ],
+      [
+        "Ácido pantotênico",
+        "4 mg",
+        "80 %"
+      ],
+      [
+        "Cálcio",
+        "564 mg",
+        "43 %"
+      ],
+      [
+        "Ferro",
+        "9,2 mg",
+        "51 %"
+      ],
+      [
+        "Iodo",
+        "100 mcg",
+        "67 %"
+      ],
+      [
+        "Magnésio",
+        "200 mg",
+        "48 %"
+      ],
+      [
+        "Zinco",
+        "7 mg",
+        "64 %"
+      ],
+      [
+        "Selênio",
+        "34 mcg",
+        "62 %"
+      ],
+      [
+        "Cobre",
+        "0,9 mg",
+        "100 %"
+      ],
+      [
+        "Manganês",
+        "2,2 mg",
+        "96 %"
+      ],
+      [
+        "Cromo",
+        "35 mcg",
+        "100 %"
+      ],
+      [
+        "Molibdênio",
+        "45 mcg",
+        "100 %"
+      ]
+    ],
+    "notas": [
+      "% VD calculado pelos valores diários da FDA (EUA)."
+    ]
+  },
+  "destaques": [
+    [
+      "22 nutrientes",
+      "12 vitaminas e 10 minerais."
+    ],
+    [
+      "Sistema imune",
+      "As vitaminas A, C e D, o zinco e o selênio auxiliam no funcionamento do sistema imune."
+    ],
+    [
+      "Metabolismo energético",
+      "As vitaminas do complexo B auxiliam no metabolismo energético."
+    ],
+    [
+      "Ossos e músculos",
+      "O cálcio, o magnésio e a vitamina D auxiliam na formação e manutenção de ossos; o magnésio auxilia no funcionamento muscular."
+    ],
+    [
+      "Fabricado nos EUA",
+      "Em fábrica com certificação GMP."
+    ],
+    [
+      "3 cápsulas ao dia",
+      "Parte da sua rotina."
+    ]
+  ],
+  "ingredientes": "Vitaminas (A, C, D, E, B1, B2, B3, B6, ácido fólico, B12, biotina e ácido pantotênico), minerais (cálcio, ferro, iodo, magnésio, zinco, selênio, cobre, manganês, cromo e molibdênio), celulose microcristalina (estabilizante), gelatina (cápsula) e dióxido de silício (antiumectante).",
+  "alergenicos": "CONTÉM FERRO: A INGESTÃO ACIDENTAL DE PRODUTOS COM FERRO É UMA DAS PRINCIPAIS CAUSAS DE INTOXICAÇÃO FATAL EM CRIANÇAS MENORES DE 6 ANOS. MANTENHA FORA DO ALCANCE DE CRIANÇAS. EM CASO DE INGESTÃO ACIDENTAL, PROCURE UM MÉDICO OU CENTRO DE INTOXICAÇÕES IMEDIATAMENTE.",
+  "uso": "Adultos: 3 cápsulas por dia. Não exceda a recomendação de uso.",
+  "advertencias": "Consulte um profissional de saúde antes de usar se estiver grávida, amamentando, usando medicamentos ou tiver alguma condição de saúde.",
+  "conservacao": "Guarde longe da luz, do calor e da umidade. Depois de aberto, consuma em até 60 dias.",
+  "aviso": "Este produto não se destina a diagnosticar, tratar, curar ou prevenir qualquer doença e não substitui uma alimentação variada."
+}
