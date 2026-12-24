@@ -836,16 +836,23 @@ EMAILS["8.11-orientacao"] = [
     acao([("Falar com a Marilin", MARILIN, "green")]),
 ]
 
-EMAILS["8.12-video"] = [
-    hero("Sua história", "Ganhe um frasco", "Conte sua história e ganhe um ImunoFosfo", "Grave um vídeo curto e receba 1 frasco de ImunoFosfo 90 cápsulas.", IMG["imuno"]),
-    ola("Sua experiência pode ajudar quem está começando agora. Grave um vídeo curto, de " + b("30 segundos a 2 minutos") + ", contando como tem sido usar o ImunoFosfo.",
-        "Se o vídeo for aprovado, você ganha " + b("1 frasco de ImunoFosfo 90 cápsulas") + ", enviado para a sua casa."),
-    passos(["Grave o vídeo com o celular, falando da sua experiência.", "Mande pelo WhatsApp da Serena.", "Nossa equipe avalia em até 5 dias úteis e, se aprovado, envia o seu frasco."], "Como participar"),
-    checklist("Regras", ["Vale 1 prêmio por pessoa", "Para quem já recebeu um pedido da America Nutrition",
-                         "Fale da sua experiência, sem prometer cura nem falar em parar tratamento",
-                         "Ao enviar, você autoriza o uso do vídeo no site, nas redes e em anúncios", "Válido até 31/01/2027"], icon="•", cor=NAVY),
-    acao([("Enviar meu vídeo", SERENA_VIDEO, "green")]),
-]
+# Video-depoimento (24/12/2026, Jaderson): premio passa a ser 1 ImunoFosfo 60 e o envio e pela pagina, com autorizacao assinada
+VD = "https://avaliacoes.americanutrition.com/video/?utm_source=email&utm_medium=email&utm_campaign=video-depoimento"
+VD_ARTE = "https://cdn.shopify.com/s/files/1/0643/9000/4908/t/27/assets/an-video-depoimento-email.jpg?v=1798082970"
+def video_corpo(abre):
+    return [
+        topo_arte(VD_ARTE, VD, "Conte sua história em vídeo e ganhe um ImunoFosfo de 60 cápsulas"),
+        titulo("Sua história", abre, pad="30px 32px 10px"),
+        texto("Muita gente que está começando com o ImunoFosfo quer ouvir quem já usa. Você pode ajudar com um vídeo curto, gravado no celular.",
+              "Se o vídeo for aprovado, você ganha " + b("1 ImunoFosfo de 60 cápsulas") + ", enviado para a sua casa sem custo.", pad="8px 32px 12px"),
+        passos(["Grave de 30 segundos a 2 minutos: seu nome, sua cidade, há quanto tempo usa e o que achou.", "Envie pela página e marque a autorização de uso.",
+                "A equipe avalia em até 5 dias úteis. Aprovado, o frasco vai para o endereço do seu último pedido."], "Como participar"),
+        checklist("Antes de gravar", ["Fale do seu jeito, com sinceridade. O presente não depende de elogio.", "Não prometa cura nem fale em parar remédio ou tratamento.",
+                  "Vale 1 presente por pessoa, para quem já recebeu um pedido, até 31/01/2027."]),
+        acao([("Enviar meu vídeo", VD, "red"), ("Tirar dúvida com a Serena", SERENA_VIDEO, "green")], "Seu vídeo pode aparecer nos nossos grupos, redes sociais, sites e anúncios", pad="8px 32px 26px"),
+    ]
+EMAILS["7.9-video-depoimento"] = video_corpo(f"{NOME}, conta pra gente como tem sido?")
+EMAILS["8.12-video"] = video_corpo(f"{NOME}, sua história pode ajudar alguém")
 
 ASSUNTOS.update({
     "8.1-como-tomar": "O detalhe que muda o resultado do seu ImunoFosfo",
@@ -860,6 +867,7 @@ ASSUNTOS.update({
     "8.10-serena": "Sua rotina montada em 2 minutos",
     "8.11-orientacao": "Quer alguém olhando o seu caso com calma?",
     "8.12-video": "Conte sua história e ganhe um frasco",
+    "7.9-video-depoimento": "{{ nome }}, sua história em vídeo vale um ImunoFosfo",
 })
 PREVIAS.update({
     "8.1-como-tomar": "Horário, intervalo e o que fazer se esquecer uma dose.",
@@ -873,7 +881,8 @@ PREVIAS.update({
     "8.9-life-hair": "Biotina e vitaminas na rotina.",
     "8.10-serena": "A Serena responde 24h pelo WhatsApp.",
     "8.11-orientacao": "Conheça a Marilin, naturopata parceira.",
-    "8.12-video": "Grave um vídeo curto e receba 1 frasco de ImunoFosfo 90 cápsulas.",
+    "7.9-video-depoimento": "Grave de 30 segundos a 2 minutos. Vídeo aprovado ganha 1 ImunoFosfo de 60 cápsulas.",
+    "8.12-video": "Grave um vídeo curto. Aprovado, você ganha 1 ImunoFosfo de 60 cápsulas.",
 })
 NOMES_8 = {"8.1-como-tomar": "Como tomar", "8.2-constancia": "Constância", "8.3-duvidas": "5 dúvidas", "8.4-quem-somos": "Quem somos",
            "8.5-depoimentos": "Depoimentos", "8.6-omega": "Ômega 3", "8.7-propolis": "Própolis Verde", "8.8-d3": "Vitamina D3",

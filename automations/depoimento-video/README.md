@@ -1,4 +1,32 @@
-# Campanha "Mande seu vídeo" (06/12/2026 a 31/01/2027)
+# Campanha "Mande seu vídeo"
+
+## Versão de 24/12/2026: página com autorização e prêmio de 60 cápsulas
+
+Pedido do Jaderson: página para enviar vídeo com autorização de uso (grupos, Facebook, Instagram, TikTok), prêmio de **1 ImunoFosfo 60**,
+e-mail, Serena convidando clientes antigos e aviso nos grupos do ImunoFosfo.
+
+| Peça | Onde | Estado em 24/12 |
+|---|---|---|
+| Página | https://avaliacoes.americanutrition.com/video/ (`pagina/index.html`, `pagina/api.php`, Hostinger) | no ar, sem divulgação, `noindex` |
+| Registro e aviso | `[Serena] Video premiado: receber da pagina` (`RLJ7Z4YR4fDXgWI2`): `receber-conferir.js`, `receber-registrar.sql`, `receber-avisar.js` | publicado |
+| Aprovação | `zIKVCwL8GWKbus3q`, agora com `acao=ver` (assistir, dados, termo, botões) e prêmio 60 ou 90 | publicado |
+| E-mail | `7.9-video-depoimento` (qui 07/01 10h) e `8.12-video` novo; `../email-marketing/ses/campanha-video-depoimento.sql` | aguardando ok |
+| Serena | `adendo-serena.md` substitui a seção "Mande seu video" do `system_prompt` | aguardando ok; ensaiado com 12 conversas fictícias |
+| Grupos | `legenda-grupos.txt` + arte `arte/arte.html?f=post` (os 6 grupos do Dia do ImunoPet) | aguardando ok |
+
+**Vídeo:** sobe em pedaços de 6 MB, retoma se a internet cair, até 1 GB. Fica em `videos-privados/` (fora do `public_html`), só abre com link
+assinado. Para apagar (cliente cancelou a autorização): `POST api.php?acao=apagar&id=&k=` (id e k estão em `depoimento_video_premio.video_url`).
+**Autorização:** três caixas (imagem e voz; informações de saúde, LGPD art. 11; maior de idade e terceiros). Data, IP, navegador e versão do termo
+ficam em `depoimento_video_premio.autorizacao`. Ao mudar o texto do termo, suba `TERMO` no `api.php`.
+**Prêmio antigo:** 841 pessoas receberam o e-mail que prometia 90. Elas continuam com o de 90 (`oferta_90` em `carregar.sql`).
+**Vídeo pelo WhatsApp** não tem termo assinado: pedir o envio pela página antes de publicar.
+
+**Para ligar:** upsert dos modelos 7.9 e 8.12; `serena_config.video_premio_60_desde` = agora; trocar o adendo (com backup);
+`select email_campanha_video();`; inserir o post em `broadcasts_grupos`.
+
+---
+
+## Versão de 06/12/2026 (WhatsApp, prêmio de 90)
 
 Pedido do Jaderson: voltar a pedir avaliações em vídeo, sobre o ImunoFosfo, com prêmio de 1 ImunoFosfo 90 cápsulas, 1 por pessoa.
 Divulgação: e-mail rotativo `8.12-video` (`email-marketing/ses`), que leva para o WhatsApp da Serena.
