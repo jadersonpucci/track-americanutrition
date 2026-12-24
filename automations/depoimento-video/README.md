@@ -12,7 +12,7 @@ e-mail, Serena convidando clientes antigos e aviso nos grupos do ImunoFosfo.
 | Aprovação | `zIKVCwL8GWKbus3q`, agora com `acao=ver` (assistir, dados, termo, botões) e prêmio 60 ou 90 | publicado |
 | E-mail | `7.9` qui 24/12 9h, `7.10` dom 03/01 10h, `7.11` qui 28/01 10h; `8.12-video` novo no rotativo; `../email-marketing/ses/campanha-video-depoimento.sql` | **agendado** (ok do Jaderson em 24/12) |
 | Serena | `adendo-serena.md` na seção "Mande seu video" do `system_prompt` (backup `system_prompt_bak_20261224`) | **ligado em 24/12** |
-| Grupos | `broadcasts_grupos` 379 a 383: 24/12, 28/12, 05/01, 15/01 e 28/01, 10h, 7 grupos, sem menção a todos; textos em `posts-grupos.json` | **agendado** |
+| Grupos | `broadcasts_grupos` 379 a 383: 24/12, 28/12, 05/01, 15/01 e 28/01, 10h, 7 grupos, com menção a todos nos reforços (380 a 383; pedido do Jaderson em 24/12); textos em `posts-grupos.json` | **agendado** |
 
 **Vídeo:** sobe em pedaços de 6 MB, retoma se a internet cair, até 1 GB. Fica em `videos-privados/` (fora do `public_html`), só abre com link
 assinado. Para apagar (cliente cancelou a autorização): `POST api.php?acao=apagar&id=&k=` (id e k estão em `depoimento_video_premio.video_url`).
