@@ -3558,6 +3558,36 @@ endereço completos para número novo, consultar status sem ferramenta).
 Achado para o Core (não mexido): a trava de link repetido tira **todas** as linhas com a URL quando ela aparece duas
 vezes na mesma resposta, e deixa "Acompanhe em tempo real:" sem o link (caso de 10/12 no rastreio).
 
+### Medição das fases 1 e 2 (26/12/2026, só leitura)
+
+Três janelas de 14 dias, horário de Brasília, sem bonificação nem cancelado. A 1ª pega a campanha Esquenta (lista no
+WhatsApp) e a 2ª pega a Black Friday; a 3ª cai no Natal. Por isso a queda de receita não prova efeito das fases.
+
+| | 12 a 25/11 | 28/11 a 11/12 | 12 a 25/12 |
+|---|---|---|---|
+| Receita da loja | R$ 107,9 mil | R$ 173,7 mil | R$ 94,9 mil |
+| Receita com tag WPP ou AF: Serena | R$ 54,8 mil (124) | R$ 44,6 mil (95) | R$ 22,8 mil (59) |
+| Parte da loja | 51% | 26% | 24% |
+| Conversas no WhatsApp | 669 | 579 | 458 |
+| Conversa com link: comprou | 53% | 49% | 43% |
+| Conversa sem link: comprou | 4% | 7% | 4% |
+| 1ª resposta de preço com link junto | 0 de 79 | 6 de 69 | 8 de 44 (18%) |
+| Lembrete de pagamento (link, conversa, PIX): comprou em 3 dias | 11 de 115 | 14 de 97 | 12 de 81 (15%) |
+| Reposição enviada / pedidos em 7 dias | 138 / 11 (R$ 4.556) | 0 | 9 / 1 (R$ 294) |
+| Nota da auditoria | 7,3 (14) | 6,6 (137) | 7,05 (195, auditor corrigido) |
+
+- **Link na resposta de preço:** em dezembro ela costuma listar as versões e perguntar "qual você prefere?". Quem perguntou
+  preço e nunca recebeu link: 24 pessoas, nenhuma compra. Quem recebeu (junto ou depois): 20 pessoas, 9 compras.
+- **Retornos combinados:** 17 venceram e não foram pulados: 10 enviados, 7 com `falha` ("core sem texto valido"). As 7
+  falhas são pedidos de "conferir o rastreio e avisar". 1 compra em até 3 dias depois do envio (R$ 698,53).
+- **Encaminhamentos:** 30 no período, 1 com resposta humana em 48h; 29 seguem `aberto`. Aviso "Venda parada": 3 no período,
+  nenhum respondido na conversa.
+- **Reposição sem entrada:** ela nasce do aviso `pedido_entregue`, que caiu de cerca de 300 por quinzena (outubro) para 1 por
+  quinzena desde 12/11. O modo de uso no WhatsApp depende do mesmo aviso. A queda começa quando os envios passaram a sair
+  como "Frenet" (de 04/11 em diante), e nenhum dos 27 avisos criados desde 06/11 é de envio Frenet. Mas em 15/12 os envios já
+  saíam como Correios e o aviso não voltou: a causa ainda não está fechada (falta olhar o workflow que cria o aviso).
+- Os R$ 108,6 mil/mês do estudo incluem venda assistida por outro critério; não comparar direto com a tabela.
+
 ## Venda da Serena com cliente trazido por afiliado (14/12/2026)
 
 Caso AN-17284 (Vivian, PROMO5): a cliente abriu o site pelo link da Vivian (`?d=PROMO5`), tocou no botão do WhatsApp
